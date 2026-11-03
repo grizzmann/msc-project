@@ -1,0 +1,20 @@
+#!/bin/sh
+#
+# Runs the simulation with the Simu5G library (NED and ini files only; nothing
+# to build in this project). Source the setenv scripts of OMNeT++, INET and
+# Simu5G first, or set SIMU5G_ROOT and INET_ROOT.
+#
+#   ./run -c Proposed                 # Qtenv
+#   ./run -u Cmdenv -c Baseline2      # command line
+#
+cd "$(dirname "$0")"
+
+SIMU5G_ROOT=${SIMU5G_ROOT:-../../Simu5G}
+INET_ROOT=${INET_ROOT:-../../inet-4.7.0}
+NEDPATH=".:$SIMU5G_ROOT/src:$INET_ROOT/src"
+
+if [ -f "$SIMU5G_ROOT/src/libsimu5g.so" ] || [ -f "$SIMU5G_ROOT/src/libsimu5g.dylib" ] || [ -f "$SIMU5G_ROOT/src/libsimu5g.dll" ]; then
+    exec opp_run -l "$SIMU5G_ROOT/src/simu5g" -n "$NEDPATH" "$@"
+else
+    exec opp_run_dbg -l "$SIMU5G_ROOT/src/simu5g" -n "$NEDPATH" "$@"
+fi
