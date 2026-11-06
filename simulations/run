@@ -4,8 +4,8 @@
 # to build in this project). Source the setenv scripts of OMNeT++, INET and
 # Simu5G first, or set SIMU5G_ROOT and INET_ROOT.
 #
-#   ./run -c Proposed                 # Qtenv
-#   ./run -u Cmdenv -c Baseline2      # command line
+#   ./run -c Integrated_64UE              # Qtenv
+#   ./run -u Cmdenv -c Integrated_64UE    # command line
 #
 cd "$(dirname "$0")"
 

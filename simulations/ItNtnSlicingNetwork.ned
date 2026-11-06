@@ -22,24 +22,44 @@ import simu5g.nodes.gNodeB;
 import simu5g.world.radio.LteChannelControl;
 
 //
-// Integrated terrestrial / non-terrestrial (IT-NTN) access network of the paper
-// one terrestrial gNodeB (groundBSOne), 20 LEO satellite gNodeBs
-// (satellite1..satellite9 and satelliteExtra[0..10]), and 25 UEs -- ue1..ue4 and ue25
-// of the eMBB slice, and ue5..ue24 of the mMTC slice -- served by a 5G core.
+// Integrated terrestrial / non-terrestrial (IT-NTN) access network of the paper:
+// three terrestrial gNodeBs with non-overlapping coverage, 20 LEO satellite
+// gNodeBs (satellite1..satellite9 and satelliteExtra[0..10]) bridging the gaps
+// between them, and two UE populations served by a 5G core:
 //
-// The data network (serverOne behind routerOne) reaches the anchor UPF (upf),
+//   ueEmbb[0..numEmbbUes-1]  eMBB slice UEs
+//   ueMmtc[0..numMmtcUes-1]  mMTC slice UEs
+//
+// Terrestrial cells (TN), 6 km apart along y = 1 km, each with a 2.5 km
+// coverage radius, so no two of them overlap:
+//
+//   TN1  groundBSWest  cell 22  x = 67 km
+//   TN2  groundBSOne   cell 1   x = 73 km
+//   TN3  groundBSEast  cell 23  x = 79 km
+//
+// The data network (serverOne for eMBB traffic and serverMmtc for mMTC traffic,
+// behind routerOne) reaches the anchor UPF (upf),
 // which serves every gNodeB through an intermediate UPF of its own: iUpf1..iUpf9
-// and iUpfExtra[0..10] for satellites, iUpf10 for the ground gNodeB. All gNodeBs are joined by a
-// X2 links between the ground cell and every satellite, and between satellites
-// up to two positions apart. These are the satellite pairs whose footprints can
-// overlap, allowing terrestrial-satellite and satellite-satellite handovers.
+// and iUpfExtra[0..10] for satellites; iUpfWest, iUpf10 and iUpfEast for TN1,
+// TN2 and TN3. X2 links join every terrestrial cell to every satellite, and
+// satellites up to two positions apart: these are the pairs whose coverage can
+// overlap, allowing TN<->NTN and NTN<->NTN handovers. The terrestrial cells are
+// not joined to each other, since their coverage never overlaps.
 //
-// The cell IDs follow the paper's serving-cell plots: groundBSOne is cell 1 and
-// satelliteK is cell K+1 and satelliteExtra[i] is cell i+11.
+// The cell IDs follow the paper's serving-cell plots: groundBSOne is cell 1,
+// satelliteK is cell K+1 and satelliteExtra[i] is cell i+11; the two terrestrial
+// cells added after them are cells 22 and 23. UE node IDs are assigned by
+// Simu5G from 1025 upwards and cannot collide with these.
 //
 network ItNtnSlicingNetwork
 {
     parameters:
+        int numEmbbUes = default(16);
+        int numMmtcUes = default(48);
+        // the first numEmbbStatic / numMmtcStatic UEs of each population are
+        // stationary, the others mobile (used by the mobility configuration)
+        int numEmbbStatic = default(4);
+        int numMmtcStatic = default(36);
         @display("bgb=1490,841");
 
     submodules:
@@ -72,8 +92,12 @@ network ItNtnSlicingNetwork
         }
 
         //# data network and 5G core
+        // serverOne: eMBB traffic source; serverMmtc: mMTC traffic source
         serverOne: StandardHost {
             @display("p=251,409;is=n;i=device/server");
+        }
+        serverMmtc: StandardHost {
+            @display("p=251,489;is=n;i=device/server");
         }
         routerOne: Router {
             @display("p=372,409;i=device/smallrouter");
@@ -114,11 +138,25 @@ network ItNtnSlicingNetwork
         iUpfExtra[11]: Upf {
             @display("p=700,80,column,30");
         }
+        iUpfWest: Upf {
+            @display("p=631,770");
+        }
+        iUpfEast: Upf {
+            @display("p=631,710");
+        }
 
-        //# terrestrial gNodeB (cell 1)
+        //# terrestrial gNodeBs: TN1 (cell 22), TN2 (cell 1), TN3 (cell 23)
+        groundBSWest: gNodeB {
+            macNodeId = 22;
+            @display("p=820,770;is=l");
+        }
         groundBSOne: gNodeB {
             macNodeId = 1;
-            @display("p=906,688;is=l");
+            @display("p=906,770;is=l");
+        }
+        groundBSEast: gNodeB {
+            macNodeId = 23;
+            @display("p=992,770;is=l");
         }
 
         //# LEO satellite gNodeBs (cells 2..21)
@@ -163,89 +201,18 @@ network ItNtnSlicingNetwork
             @display("p=1350,80,column,30;i=device/satellite;is=l");
         }
 
-        //# eMBB slice UEs
-        ue1: NrUe {
-            @display("p=991,610");
+        //# slice UE populations (sizes set by numEmbbUes and numMmtcUes)
+        ueEmbb[numEmbbUes]: NrUe {
+            @display("p=820,80,matrix,8,40,40");
         }
-        ue2: NrUe {
-            @display("p=831,689");
-        }
-        ue3: NrUe {
-            @display("p=1051,610");
-        }
-        ue4: NrUe {
-            @display("p=1112,610");
-        }
-
-        //# mMTC slice UEs
-        ue5: NrUe {
-            @display("p=971,549");
-        }
-        ue6: NrUe {
-            @display("p=1032,549");
-        }
-        ue7: NrUe {
-            @display("p=1092,549");
-        }
-        ue8: NrUe {
-            @display("p=1151,549");
-        }
-        ue9: NrUe {
-            @display("p=971,489");
-        }
-        ue10: NrUe {
-            @display("p=1032,489");
-        }
-        ue11: NrUe {
-            @display("p=1092,489");
-        }
-        ue12: NrUe {
-            @display("p=1151,489");
-        }
-        ue13: NrUe {
-            @display("p=971,429");
-        }
-        ue14: NrUe {
-            @display("p=1032,429");
-        }
-        ue15: NrUe {
-            @display("p=1092,429");
-        }
-        ue16: NrUe {
-            @display("p=1151,429");
-        }
-        ue17: NrUe {
-            @display("p=971,368");
-        }
-        ue18: NrUe {
-            @display("p=1032,368");
-        }
-        ue19: NrUe {
-            @display("p=1092,368");
-        }
-        ue20: NrUe {
-            @display("p=1151,368");
-        }
-        ue21: NrUe {
-            @display("p=971,310");
-        }
-        ue22: NrUe {
-            @display("p=1032,310");
-        }
-        ue23: NrUe {
-            @display("p=1092,310");
-        }
-        ue24: NrUe {
-            @display("p=1151,310");
-        }
-        // Additional eMBB UE, appended to preserve the existing UE order.
-        ue25: NrUe {
-            @display("p=1172,610");
+        ueMmtc[numMmtcUes]: NrUe {
+            @display("p=820,200,matrix,8,40,40");
         }
 
     connections:
         //# data network
         serverOne.pppg++ <--> Eth10G <--> routerOne.pppg++;
+        serverMmtc.pppg++ <--> Eth10G <--> routerOne.pppg++;
         routerOne.pppg++ <--> Eth10G <--> upf.dnPppg;
 
         //# 5G core: anchor UPF -> intermediate UPFs -> gNodeBs
@@ -269,12 +236,27 @@ network ItNtnSlicingNetwork
         iUpf8.pppg++ <--> Eth10G <--> satellite8.ppp;
         iUpf9.pppg++ <--> Eth10G <--> satellite9.ppp;
         iUpf10.pppg++ <--> Eth10G <--> groundBSOne.ppp;
+        upf.pppg++ <--> Eth10G <--> iUpfWest.pppg++;
+        iUpfWest.pppg++ <--> Eth10G <--> groundBSWest.ppp;
+        upf.pppg++ <--> Eth10G <--> iUpfEast.pppg++;
+        iUpfEast.pppg++ <--> Eth10G <--> groundBSEast.ppp;
         for i=0..10 {
             upf.pppg++ <--> Eth10G <--> iUpfExtra[i].pppg++;
             iUpfExtra[i].pppg++ <--> Eth10G <--> satelliteExtra[i].ppp;
         }
 
-        // X2: every satellite can hand over to the ground cell.
+        // X2: every satellite passes over all three terrestrial cells, so each
+        // terrestrial cell is joined to every satellite. No terrestrial-to-
+        // terrestrial X2: the terrestrial cells never overlap.
+        groundBSWest.x2++ <--> Eth10G <--> satellite1.x2++;
+        groundBSWest.x2++ <--> Eth10G <--> satellite2.x2++;
+        groundBSWest.x2++ <--> Eth10G <--> satellite3.x2++;
+        groundBSWest.x2++ <--> Eth10G <--> satellite4.x2++;
+        groundBSWest.x2++ <--> Eth10G <--> satellite5.x2++;
+        groundBSWest.x2++ <--> Eth10G <--> satellite6.x2++;
+        groundBSWest.x2++ <--> Eth10G <--> satellite7.x2++;
+        groundBSWest.x2++ <--> Eth10G <--> satellite8.x2++;
+        groundBSWest.x2++ <--> Eth10G <--> satellite9.x2++;
         groundBSOne.x2++ <--> Eth10G <--> satellite1.x2++;
         groundBSOne.x2++ <--> Eth10G <--> satellite2.x2++;
         groundBSOne.x2++ <--> Eth10G <--> satellite3.x2++;
@@ -284,8 +266,19 @@ network ItNtnSlicingNetwork
         groundBSOne.x2++ <--> Eth10G <--> satellite7.x2++;
         groundBSOne.x2++ <--> Eth10G <--> satellite8.x2++;
         groundBSOne.x2++ <--> Eth10G <--> satellite9.x2++;
+        groundBSEast.x2++ <--> Eth10G <--> satellite1.x2++;
+        groundBSEast.x2++ <--> Eth10G <--> satellite2.x2++;
+        groundBSEast.x2++ <--> Eth10G <--> satellite3.x2++;
+        groundBSEast.x2++ <--> Eth10G <--> satellite4.x2++;
+        groundBSEast.x2++ <--> Eth10G <--> satellite5.x2++;
+        groundBSEast.x2++ <--> Eth10G <--> satellite6.x2++;
+        groundBSEast.x2++ <--> Eth10G <--> satellite7.x2++;
+        groundBSEast.x2++ <--> Eth10G <--> satellite8.x2++;
+        groundBSEast.x2++ <--> Eth10G <--> satellite9.x2++;
         for i=0..10 {
+            groundBSWest.x2++ <--> Eth10G <--> satelliteExtra[i].x2++;
             groundBSOne.x2++ <--> Eth10G <--> satelliteExtra[i].x2++;
+            groundBSEast.x2++ <--> Eth10G <--> satelliteExtra[i].x2++;
         }
 
         // Satellite footprints overlap only up to two positions apart.
