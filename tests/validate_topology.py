@@ -104,7 +104,7 @@ LEGACY_RUNS = [
     ("omnetpp.ini", "Integrated_64UE", ALL_CHECKS, NO_TN_TN),
     ("omnetpp.ini", "Integrated_64UE_HighMobility", ALL_CHECKS, NO_TN_TN),
 ]
-# --stress: the stress-test scenarios (omnetpp.ini, 64 UEs with the train TN1 -> TN2 -> NTN -> TN2), all checks
+# --stress: the stress-test scenarios (omnetpp.ini, 71 UEs: the train and three stationary groups TN1 -> TN2 -> NTN -> TN2), all checks
 STRESS_RUNS = [
     ("omnetpp.ini", config, ALL_CHECKS, CATEGORIES)
     for config in ("Stress_LowLow", "Stress_mMtcHigh", "Stress_eMbbHigh", "Stress_BothHigh")

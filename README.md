@@ -49,13 +49,17 @@ strongest one that supports its carrier and covers it
 These are carrier-based groups, not a complete 5G network slicing
 implementation.
 
-The stress test (`Stress_*`) adds a train to this population: 4 eMBB and 4
-mMTC UEs (`ueEmbb[12..15]`, `ueMmtc[44..47]`) that carry the stress load and
+The stress test (`Stress_*`) uses its own population: a train of 10 eMBB and 10
+mMTC UEs (`ueEmbb[9..18]`, `ueMmtc[42..51]`) that carry the stress load and
 ride from TN1 (x = 48.0 km) through TN2 to 100 m beyond its edge
 (x = 53.2 km), stop there 9.2 s on the satellites, and return 0.6 km into
 TN2, at 500 km/h (the top speed of 3GPP's high-speed-train scenario, the
 slowest that fits this route into 60 s): TN1→TN2, TN2→NTN, NTN→NTN and
-NTN→TN2 in every run. The other 56 UEs keep the fixed 40% load.
+NTN→TN2 in every run, and a stationary background of three groups of 3 eMBB
+and 14 mMTC UEs (at TN1, at TN2, and beside the train's satellite stop), so
+that the gNodeB carrying the train always shares it with exactly 3 background
+eMBB and 14 background mMTC UEs; 71 UEs in all. The background keeps the fixed
+40% load.
 `simulations/omnetpp.ini` configures mobility, traffic, carrier assignment,
 handover, channel models and recording. `simulations/demo.xml` supplies IP
 addressing.
@@ -87,8 +91,8 @@ complete NR frame or guard-period configuration.
 | `Isolation_mMTC_High` / `_eMBB_High` / `_Both_High` | integrated | 64 | 60 s | 20 each | 40/140, 140/40, 140/140% (baseline `Load_L1_LowLow`) |
 | `Scalability_32UE` / `_128UE` / `_256UE` | integrated | 32/128/256 | 60 s | 20 each | reference workload |
 | `Mobility_Sensitivity` | integrated | 64 | 60 s | 20 | eMBB vehicles at 20 m/s |
-| `StressTN2_Capacity` | integrated | 64 | 10 s | 1 | TN2's capacity for the train stopped at C |
-| `Stress_LowLow` / `_mMtcHigh` / `_eMbbHigh` / `_BothHigh` | integrated | 64 | 60 s | 20 each | train at 40/40, 40/140, 140/40, 140/140% of that capacity |
+| `StressTN2_Capacity` | integrated | 71 | 10 s | 1 | TN2's capacity for the train stopped at C |
+| `Stress_LowLow` / `_mMtcHigh` / `_eMbbHigh` / `_BothHigh` | integrated | 71 | 60 s | 20 each | train at 40/40, 40/140, 140/40, 140/140% of that capacity |
 
 Further configurations from the earlier plan are kept on the same sections:
 `Load_L1_LowLow` … `Load_L7_mMtcOnly` (L2–L4 are the same runs as
