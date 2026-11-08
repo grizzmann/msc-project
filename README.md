@@ -6,25 +6,27 @@ This is a NED/INI-only OMNeT++ project. It depends on OMNeT++ 6.4, INET
 model uses APIs from that checkout; other Simu5G versions may not provide the
 same parameters or behavior.
 
-`simulations/ItNtnSlicingNetwork.ned` defines three terrestrial gNodeBs, 20
+`simulations/ItNtnSlicingNetwork.ned` defines two terrestrial gNodeBs, 20
 satellite gNodeBs, two parameterized UE populations, a data network and 5G
-core. The terrestrial cells lie 6 km apart along y = 1 km, each with a 2.5 km
-coverage radius, so their coverage never overlaps; the satellites bridge the
-1 km gaps between them:
+core. The terrestrial cells lie 4 km apart along y = 1 km, each with a 2.5 km
+coverage radius, so their coverage overlaps by 1 km. The satellites fly along
+x = 75 km at 600 km altitude, 24 km apart, 24.4 km from TN2; each covers a
+25.04 km-radius footprint, so a point up to 21.98 km from their track
+(x ≥ 53.02 km) always has a satellite overhead, and a point up to 25.04 km
+(x ≥ 49.96 km) only at times:
 
 | Cell | Module | Cell ID | Position | Coverage along y = 1 km |
 |---|---|---|---|---|
-| TN1 | `groundBSWest` | 22 | (67, 1) km | x = 64.5–69.5 km |
-| — | satellites only | 2–21 | | x = 69.5–70.5 km |
-| TN2 | `groundBSOne` | 1 | (73, 1) km | x = 70.5–75.5 km |
-| — | satellites only | 2–21 | | x = 75.5–76.5 km |
-| TN3 | `groundBSEast` | 23 | (79, 1) km | x = 76.5–81.5 km |
+| TN1 | `groundBSWest` | 22 | (46.6, 1) km | x = 44.1–49.1 km; no satellite reaches it |
+| TN2 | `groundBSOne` | 1 | (50.6, 1) km | x = 48.1–53.1 km; the last 79 m always have a satellite |
+| — | satellites only | 2–21 | | x > 53.1 km |
 
-Handovers are therefore TN→NTN, NTN→TN and NTN→NTN; there are no TN→TN
-handovers. X2 links connect every terrestrial cell to every satellite, and
-each satellite to satellites up to two positions away: with 24 km spacing and
-25 km footprints, only those satellite footprints can overlap. There are no
-terrestrial-to-terrestrial X2 links (97 X2 links in all).
+Handovers are TN→TN (TN1→TN2 in the 1 km overlap), TN2→NTN and NTN→TN2 at
+TN2's satellite-side edge, and NTN→NTN as the satellites pass. X2 links join
+the cells whose coverage can overlap: TN1–TN2, TN2 and every satellite, and
+each satellite and the satellites up to two positions away (with 24 km
+spacing and 25 km footprints, only those can overlap); TN1 has no X2 link to
+the satellites (58 X2 links in all).
 
 The UEs are `ueEmbb[0..numEmbbUes-1]` (CBR traffic from `serverOne`) and
 `ueMmtc[0..numMmtcUes-1]` (bursty UDP traffic from `serverMmtc`), 16 and 48 by
@@ -35,17 +37,25 @@ default:
 | eMBB (16) | 4 (`ueEmbb[0..3]`) | 12 vehicles, 10 m/s (`ueEmbb[4..15]`) |
 | mMTC (48) | 36 (`ueMmtc[0..35]`) | 12 pedestrians, 1.5 m/s (`ueMmtc[36..47]`) |
 
-The stationary UEs lie in five clusters along y = 1 km at the three
-terrestrial cells and the two gaps (±150 m in x, ±100 m in y). In 60 s a
-pedestrian moves only 90 m and a vehicle 600 m, so every mobile UE starts
-just before one of the six terrestrial coverage edges (x = 64.5, 69.5, 70.5,
-75.5, 76.5, 81.5 km), heading across it in one of the 12 edge/direction
-combinations (6 TN→NTN, 6 NTN→TN): vehicles 50–150 m before the edge,
-pedestrians 15–45 m. Positions differ in each repetition. Each UE scans the
-cells at startup and attaches to the
+The stationary UEs lie in three equal clusters along y = 1 km (±150 m in x,
+±100 m in y): at TN1, at TN2, and in the satellite-only zone at x = 56 km,
+2.9 km beyond TN2's edge. In 60 s a pedestrian moves only 90 m and a vehicle
+600 m, so every mobile UE starts just before TN2's satellite-side edge
+(x = 53.1 km), half heading out (TN2→NTN), half heading in (NTN→TN2):
+vehicles 50–150 m before the edge, pedestrians 15–45 m. Positions differ in
+each repetition. Each UE scans the cells at startup and attaches to the
 strongest one that supports its carrier and covers it
-(`dynamicCellAssociation`), so the gap clusters start on a satellite. These
-are carrier-based groups, not a complete 5G network slicing implementation.
+(`dynamicCellAssociation`), so the satellite cluster starts on a satellite.
+These are carrier-based groups, not a complete 5G network slicing
+implementation.
+
+The stress test (`Stress_*`) adds a train to this population: 4 eMBB and 4
+mMTC UEs (`ueEmbb[12..15]`, `ueMmtc[44..47]`) that carry the stress load and
+ride from TN1 (x = 48.0 km) through TN2 to 100 m beyond its edge
+(x = 53.2 km), stop there 9.2 s on the satellites, and return 0.6 km into
+TN2, at 500 km/h (the top speed of 3GPP's high-speed-train scenario, the
+slowest that fits this route into 60 s): TN1→TN2, TN2→NTN, NTN→NTN and
+NTN→TN2 in every run. The other 56 UEs keep the fixed 40% load.
 `simulations/omnetpp.ini` configures mobility, traffic, carrier assignment,
 handover, channel models and recording. `simulations/demo.xml` supplies IP
 addressing.
@@ -68,8 +78,8 @@ complete NR frame or guard-period configuration.
 |---|---|---|---|---|---|
 | `Validate_Carriers` | integrated | 4 | 60 s | 1 | carrier mapping, TN and NTN |
 | `Validate_Coverage` | integrated | 64 | 60 s | 1 (more: `--repeat=N`) | coverage, topology |
-| `Validate_NTN_Handover` | integrated | 4 | 60 s | 1 | NTN→NTN only (UEs in the gaps) |
-| `Validate_TN_NTN_Handover` | integrated | 6 | 60 s | 1 | deterministic TN↔NTN trajectories |
+| `Validate_NTN_Handover` | integrated | 4 | 60 s | 1 | NTN→NTN only (UEs beyond TN2) |
+| `Validate_TN_NTN_Handover` | integrated | 6 | 60 s | 1 | deterministic TN→TN and TN↔NTN trajectories |
 | `Capacity_Calibration` | integrated | 64 | 60 s | 10 (pilot) | each carrier alone, 5 rates |
 | `Integrated_64UE` | integrated | 64 | 60 s | 20 | **principal**, reference workload |
 | `Isolation_SingleCell` | single cell | 64 | 60 s | 20 | both slices 40% (baseline) |
@@ -77,6 +87,8 @@ complete NR frame or guard-period configuration.
 | `Isolation_mMTC_High` / `_eMBB_High` / `_Both_High` | integrated | 64 | 60 s | 20 each | 40/140, 140/40, 140/140% (baseline `Load_L1_LowLow`) |
 | `Scalability_32UE` / `_128UE` / `_256UE` | integrated | 32/128/256 | 60 s | 20 each | reference workload |
 | `Mobility_Sensitivity` | integrated | 64 | 60 s | 20 | eMBB vehicles at 20 m/s |
+| `StressTN2_Capacity` | integrated | 64 | 10 s | 1 | TN2's capacity for the train stopped at C |
+| `Stress_LowLow` / `_mMtcHigh` / `_eMbbHigh` / `_BothHigh` | integrated | 64 | 60 s | 20 each | train at 40/40, 40/140, 140/40, 140/140% of that capacity |
 
 Further configurations from the earlier plan are kept on the same sections:
 `Load_L1_LowLow` … `Load_L7_mMtcOnly` (L2–L4 are the same runs as
@@ -84,8 +96,9 @@ Further configurations from the earlier plan are kept on the same sections:
 `Integrated_64UE_HighMobility` (= `Mobility_Sensitivity`), the fine capacity
 sweeps `Capacity_CC0`/`CC1` (`capacity.ini`) and `Isolation_Capacity_CC0`/
 `CC1` (`isolation.ini`), the single-cell sweeps `Isolation_mMtcSweep`/
-`Isolation_eMbbSweep` (`isolation.ini`) and `Validation_Handover`
-(`validation.ini`).
+`Isolation_eMbbSweep` (`isolation.ini`). `Validation_Handover`
+(`validation.ini`) belongs to the earlier three-tower layout and no longer
+runs.
 
 Run the validation first (one repetition each); start the 20-repetition
 experiments only once it passes.
@@ -409,19 +422,23 @@ with the start time derived (`start_evidence = derived`).
 
 `tests/validate_topology.py` checks the topology on what the simulation
 records: the 2.5 km terrestrial radius (and that the simulated PHY never
-serves a UE from a terrestrial cell beyond it), no point eligible for two
-terrestrial cells, satellite coverage of both gaps, TN→NTN and NTN→TN
-handovers at every coverage edge a UE crosses, NTN→NTN handovers, carrier
-preservation, an eligible candidate cell for every UE throughout the run,
-that every mobile UE crosses an edge, that each handover category is
-actually observed, application continuity around the handovers, and the
-per-UE traffic mapping, and that the gNodeBs' per-carrier statistics count
-every UE on its slice carrier only. It runs the four `Validate_*`
-configurations, one repetition each, and applies to each the checks that
-make sense for it (e.g. only NTN→NTN handovers may occur in
-`Validate_NTN_Handover`). `--legacy` runs the earlier set instead
-(`Validation_Handover`, `Integrated_64UE`, `Integrated_64UE_HighMobility`).
-There is no TN→TN handover: the terrestrial cells do not overlap.
+serves a UE from a terrestrial cell beyond it), the layout (TN1 and TN2 4 km
+apart and overlapping, TN2 24.4 km from the satellites' track, TN1 out of
+every satellite's reach), that a satellite covers TN2's satellite-side edge
+and the zone beyond it at every instant, TN→NTN and NTN→TN handovers at
+every TN2 edge a UE crosses (and that a UE leaving TN1 inside TN2 is on
+TN2 by then), NTN→NTN handovers, carrier preservation, an eligible candidate
+cell for every UE throughout the run, that every mobile UE crosses an edge,
+that each expected handover category is observed and no other, application
+continuity around the handovers, and the per-UE traffic mapping, and that
+the gNodeBs' per-carrier statistics count every UE on its slice carrier
+only. It runs the four `Validate_*` configurations, one repetition each, and
+applies to each the checks that make sense for it (e.g. only NTN→NTN
+handovers may occur in `Validate_NTN_Handover`). `--legacy` checks
+`Integrated_64UE` and `Integrated_64UE_HighMobility` instead, `--stress` the
+four `Stress_*` scenarios. The 64-UE population has no UE in the TN1–TN2
+overlap, so TN→TN occurs only in `Validate_TN_NTN_Handover` and the stress
+test.
 
 ```sh
 python3 tests/validate_topology.py --run    # or without --run to reuse results

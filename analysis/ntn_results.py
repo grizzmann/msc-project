@@ -8,9 +8,11 @@ Standard library only. The .sca file must contain the parameters, which
 OMNeT++ records by default (param-recording).
 """
 
+import ast
 import bisect
 import math
 import re
+import xml.etree.ElementTree as ET
 from collections import defaultdict
 
 NET = "ItNtnSlicingNetwork."
@@ -136,6 +138,84 @@ class Mobility:
         return tuple(position)
 
 
+class ScriptedMobility:
+    """INET TurtleMobility restricted to the commands the study's scripts use: <set x y z>
+    (the start position; its first statement), <wait t>, <moveby x y z t> and <moveto x y z t>.
+    Attribute values may use + - * / ( ) and ancestorIndex(1) (the UE's index), which
+    TurtleMobility evaluates per module. Piecewise linear; stationary after the script."""
+
+    _ALLOWED = (ast.Expression, ast.BinOp, ast.UnaryOp, ast.Constant, ast.Add, ast.Sub,
+                ast.Mult, ast.Div, ast.USub, ast.UAdd)
+
+    def __init__(self, params, module):
+        raw = params.get((module + ".mobility", "turtleScript"))
+        if raw is None:
+            raise RuntimeError(f"{module}: turtleScript not recorded (run with **.param-recording=true)")
+        m = re.search(r"\[(\d+)\]$", module)
+        index = int(m.group(1)) if m else 0
+        # recorded as a quoted literal of the expression xml('<movement>...</movement>\n')
+        text = raw.strip()
+        if text.startswith('"') and text.endswith('"'):
+            text = re.sub(r'\\(.)', lambda g: g.group(1), text[1:-1])
+        m = re.fullmatch(r"\s*xml\('(.*)'\)\s*", text, re.S)
+        if not m:
+            raise RuntimeError(f"{module}: turtleScript {raw!r} is not an inline xml('...')")
+        root = ET.fromstring(m.group(1).replace("\\n", "\n"))
+
+        def value(stmt, name, default=None):
+            s = stmt.get(name)
+            if s is None:
+                if default is None:
+                    raise RuntimeError(f"{module}: <{stmt.tag}> without {name}")
+                return default
+            tree = ast.parse(s.replace("ancestorIndex(1)", str(index)), mode="eval")
+            if not all(isinstance(n, self._ALLOWED) for n in ast.walk(tree)):
+                raise RuntimeError(f"{module}: unsupported turtleScript value {s!r}")
+            return float(eval(compile(tree, "<turtleScript>", "eval")))
+
+        statements = list(root)
+        if not statements or statements[0].tag != "set" or any(k not in "xyz" for k in statements[0].attrib):
+            raise RuntimeError(f"{module}: the turtleScript must start with <set x y z> (the start position)")
+        position = tuple(value(statements[0], k) for k in "xyz")
+        self.p0 = position
+        self.segments = []  # (t0, t1, start, end)
+        t = 0.0
+        for stmt in statements[1:]:
+            if stmt.tag == "wait":
+                t += value(stmt, "t")
+            elif stmt.tag in ("moveby", "moveto"):
+                duration = value(stmt, "t")
+                if stmt.tag == "moveby":
+                    end = tuple(p + value(stmt, k, 0.0) for p, k in zip(position, "xyz"))
+                else:
+                    end = tuple(value(stmt, k, p) for p, k in zip(position, "xyz"))
+                self.segments.append((t, t + duration, position, end))
+                t, position = t + duration, end
+            else:
+                raise RuntimeError(f"{module}: turtleScript command <{stmt.tag}> not supported by the analysis")
+        self.speed = max((math.dist(a, b) / (t1 - t0) for t0, t1, a, b in self.segments if t1 > t0), default=0.0)
+        self.moving = self.speed > 0
+
+    def at(self, t):
+        position = self.p0
+        for t0, t1, a, b in self.segments:
+            if t < t0:
+                break
+            if t >= t1:
+                position = b
+                continue
+            f = (t - t0) / (t1 - t0)
+            return tuple(p + f * (q - p) for p, q in zip(a, b))
+        return position
+
+
+def make_mobility(params, module, duration):
+    typename = params.get((module + ".mobility", "typename"), "")
+    if "TurtleMobility" in typename:
+        return ScriptedMobility(params, module)
+    return Mobility(params, module, duration)
+
+
 class Coverage:
     """NtnChannelModel::isLinkCovered(), with the parameters of a UE's channel model."""
 
@@ -215,7 +295,7 @@ class Run:
                 ue = mod[:-len(".cellularNic")]
                 n = int(to_number(value))
                 carriers = [to_string(p[(f"{mod}.nrChannelModel[{k}]", "componentCarrierModule")]) for k in range(n)]
-                self.ues[ue] = Ue(ue, Mobility(p, ue, self.duration), carriers, Coverage(p, f"{mod}.nrChannelModel[0]"))
+                self.ues[ue] = Ue(ue, make_mobility(p, ue, self.duration), carriers, Coverage(p, f"{mod}.nrChannelModel[0]"))
         altitude = next(iter(self.ues.values())).coverage.altitude_threshold
         self.tn_ids = {c.id for c in self.cells.values() if c.mobility.p0[2] <= altitude}
         self.ntn_ids = set(self.cells) - self.tn_ids
@@ -305,22 +385,32 @@ class Run:
         return [i * step for i in range(n + 1)]
 
     def tn_crossings(self, ue):
-        """Exits from and entries into terrestrial coverage: (time, 'exit'|'entry', tn id)."""
+        """Exits from and entries into each terrestrial cell's coverage: (time, 'exit'|'entry', tn id).
+        Per cell, so that crossings inside an overlap of two terrestrial cells count too."""
         if not ue.mobility.moving:
             return []
-        events, previous = [], None
+        events, previous = [], set()
         n = int(round(self.duration / CROSSING_STEP))
         for i in range(n + 1):
             t = i * CROSSING_STEP
-            covering = self.eligible(ue, t, self.tn_ids)
-            current = covering[0] if covering else None
+            current = set(self.eligible(ue, t, self.tn_ids))
             if i > 0 and current != previous:
-                if previous is not None:
-                    events.append((t, "exit", previous))
-                if current is not None:
-                    events.append((t, "entry", current))
+                events += [(t, "exit", c) for c in sorted(previous - current)]
+                events += [(t, "entry", c) for c in sorted(current - previous)]
             previous = current
         return events
+
+    def tn_covering(self, ue, t):
+        """The terrestrial cells covering the UE at t."""
+        return set(self.eligible(ue, t, self.tn_ids))
+
+    def serving_at(self, ue, t):
+        """The UE's serving cell at t (NODEID_NONE when detached)."""
+        cell = NODEID_NONE
+        for start, _, c in self.intervals(ue):
+            if start <= t:
+                cell = c
+        return cell
 
 
 # --------------------------------------------------------------------------

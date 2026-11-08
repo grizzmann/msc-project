@@ -1,19 +1,21 @@
 #!/usr/bin/env python3
-"""Validation of the integrated TN-NTN topology (three non-overlapping
-terrestrial cells bridged by the LEO satellites).
+"""Validation of the integrated TN-NTN topology (two overlapping terrestrial
+cells, TN1 and TN2, beside the LEO satellites' path).
 
 Checks, on the parameter values and the serving-cell traces that the
 simulation itself recorded:
 
   1. every terrestrial gNodeB has a 2.5 km maximum coverage radius, and the
      simulated PHY never serves a UE from a terrestrial cell beyond it;
-  2. no location is eligible for two terrestrial gNodeBs at once;
-  3. both terrestrial gaps (and the terrestrial cell edges next to them) are
-     covered by at least one satellite supporting each slice carrier,
-     throughout the run;
-  4. UEs leaving terrestrial coverage hand over TN -> NTN;
-  5. UEs entering terrestrial coverage hand over NTN -> TN, and never before
-     they are inside it;
+  2. the layout: TN1 and TN2 4 km apart with overlapping coverage, TN2
+     24.4 km from the satellites' track, TN1 out of every satellite's reach;
+  3. the satellites cover TN2's satellite-side coverage edge and the zone
+     beyond it on every slice carrier at every instant of the run, and how far
+     TN2's coverage reaches into that always-covered zone;
+  4. UEs leaving terrestrial coverage hand over TN -> NTN; UEs leaving TN1
+     inside TN2 are on TN2 by then (TN -> TN);
+  5. UEs entering terrestrial coverage from satellite-only coverage hand over
+     NTN -> TN, and never before they are inside it;
   6. the satellite motion produces NTN -> NTN handovers, each to a satellite
      covering the UE at the decision or, the measurement being the latest
      beacon, within one beacon interval before it;
@@ -23,9 +25,8 @@ simulation itself recorded:
   8. every UE has at least one physically eligible serving-cell candidate on
      its carrier at every instant of the run;
   9. every mobile UE crosses a terrestrial coverage edge within the run;
- 10. each handover category (TN->NTN, NTN->TN, NTN->NTN) is actually
-     observed in the serving-cell traces, and no TN->TN handover is (the
-     terrestrial cells do not overlap);
+ 10. each expected handover category (of TN->TN, TN->NTN, NTN->TN, NTN->NTN)
+     is actually observed in the serving-cell traces, and no other;
  11. application continuity, kept separate from carrier preservation: the
      eMBB application receives again after every handover; the reception gaps
      around the handovers are reported for both slices;
@@ -54,15 +55,18 @@ Usage, from anywhere (OMNeT++ environment set up, see the README):
 The simulations are the validation configurations of omnetpp.ini, one
 repetition each, with the checks that apply to each:
 
-  Validate_Carriers         4 stationary UEs (TN2, gap)    1, 6, 7, 8, 12, 13
+  Validate_Carriers         4 stationary UEs (TN2, satellite-only zone)  1, 6, 7, 8, 12, 13
   Validate_Coverage         Integrated_64UE, 64 UEs        all (repetition 0,
                                                            --repetition N for others)
-  Validate_NTN_Handover     4 stationary UEs in the gaps   6-8, 10 (NTN->NTN only), 11-13
+  Validate_NTN_Handover     4 stationary UEs, satellite-only zone  6-8, 10 (NTN->NTN only), 11-13
   Validate_TN_NTN_Handover  6 UEs on reference trajectories 1, 4-13
 
-(--only CONFIG ... for some of them; --legacy for the earlier set:
-Validation_Handover of validation.ini, Integrated_64UE and
-Integrated_64UE_HighMobility.) Results go to simulations/results/validation/.
+(--only CONFIG ... for some of them; --legacy for Integrated_64UE and
+Integrated_64UE_HighMobility, all checks; --stress for the stress-test
+scenarios Stress_LowLow, Stress_mMtcHigh, Stress_eMbbHigh and
+Stress_BothHigh, all checks, repetition 0 or --repetition N; the train's
+TurtleMobility routes are rebuilt from their recorded scripts.) Results go to
+simulations/results/validation/.
 Exit status 1 if any check fails.
 """
 
@@ -86,26 +90,33 @@ ALL_CHECKS = set(range(1, 14))
 # the validation configurations (omnetpp.ini, one repetition each) and the checks
 # that apply to each; categories: the handover categories that must occur (the
 # others, and TN->TN always, must not)
+# the 64-UE population has no UE in the TN1-TN2 overlap: no TN->TN there
+NO_TN_TN = ("TN->NTN", "NTN->TN", "NTN->NTN")
+CATEGORIES = ("TN->TN", "TN->NTN", "NTN->TN", "NTN->NTN")
 RUNS = [
     ("omnetpp.ini", "Validate_Carriers", {1, 6, 7, 8, 12, 13}, None),
-    ("omnetpp.ini", "Validate_Coverage", ALL_CHECKS, ("TN->NTN", "NTN->TN", "NTN->NTN")),
+    ("omnetpp.ini", "Validate_Coverage", ALL_CHECKS, NO_TN_TN),
     ("omnetpp.ini", "Validate_NTN_Handover", {6, 7, 8, 10, 11, 12, 13}, ("NTN->NTN",)),
-    ("omnetpp.ini", "Validate_TN_NTN_Handover", {1, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13},
-     ("TN->NTN", "NTN->TN", "NTN->NTN")),
+    ("omnetpp.ini", "Validate_TN_NTN_Handover", {1, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13}, CATEGORIES),
 ]
-# --legacy: the earlier set (Validation_Handover and two 64-UE experiments, all checks)
+# --legacy: two 64-UE experiments, all checks
 LEGACY_RUNS = [
-    ("validation.ini", "Validation_Handover", ALL_CHECKS, ("TN->NTN", "NTN->TN", "NTN->NTN")),
-    ("omnetpp.ini", "Integrated_64UE", ALL_CHECKS, ("TN->NTN", "NTN->TN", "NTN->NTN")),
-    ("omnetpp.ini", "Integrated_64UE_HighMobility", ALL_CHECKS, ("TN->NTN", "NTN->TN", "NTN->NTN")),
+    ("omnetpp.ini", "Integrated_64UE", ALL_CHECKS, NO_TN_TN),
+    ("omnetpp.ini", "Integrated_64UE_HighMobility", ALL_CHECKS, NO_TN_TN),
 ]
-CATEGORIES = ("TN->NTN", "NTN->TN", "NTN->NTN")
+# --stress: the stress-test scenarios (omnetpp.ini, 64 UEs with the train TN1 -> TN2 -> NTN -> TN2), all checks
+STRESS_RUNS = [
+    ("omnetpp.ini", config, ALL_CHECKS, CATEGORIES)
+    for config in ("Stress_LowLow", "Stress_mMtcHigh", "Stress_eMbbHigh", "Stress_BothHigh")
+]
 EARLY_EXIT_LIMIT = 5.0            # s, how early a TN->NTN handover may precede the coverage exit
 
 EXPECTED_TN_RADIUS = 2500.0       # m
 EXPECTED_TN_TX_POWER = 46.0       # dBm
 EXPECTED_TN_ANTENNA_GAIN = 18.0   # dBi
-EXPECTED_TN_IDS = {"groundBSWest": 22, "groundBSOne": 1, "groundBSEast": 23}
+EXPECTED_TN_IDS = {"groundBSWest": 22, "groundBSOne": 1}   # TN1, TN2 (west to east)
+EXPECTED_TN_SPACING = 4000.0      # m, TN1 to TN2
+EXPECTED_TN2_TO_TRACK = 24400.0   # m, TN2 to the satellites' ground track
 SLICE_CARRIER = {"ueEmbb": "carrierAggregation.componentCarrier[0]",
                  "ueMmtc": "carrierAggregation.componentCarrier[1]"}
 
@@ -191,91 +202,141 @@ def check_radius(run):
     return ok, lines
 
 
-def check_no_tn_overlap(run):
+def satellite_track(run):
+    """x of the satellites' common ground track (they fly along y), or None."""
+    sats = [run.cells[i].mobility for i in run.ntn_ids]
+    xs = {round(m.p0[0], 3) for m in sats}
+    if len(xs) != 1 or any(abs(m.v[0]) > 1e-9 for m in sats):
+        return None
+    return xs.pop()
+
+
+def check_layout(run):
+    """TN1 and TN2 4 km apart, overlapping; TN2 24.4 km from the satellites' track; TN1
+    out of every satellite's reach (tested where a satellite comes closest: abeam)."""
     lines, ok = [], True
     ue = next(iter(run.ues.values()))
+    z = ue.mobility.p0[2]
     tn = [run.cells[i] for i in sorted(run.tn_ids, key=lambda i: run.cells[i].mobility.p0[0])]
-    ue_z = ue.mobility.p0[2]
-    for i in range(len(tn)):
-        for j in range(i + 1, len(tn)):
-            a, b = tn[i].mobility.p0, tn[j].mobility.p0
-            ra = math.sqrt(EXPECTED_TN_RADIUS ** 2 - (a[2] - ue_z) ** 2)
-            rb = math.sqrt(EXPECTED_TN_RADIUS ** 2 - (b[2] - ue_z) ** 2)
-            separation = math.hypot(a[0] - b[0], a[1] - b[1])
-            if separation <= ra + rb:
-                ok = False
-            lines.append(f"{tn[i].name}-{tn[j].name}: {separation / 1e3:.3f} km apart, ground radii {ra / 1e3:.4f} + "
-                         f"{rb / 1e3:.4f} km, clearance {(separation - ra - rb) / 1e3:.3f} km")
-    # grid over the whole corridor
-    xs = [tn[0].mobility.p0[0] - 3e3 + 10.0 * i for i in range(int((tn[-1].mobility.p0[0] - tn[0].mobility.p0[0] + 6e3) / 10.0) + 1)]
-    ys = [tn[0].mobility.p0[1] + d for d in range(-2600, 2601, 100)]
-    worst = max(sum(ue.coverage.covers(c.mobility.p0, (x, y, ue_z)) for c in tn) for x in xs for y in ys)
-    if worst > 1:
+    if len(tn) != 2:
+        return False, [f"{len(tn)} terrestrial cells, expected 2"]
+    (x1, y1, h1), (x2, y2, h2) = tn[0].mobility.p0, tn[1].mobility.p0
+    r1 = math.sqrt(EXPECTED_TN_RADIUS ** 2 - (h1 - z) ** 2)
+    r2 = math.sqrt(EXPECTED_TN_RADIUS ** 2 - (h2 - z) ** 2)
+    separation = math.hypot(x2 - x1, y2 - y1)
+    overlap = r1 + r2 - separation
+    if abs(separation - EXPECTED_TN_SPACING) > 1.0 or abs(y2 - y1) > 1.0 or overlap <= 0:
         ok = False
-    lines.append(f"grid of {len(xs) * len(ys)} points over the corridor: at most {worst} terrestrial cell(s) eligible at a point")
-    # every UE at every instant
-    worst = 0
+    lines.append(f"{tn[0].name} (TN1) at x = {x1 / 1e3:g} km, {tn[1].name} (TN2) at x = {x2 / 1e3:g} km: "
+                 f"{separation / 1e3:.3f} km apart, ground radii {r1 / 1e3:.4f} km, coverage overlap "
+                 f"{overlap / 1e3:.3f} km wide along y = {y1 / 1e3:g} km (x = {(x2 - r2) / 1e3:.3f}-{(x1 + r1) / 1e3:.3f} km)")
+    track = satellite_track(run)
+    if track is None:
+        return False, lines + ["the satellites do not share one ground track along y"]
+    sats = [run.cells[i] for i in run.ntn_ids]
+    altitude = sats[0].mobility.p0[2]
+    ys = sorted(c.mobility.p0[1] for c in sats)
+    spacings = {round(b - a) for a, b in zip(ys, ys[1:])}
+    d2 = abs(track - x2)
+    if abs(d2 - EXPECTED_TN2_TO_TRACK) > 1.0 or not abs(track - x1) > d2:
+        ok = False
+    lines.append(f"{len(sats)} satellites on the track x = {track / 1e3:g} km at {altitude / 1e3:g} km, spaced "
+                 f"{sorted(s / 1e3 for s in spacings)} km; TN2 {d2 / 1e3:.3f} km and TN1 {abs(track - x1) / 1e3:.3f} km from it")
+    side = 1.0 if track > x1 else -1.0
+    near = (x1 + side * r1, y1, z)   # TN1's coverage point nearest the track
+    if ue.coverage.covers((track, y1, altitude), near):
+        ok = False
+        lines.append("TN1's satellite-side edge is within a satellite's reach")
+    else:
+        lines.append("TN1: no satellite reaches even its satellite-side edge (tested abeam, the closest pass)")
+    tower2 = (x2, y2, z)
+    lines.append(f"TN2's tower is {'within' if ue.coverage.covers((track, y2, altitude), tower2) else 'out of'} "
+                 f"reach of a satellite passing abeam")
+    # every UE at every instant: how many terrestrial cells cover it
+    in_both = 0.0
     for u in run.ues.values():
-        for t in run.times():
-            worst = max(worst, len(run.eligible(u, t, run.tn_ids)))
-    if worst > 1:
-        ok = False
-    lines.append(f"all {len(run.ues)} UEs over the run: at most {worst} terrestrial cell(s) eligible at once")
+        in_both += sum(TIME_STEP for t in run.times() if len(run.eligible(u, t, run.tn_ids)) > 1)
+    lines.append(f"UE time inside the TN1-TN2 overlap: {in_both:.1f} UE-seconds")
     return ok, lines
 
 
-def tn_gaps(run, coverage, z):
-    """x ranges along the terrestrial line not covered by any terrestrial cell, between the outer cells."""
-    tn = sorted((run.cells[i].mobility.p0 for i in run.tn_ids), key=lambda p: p[0])
-    y = tn[0][1]
-    gaps, start = [], None
-    x = tn[0][0]
-    while x <= tn[-1][0]:
-        inside = any(coverage.covers(p, (x, y, z)) for p in tn)
-        if not inside and start is None:
-            start = x
-        if inside and start is not None:
-            gaps.append((start, x))
-            start = None
-        x += 1.0
-    return y, gaps
+def sat_intervals(run, sat, point, coverage):
+    """[t_in, t_out] during which satellite sat (straight-line motion) covers the point,
+    clipped to the run, or None: the closest approach, then bisection to 1 us."""
+    m = sat.mobility
+    speed2 = sum(v * v for v in m.v)
+    t_star = -sum((p - q) * v for p, q, v in zip(m.p0, point, m.v)) / speed2 if speed2 else 0.0
+    if not coverage.covers(m.at(t_star), point):
+        return None
+
+    def edge(inside, outside):
+        while abs(outside - inside) > 1e-6:
+            mid = (inside + outside) / 2
+            if coverage.covers(m.at(mid), point):
+                inside = mid
+            else:
+                outside = mid
+        return inside
+    t_in, t_out = edge(t_star, t_star - 60.0), edge(t_star, t_star + 60.0)
+    if t_out < 0 or t_in > run.duration:
+        return None
+    return max(t_in, 0.0), min(t_out, run.duration)
 
 
-def check_gap_bridging(run):
+def satellite_timeline(run, point, coverage, carrier):
+    """(longest time without any satellite covering the point, shortest overlap between
+    consecutive satellites) over the run, for the satellites supporting carrier."""
+    spans = sorted(iv for c in run.cells.values() if c.id in run.ntn_ids and run.cell_supports(c, carrier)
+                   for iv in [sat_intervals(run, c, point, coverage)] if iv)
+    if not spans:
+        return run.duration, None
+    gap, overlap, reach = spans[0][0], None, spans[0][1]
+    for a, b in spans[1:]:
+        if a > reach:
+            gap = max(gap, a - reach)
+        else:
+            overlap = min(overlap, reach - a) if overlap is not None else reach - a
+        reach = max(reach, b)
+    return max(gap, run.duration - reach), overlap
+
+
+def check_satellite_edge(run):
+    """The satellites cover TN2's satellite-side edge and the zone beyond it, every instant."""
     lines, ok = [], True
     ue = next(iter(run.ues.values()))
     coverage, z = ue.coverage, ue.mobility.p0[2]
-    y0, gaps = tn_gaps(run, coverage, z)
-    sats = [run.cells[i] for i in run.ntn_ids]
-    carriers = sorted({u.carrier for u in run.ues.values()})
-    times = run.times(0.2)
-    ys = [y0 - 150.0, y0, y0 + 150.0]
-
-    def worst_count(points):
-        least = None
-        for t in times:
-            positions = [s.mobility.at(t) for s in sats]
+    track = satellite_track(run)
+    if track is None:
+        return False, ["the satellites do not share one ground track along y"]
+    tn2 = min((run.cells[i] for i in run.tn_ids), key=lambda c: abs(c.mobility.p0[0] - track))
+    x2, y0, h2 = tn2.mobility.p0
+    r2 = math.sqrt(EXPECTED_TN_RADIUS ** 2 - (h2 - z) ** 2)
+    side = 1.0 if track > x2 else -1.0
+    carriers = sorted({u.carrier for u in run.ues.values()}, key=run.cc_name)
+    worst_gap, worst_overlap = 0.0, None
+    for dy in (-150.0, 0.0, 150.0):
+        edge = x2 + side * math.sqrt(r2 * r2 - dy * dy)
+        for d in (1.0, 50.0, 100.0, 300.0, 1000.0, 3000.0):
             for cc in carriers:
-                capable = [p for s, p in zip(sats, positions) if any(run.cc_frequency[c] == run.cc_frequency[cc] for c in s.carriers)]
-                for pt in points:
-                    n = sum(coverage.covers(p, pt) for p in capable)
-                    least = n if least is None else min(least, n)
-        return least
-
-    for lo, hi in gaps:
-        points = [(lo + (hi - lo) * i / 50, y, z) for i in range(51) for y in ys]
-        least = worst_count(points)
-        if not least:
-            ok = False
-        lines.append(f"gap x = {lo / 1e3:.3f}-{hi / 1e3:.3f} km: at least {least} satellite(s) covering every point, "
-                     f"on every slice carrier, at every 0.2 s of the run")
-    # terrestrial-to-satellite overlap where the UEs leave and enter the terrestrial cells
-    edges = sorted({e for gap in gaps for e in gap})
-    points = [(e + side * d, y, z) for e in edges for side in (-1, 1) for d in (1.0, 100.0, 300.0) for y in ys]
-    least = worst_count(points)
-    if not least:
+                gap, overlap = satellite_timeline(run, (edge + side * d, y0 + dy, z), coverage, cc)
+                worst_gap = max(worst_gap, gap)
+                if overlap is not None:
+                    worst_overlap = overlap if worst_overlap is None else min(worst_overlap, overlap)
+    if worst_gap > 0:
         ok = False
-    lines.append(f"terrestrial coverage edges (up to 300 m inside and outside): at least {least} satellite(s) covering")
+    lines.append(f"beyond TN2's satellite-side edge (1 m to 3 km, y = {y0 / 1e3:g} km +-150 m), every slice carrier: "
+                 f"longest time without a satellite {worst_gap:.6f} s; consecutive satellites overlap there at least "
+                 f"{worst_overlap if worst_overlap is not None else 0:.3f} s")
+    # how far TN2's coverage reaches into the always-covered zone (along y0)
+    edge = x2 + side * r2
+    inside = 0.0
+    while inside < r2 and satellite_timeline(run, (edge - side * (inside + 1.0), y0, z), coverage, carriers[0])[0] == 0:
+        inside += 1.0
+    lines.append(f"TN2's coverage reaches {inside:.0f} m into the zone where a satellite is always present "
+                 f"(TN2 edge at x = {edge / 1e3:.4f} km)")
+    for d in (100.0, 300.0, 1000.0):
+        gap, _ = satellite_timeline(run, (edge - side * d, y0, z), coverage, carriers[0])
+        lines.append(f"  {d:g} m inside TN2's edge: no satellite for {gap:.2f} s of the run at most at a stretch")
     return ok, lines
 
 
@@ -287,6 +348,31 @@ def check_tn_to_ntn(run, entering):
         handovers = run.handovers(ue.name)
         for t_edge, _, tn in crossings:
             exercised += 1
+            # a crossing inside another terrestrial cell's coverage (the TN1-TN2 overlap)
+            # is not a TN-NTN edge: the UE stays under terrestrial coverage
+            other = run.tn_covering(ue, t_edge - CROSSING_STEP if entering else t_edge) - {tn}
+            if other and entering:
+                lines.append(f"{ue.name}: entered cell {tn} at {t_edge:.3f} s inside cell(s) {sorted(other)} "
+                             f"(TN-TN overlap: the signals decide when it changes cell)")
+                continue
+            if other:
+                # leaving a terrestrial cell inside another: it must be on that one by then
+                t_check = t_edge + run.grace
+                cell = run.serving_at(ue.name, t_check)
+                moved = [h for h in handovers if h[1] == tn and h[2] in other and h[0] <= t_check]
+                if cell not in other:
+                    ok = False
+                    lines.append(f"{ue.name}: left cell {tn} at {t_edge:.3f} s inside cell(s) {sorted(other)}, but "
+                                 f"is on cell {cell} at {t_check:.3f} s")
+                elif moved:
+                    t_ho = moved[-1][0]
+                    d = math.dist(ue.mobility.at(t_ho), run.cells[tn].mobility.at(t_ho)) / 1e3
+                    lines.append(f"{ue.name}: left cell {tn} at {t_edge:.3f} s inside cell {cell}; TN->TN handover "
+                                 f"{tn}->{moved[-1][2]} completed at {t_ho:.3f} s ({t_ho - t_edge:+.3f} s, {d:.3f} km "
+                                 f"from cell {tn})")
+                else:
+                    lines.append(f"{ue.name}: left cell {tn} at {t_edge:.3f} s inside cell {cell}, already served by it")
+                continue
             if entering:
                 # the first NTN->TN handover into this cell while the UE is inside it
                 t_leave = min([t for t, kind, cell in all_crossings if kind == "exit" and cell == tn and t > t_edge],
@@ -520,12 +606,10 @@ def check_categories(run, expected=CATEGORIES):
             ok = False
         lines.append(f"{category:9s} observed {counts[category]:4d} times, by {len(ues[category])} UEs"
                      + ("" if wanted else " (must not occur in this configuration)"))
-    # the terrestrial cells never overlap: a direct TN->TN handover would mean they do
-    if counts["TN->TN"]:
+    for category in sorted(set(counts) - set(CATEGORIES)):
         ok = False
-    lines.append(f"TN->TN    observed {counts['TN->TN']:4d} times (not possible without terrestrial overlap; "
-                 f"TN->NTN->TN instead)")
-    # serving-cell sequences of the UEs that pass from one terrestrial cell to another
+        lines.append(f"{category:9s} observed {counts[category]:4d} times (unexpected)")
+    # serving-cell sequences of the UEs that are served by more than one terrestrial cell
     tn_label = {cell_id: f"TN{n}" for n, cell_id in
                 enumerate(sorted(run.tn_ids, key=lambda i: run.cells[i].mobility.p0[0]), start=1)}
     for ue in run.ues.values():
@@ -664,12 +748,15 @@ def main():
                         help="repetition (seed) of Validate_Coverage / the 64-UE experiments to check")
     parser.add_argument("--only", nargs="+", metavar="CONFIG", help="check only these configurations")
     parser.add_argument("--legacy", action="store_true",
-                        help="the earlier set: Validation_Handover, Integrated_64UE, Integrated_64UE_HighMobility")
+                        help="Integrated_64UE and Integrated_64UE_HighMobility, all checks")
+    parser.add_argument("--stress", action="store_true",
+                        help="the stress-test scenarios Stress_LowLow, _mMtcHigh, _eMbbHigh, _BothHigh")
     args = parser.parse_args()
 
     report = Report()
-    chosen = [r for r in (LEGACY_RUNS if args.legacy else RUNS) if not args.only or r[1] in args.only]
-    deterministic = {"Validation_Handover", "Validate_Carriers", "Validate_NTN_Handover", "Validate_TN_NTN_Handover"}
+    chosen = [r for r in (LEGACY_RUNS if args.legacy else STRESS_RUNS if args.stress else RUNS)
+              if not args.only or r[1] in args.only]
+    deterministic = {"Validate_Carriers", "Validate_NTN_Handover", "Validate_TN_NTN_Handover"}
     runs = [(ini, config, 0 if config in deterministic else args.repetition) for ini, config, _, _ in chosen]
     if args.run:
         run_simulations(runs, args.results)
@@ -684,10 +771,13 @@ def main():
               f"{len(run.ntn_ids)} satellite cells, {run.duration:g} s; per-handover records: {base}.handovers.csv ===")
         checks = [
             (1, "terrestrial coverage radius 2.5 km (configuration and simulated PHY)", check_radius),
-            (2, "no location eligible for two terrestrial cells", check_no_tn_overlap),
-            (3, "satellites bridge both terrestrial gaps", check_gap_bridging),
-            (4, "TN->NTN handover when leaving terrestrial coverage", lambda r: check_tn_to_ntn(r, entering=False)),
-            (5, "NTN->TN handover when entering terrestrial coverage", lambda r: check_tn_to_ntn(r, entering=True)),
+            (2, "layout: TN1 and TN2 overlap, TN2 24.4 km from the satellites' track, TN1 out of their reach",
+             check_layout),
+            (3, "satellites always cover TN2's satellite-side edge and the zone beyond it", check_satellite_edge),
+            (4, "TN->NTN handover when leaving terrestrial coverage (TN->TN when leaving TN1 inside TN2)",
+             lambda r: check_tn_to_ntn(r, entering=False)),
+            (5, "NTN->TN handover when entering terrestrial coverage from satellite-only coverage",
+             lambda r: check_tn_to_ntn(r, entering=True)),
             (6, "NTN->NTN handovers driven by the satellite motion", check_ntn_to_ntn),
             (7, "carrier preservation: every UE keeps its slice carrier through every handover",
              lambda r: check_carriers(r, records)),

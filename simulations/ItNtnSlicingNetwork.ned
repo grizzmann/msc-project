@@ -23,33 +23,34 @@ import simu5g.world.radio.LteChannelControl;
 
 //
 // Integrated terrestrial / non-terrestrial (IT-NTN) access network of the paper:
-// three terrestrial gNodeBs with non-overlapping coverage, 20 LEO satellite
-// gNodeBs (satellite1..satellite9 and satelliteExtra[0..10]) bridging the gaps
-// between them, and two UE populations served by a 5G core:
+// two terrestrial gNodeBs whose coverage overlaps, 20 LEO satellite gNodeBs
+// (satellite1..satellite9 and satelliteExtra[0..10]) passing beside them, and
+// two UE populations served by a 5G core:
 //
 //   ueEmbb[0..numEmbbUes-1]  eMBB slice UEs
 //   ueMmtc[0..numMmtcUes-1]  mMTC slice UEs
 //
-// Terrestrial cells (TN), 6 km apart along y = 1 km, each with a 2.5 km
-// coverage radius, so no two of them overlap:
+// Terrestrial cells (TN), 4 km apart along y = 1 km, each with a 2.5 km
+// coverage radius, so that their coverage overlaps by 1 km; the satellites fly
+// along x = 75 km, 24.4 km from TN2 (positions in omnetpp.ini):
 //
-//   TN1  groundBSWest  cell 22  x = 67 km
-//   TN2  groundBSOne   cell 1   x = 73 km
-//   TN3  groundBSEast  cell 23  x = 79 km
+//   TN1  groundBSWest  cell 22  x = 46.6 km   never in a satellite footprint
+//   TN2  groundBSOne   cell 1   x = 50.6 km   its far edge inside the satellites'
+//                                             always-covered zone
 //
 // The data network (serverOne for eMBB traffic and serverMmtc for mMTC traffic,
 // behind routerOne) reaches the anchor UPF (upf),
 // which serves every gNodeB through an intermediate UPF of its own: iUpf1..iUpf9
-// and iUpfExtra[0..10] for satellites; iUpfWest, iUpf10 and iUpfEast for TN1,
-// TN2 and TN3. X2 links join every terrestrial cell to every satellite, and
-// satellites up to two positions apart: these are the pairs whose coverage can
-// overlap, allowing TN<->NTN and NTN<->NTN handovers. The terrestrial cells are
-// not joined to each other, since their coverage never overlaps.
+// and iUpfExtra[0..10] for satellites; iUpfWest and iUpf10 for TN1 and TN2.
+// X2 links join the cells whose coverage can overlap: TN1 and TN2, TN2 and
+// every satellite, and satellites up to two positions apart. This allows
+// TN->TN (TN1->TN2), TN<->NTN (at TN2) and NTN->NTN handovers. TN1 has no X2
+// link to the satellites: no satellite footprint reaches it.
 //
 // The cell IDs follow the paper's serving-cell plots: groundBSOne is cell 1,
-// satelliteK is cell K+1 and satelliteExtra[i] is cell i+11; the two terrestrial
-// cells added after them are cells 22 and 23. UE node IDs are assigned by
-// Simu5G from 1025 upwards and cannot collide with these.
+// satelliteK is cell K+1 and satelliteExtra[i] is cell i+11; TN1 is cell 22.
+// UE node IDs are assigned by Simu5G from 1025 upwards and cannot collide with
+// these.
 //
 network ItNtnSlicingNetwork
 {
@@ -141,11 +142,8 @@ network ItNtnSlicingNetwork
         iUpfWest: Upf {
             @display("p=631,770");
         }
-        iUpfEast: Upf {
-            @display("p=631,710");
-        }
 
-        //# terrestrial gNodeBs: TN1 (cell 22), TN2 (cell 1), TN3 (cell 23)
+        //# terrestrial gNodeBs: TN1 (cell 22), TN2 (cell 1)
         groundBSWest: gNodeB {
             macNodeId = 22;
             @display("p=820,770;is=l");
@@ -153,10 +151,6 @@ network ItNtnSlicingNetwork
         groundBSOne: gNodeB {
             macNodeId = 1;
             @display("p=906,770;is=l");
-        }
-        groundBSEast: gNodeB {
-            macNodeId = 23;
-            @display("p=992,770;is=l");
         }
 
         //# LEO satellite gNodeBs (cells 2..21)
@@ -238,25 +232,14 @@ network ItNtnSlicingNetwork
         iUpf10.pppg++ <--> Eth10G <--> groundBSOne.ppp;
         upf.pppg++ <--> Eth10G <--> iUpfWest.pppg++;
         iUpfWest.pppg++ <--> Eth10G <--> groundBSWest.ppp;
-        upf.pppg++ <--> Eth10G <--> iUpfEast.pppg++;
-        iUpfEast.pppg++ <--> Eth10G <--> groundBSEast.ppp;
         for i=0..10 {
             upf.pppg++ <--> Eth10G <--> iUpfExtra[i].pppg++;
             iUpfExtra[i].pppg++ <--> Eth10G <--> satelliteExtra[i].ppp;
         }
 
-        // X2: every satellite passes over all three terrestrial cells, so each
-        // terrestrial cell is joined to every satellite. No terrestrial-to-
-        // terrestrial X2: the terrestrial cells never overlap.
-        groundBSWest.x2++ <--> Eth10G <--> satellite1.x2++;
-        groundBSWest.x2++ <--> Eth10G <--> satellite2.x2++;
-        groundBSWest.x2++ <--> Eth10G <--> satellite3.x2++;
-        groundBSWest.x2++ <--> Eth10G <--> satellite4.x2++;
-        groundBSWest.x2++ <--> Eth10G <--> satellite5.x2++;
-        groundBSWest.x2++ <--> Eth10G <--> satellite6.x2++;
-        groundBSWest.x2++ <--> Eth10G <--> satellite7.x2++;
-        groundBSWest.x2++ <--> Eth10G <--> satellite8.x2++;
-        groundBSWest.x2++ <--> Eth10G <--> satellite9.x2++;
+        // X2 between the cells whose coverage can overlap: TN1-TN2, TN2 and every
+        // satellite (TN1 is out of every satellite footprint, so it has none).
+        groundBSWest.x2++ <--> Eth10G <--> groundBSOne.x2++;
         groundBSOne.x2++ <--> Eth10G <--> satellite1.x2++;
         groundBSOne.x2++ <--> Eth10G <--> satellite2.x2++;
         groundBSOne.x2++ <--> Eth10G <--> satellite3.x2++;
@@ -266,19 +249,8 @@ network ItNtnSlicingNetwork
         groundBSOne.x2++ <--> Eth10G <--> satellite7.x2++;
         groundBSOne.x2++ <--> Eth10G <--> satellite8.x2++;
         groundBSOne.x2++ <--> Eth10G <--> satellite9.x2++;
-        groundBSEast.x2++ <--> Eth10G <--> satellite1.x2++;
-        groundBSEast.x2++ <--> Eth10G <--> satellite2.x2++;
-        groundBSEast.x2++ <--> Eth10G <--> satellite3.x2++;
-        groundBSEast.x2++ <--> Eth10G <--> satellite4.x2++;
-        groundBSEast.x2++ <--> Eth10G <--> satellite5.x2++;
-        groundBSEast.x2++ <--> Eth10G <--> satellite6.x2++;
-        groundBSEast.x2++ <--> Eth10G <--> satellite7.x2++;
-        groundBSEast.x2++ <--> Eth10G <--> satellite8.x2++;
-        groundBSEast.x2++ <--> Eth10G <--> satellite9.x2++;
         for i=0..10 {
-            groundBSWest.x2++ <--> Eth10G <--> satelliteExtra[i].x2++;
             groundBSOne.x2++ <--> Eth10G <--> satelliteExtra[i].x2++;
-            groundBSEast.x2++ <--> Eth10G <--> satelliteExtra[i].x2++;
         }
 
         // Satellite footprints overlap only up to two positions apart.
