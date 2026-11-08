@@ -38,7 +38,7 @@ default:
 | mMTC (48) | 36 (`ueMmtc[0..35]`) | 12 pedestrians, 1.5 m/s (`ueMmtc[36..47]`) |
 
 The stationary UEs lie in three equal clusters along y = 1 km (±150 m in x,
-±100 m in y): at TN1, at TN2, and in the satellite-only zone at x = 56 km,
+10–100 m to either side in y, never within 10 m of a gNodeB): at TN1, at TN2, and in the satellite-only zone at x = 56 km,
 2.9 km beyond TN2's edge. In 60 s a pedestrian moves only 90 m and a vehicle
 600 m, so every mobile UE starts just before TN2's satellite-side edge
 (x = 53.1 km), half heading out (TN2→NTN), half heading in (NTN→TN2):
@@ -85,14 +85,18 @@ complete NR frame or guard-period configuration.
 | `Validate_NTN_Handover` | integrated | 4 | 60 s | 1 | NTN→NTN only (UEs beyond TN2) |
 | `Validate_TN_NTN_Handover` | integrated | 6 | 60 s | 1 | deterministic TN→TN and TN↔NTN trajectories |
 | `Capacity_Calibration` | integrated | 64 | 60 s | 10 (pilot) | each carrier alone, 5 rates |
-| `Integrated_64UE` | integrated | 64 | 60 s | 20 | **principal**, reference workload |
+| `Integrated_64UE` | integrated | 71 (19 eMBB + 52 mMTC; the name is historical) | 60 s | 20 | **principal**, reference workload; not yet run on the current layout |
 | `Isolation_SingleCell` | single cell | 64 | 60 s | 20 | both slices 40% (baseline) |
 | `Isolation_SingleCell_mMTC_High` / `_eMBB_High` / `_Both_High` | single cell | 64 | 60 s | 20 each | 40/140, 140/40, 140/140% |
 | `Isolation_mMTC_High` / `_eMBB_High` / `_Both_High` | integrated | 64 | 60 s | 20 each | 40/140, 140/40, 140/140% (baseline `Load_L1_LowLow`) |
 | `Scalability_32UE` / `_128UE` / `_256UE` | integrated | 32/128/256 | 60 s | 20 each | reference workload |
 | `Mobility_Sensitivity` | integrated | 64 | 60 s | 20 | eMBB vehicles at 20 m/s |
 | `StressTN2_Capacity` | integrated | 71 | 10 s | 1 | TN2's capacity for the train stopped at C |
-| `Stress_LowLow` / `_mMtcHigh` / `_eMbbHigh` / `_BothHigh` | integrated | 71 | 60 s | 20 each | train at 40/40, 40/140, 140/40, 140/140% of that capacity |
+| `Stress_LowLow` / `_mMtcHigh` / `_eMbbHigh` / `_BothHigh` | integrated | 71 | 60 s | 10 each | train at 40/40, 40/140, 140/40, 140/140% of that capacity |
+| `SharedCarrier_Capacity` | integrated | 71 | 10 s | 1 | the shared carrier's capacity for the train stopped at C |
+| `SharedCarrier_LowLow` / `_mMtcHigh` / `_eMbbHigh` / `_BothHigh` | integrated | 71 | 60 s | 10 each | the four stress scenarios with both slices on one carrier (102 RBs at 3900 MHz, same total spectrum and power per RB) |
+| `Harsh_LowLow` / `Harsh_BothHigh` | integrated | 71 | 60 s | 10 each | stress baseline and both overloaded, with DL interference and line of sight drawn from the 3GPP probabilities |
+| `Timing_LowLow` | integrated | 71 | 60 s | 10 | stress baseline, the train leaving 1.8 s + 0.32 s x repetition after the start: one whole satellite spacing over the 10 repetitions |
 
 Further configurations from the earlier plan are kept on the same sections:
 `Load_L1_LowLow` … `Load_L7_mMtcOnly` (L2–L4 are the same runs as
@@ -154,6 +158,9 @@ traffic starts cover the initial cell scan and attachment, the first on-demand D
 connections and the scheduler and queue warm-up. Application metrics count the
 packets sent between 5 s and 59 s, so each has at least 1 s to arrive. Handover
 metrics use the whole run, since a handover is an event, not a rate.
+
+The scripts behind the stress-test, shared-carrier, harsher-radio and
+train-timing results are in `analysis/stress/` (see its README).
 
 ### Aggregating the repetitions
 
@@ -312,7 +319,8 @@ python3 ../analysis/carrier_cell_metrics.py results/Isolation_mMtcSweep results/
 
 The adjacent Simu5G checkout carries these changes (the first four in its
 commit `8aec425`, the handover signals in `93ae80e`, the per-carrier
-statistics and the speed-up uncommitted):
+statistics and the speed-up in `f20f409`, the handling of very small grants
+in `78fc9d0`):
 
 - `LteMacEnb.servedBlocksDlPerCarrierInterval` (default 0, off) enables the
   per-carrier DL resource-block statistic.
@@ -351,6 +359,17 @@ statistics and the speed-up uncommitted):
   time instead of walking the whole queue. An overloaded single-cell run
   (48 mMTC UEs at 3 Mbit/s, 15 s) went from 168 s to 42 s with every scalar
   and vector sample unchanged; 60 s overload runs had taken 1–2.5 h.
+- `LteMacEnb`: leftover RLC PDUs of very small NR DL grants (a few bytes, on a
+  leftover RB of a poor link). No RLC request is made when the scheduler planned
+  no SDU, as the RLC could still carve a segment that nothing took; and when the
+  RLC cannot fill a planned PDU, the MAC PDU is built from those that arrived. A
+  segment left in the MAC queue offset the count of the next grant, ending the
+  run with "Abnormal queue length". This ended all 20 `Harsh_*` runs and did not
+  occur in the others: full reruns of repetition 0 of `Harsh_LowLow`,
+  `Harsh_BothHigh`, `Stress_BothHigh` and `SharedCarrier_BothHigh` match
+  sample for sample. Why the
+  scheduler and the RLC can disagree on a segment's state by a few bytes on such
+  links is not traced further.
 
 ## Per-handover records
 
@@ -386,18 +405,19 @@ abstracted by Simu5G and are not measurements:
   data is forwarded to the target and held there.
 
 Because a started handover always completes, a handover can only fail by a
-connection loss (detach) shortly after it. A zero failure count therefore
-reflects the model, not robustness.
+connection loss (detach) shortly after it, or by reaching a target that no
+longer covers the UE at completion. A zero failure count therefore reflects the
+model, not robustness. Radio link failure is not modelled.
 
 **Per attempt:**
-- category (TN→TN, TN→NTN, NTN→TN, NTN→NTN; TN→TN cannot occur in this
-  topology and is reported as 0);
+- category (TN→TN, TN→NTN, NTN→TN, NTN→NTN);
 - report, start and completion times;
 - source and target cell and network type;
 - carrier before and after, with its evidence and preservation;
 - target coverage at start and completion;
-- outcome: success, failure (not completed, or connection lost within 1 s) or
-  pending at the end of the run;
+- outcome: success, failure (not completed, connection lost within 1 s, or the
+  target no longer covering the UE at completion) or pending at the end of the
+  run;
 - ping-pong (back to the source within 1 s of completion).
 
 **Interruption, from data:**

@@ -112,7 +112,7 @@ STRESS_RUNS = [
 EARLY_EXIT_LIMIT = 5.0            # s, how early a TN->NTN handover may precede the coverage exit
 
 EXPECTED_TN_RADIUS = 2500.0       # m
-EXPECTED_TN_TX_POWER = 46.0       # dBm
+EXPECTED_TN_TX_POWER = 28.92      # dBm per resource block (46 dBm total over 51 RBs)
 EXPECTED_TN_ANTENNA_GAIN = 18.0   # dBi
 EXPECTED_TN_IDS = {"groundBSWest": 22, "groundBSOne": 1}   # TN1, TN2 (west to east)
 EXPECTED_TN_SPACING = 4000.0      # m, TN1 to TN2

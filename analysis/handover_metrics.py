@@ -35,12 +35,14 @@ attempt     a handover execution start between two cells (handoverStart with a
             connection events, counted separately.
 success     the attempt completed (servingCell became the target) and the UE did
             not lose its connection (detach) within failure_window after it.
-failure     the attempt did not complete, or the UE lost its connection within
-            failure_window after completion. Attempts started too late to
-            complete before the end of the run are "pending" and excluded.
-            In this model preparation cannot fail and an execution always
-            completes, so failures can only appear as post-handover connection
-            losses: a zero failure count reflects the model, not robustness.
+failure     the attempt did not complete, the UE lost its connection within
+            failure_window after completion, or the target did not cover the UE
+            at completion (the decision can rest on a beacon up to 2 s old and
+            nothing rechecks coverage; the simulator completes the handover, a
+            real network would not). Attempts started too late to complete
+            before the end of the run are "pending" and excluded. In this model
+            preparation cannot fail and an execution always completes, so the
+            other failures reflect the model, not robustness.
 declined    a measurement report not followed by an execution start (network
             policy declined it; the default policy never declines).
 ping-pong   a completed handover A->B followed by a handover B->A that starts
@@ -271,6 +273,8 @@ def handover_metrics(run, base_records, opts=None):
                 m["outcome"] = "failure_not_completed"
             elif detach_after is not None:
                 m["outcome"] = "failure_connection_lost"
+            elif rec.get("target_covers_at_completion") is False:
+                m["outcome"] = "failure_target_out_of_coverage"
             else:
                 m["outcome"] = "success"
             m["execution_s"] = _r(None if tc is None else tc - ts)

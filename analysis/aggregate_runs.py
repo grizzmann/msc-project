@@ -96,7 +96,7 @@ CARRIER_METRICS = ["connected_ues", "active_ues", "mac_offered_mbps", "rbs", "ut
 CARRIER_SUMMED = ["connected_ues", "active_ues", "mac_offered_mbps", "rbs", "acked_mbps", "harq_drop_B",
                   "buffer_drop_B", "release_drop_B", "release_harq_B", "backlog_mean_B"]
 HANDOVER_COUNTS = ["attempts", "success", "failure", "failure_not_completed", "failure_connection_lost",
-                   "pending", "ping_pong"]
+                   "failure_target_out_of_coverage", "pending", "ping_pong"]
 HANDOVER_CONTINUOUS = ["execution_s", "dl_interruption_s", "app_gap_s", "ho_window_pdr", "ho_excess_lost",
                        "recovery_s", "goodput_before_mbps", "goodput_after_mbps"]
 
@@ -280,6 +280,7 @@ def run_values(run):
         out.append(("handover", key, "failure", float(sum(o.startswith("failure") for o in outcomes))))
         out.append(("handover", key, "failure_not_completed", float(count("failure_not_completed"))))
         out.append(("handover", key, "failure_connection_lost", float(count("failure_connection_lost"))))
+        out.append(("handover", key, "failure_target_out_of_coverage", float(count("failure_target_out_of_coverage"))))
         out.append(("handover", key, "pending", float(count("pending"))))
         out.append(("handover", key, "ping_pong", float(sum(number(r.get("ping_pong")) == 1.0 for r in recs))))
         completed = [r for r in recs if r.get("t_complete_s", "") != ""]
