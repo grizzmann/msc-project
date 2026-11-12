@@ -23,8 +23,8 @@ import simu5g.world.radio.LteChannelControl;
 
 //
 // Integrated terrestrial / non-terrestrial (IT-NTN) access network of the paper:
-// two terrestrial gNodeBs whose coverage overlaps, 20 LEO satellite gNodeBs
-// (satellite1..satellite9 and satelliteExtra[0..10]) passing beside them, and
+// two terrestrial gNodeBs whose coverage overlaps, 31 LEO satellite gNodeBs
+// (satellite1..satellite9 and satelliteExtra[0..21]) passing beside them, and
 // two UE populations served by a 5G core:
 //
 //   ueEmbb[0..numEmbbUes-1]  eMBB slice UEs
@@ -41,14 +41,16 @@ import simu5g.world.radio.LteChannelControl;
 // The data network (serverOne for eMBB traffic and serverMmtc for mMTC traffic,
 // behind routerOne) reaches the anchor UPF (upf),
 // which serves every gNodeB through an intermediate UPF of its own: iUpf1..iUpf9
-// and iUpfExtra[0..10] for satellites; iUpfWest and iUpf10 for TN1 and TN2.
+// and iUpfExtra[0..21] for satellites; iUpfWest and iUpf10 for TN1 and TN2.
 // X2 links join the cells whose coverage can overlap: TN1 and TN2, TN2 and
 // every satellite, and satellites up to two positions apart. This allows
 // TN->TN (TN1->TN2), TN<->NTN (at TN2) and NTN->NTN handovers. TN1 has no X2
 // link to the satellites: no satellite footprint reaches it.
 //
 // The cell IDs follow the paper's serving-cell plots: groundBSOne is cell 1,
-// satelliteK is cell K+1 and satelliteExtra[i] is cell i+11; TN1 is cell 22.
+// satelliteK is cell K+1, satelliteExtra[i] is cell i+11 up to i = 10 and
+// cell i+12 from i = 11 (cells 23..33, added so that the 90 s runs always
+// have a satellite overhead); TN1 is cell 22.
 // UE node IDs are assigned by Simu5G from 1025 upwards and cannot collide with
 // these.
 //
@@ -136,7 +138,7 @@ network ItNtnSlicingNetwork
         iUpf10: Upf {
             @display("p=631,108");
         }
-        iUpfExtra[11]: Upf {
+        iUpfExtra[22]: Upf {
             @display("p=700,80,column,30");
         }
         iUpfWest: Upf {
@@ -153,7 +155,7 @@ network ItNtnSlicingNetwork
             @display("p=906,770;is=l");
         }
 
-        //# LEO satellite gNodeBs (cells 2..21)
+        //# LEO satellite gNodeBs (cells 2..21 and 23..33)
         satellite1: gNodeB {
             macNodeId = 2;
             @display("p=1271,689;i=device/satellite;is=l");
@@ -190,8 +192,8 @@ network ItNtnSlicingNetwork
             macNodeId = 10;
             @display("p=1271,129;i=device/satellite;is=l");
         }
-        satelliteExtra[11]: gNodeB {
-            macNodeId = 11 + index;
+        satelliteExtra[22]: gNodeB {
+            macNodeId = index < 11 ? 11 + index : 12 + index;   // 22 is TN1
             @display("p=1350,80,column,30;i=device/satellite;is=l");
         }
 
@@ -232,7 +234,7 @@ network ItNtnSlicingNetwork
         iUpf10.pppg++ <--> Eth10G <--> groundBSOne.ppp;
         upf.pppg++ <--> Eth10G <--> iUpfWest.pppg++;
         iUpfWest.pppg++ <--> Eth10G <--> groundBSWest.ppp;
-        for i=0..10 {
+        for i=0..21 {
             upf.pppg++ <--> Eth10G <--> iUpfExtra[i].pppg++;
             iUpfExtra[i].pppg++ <--> Eth10G <--> satelliteExtra[i].ppp;
         }
@@ -249,7 +251,7 @@ network ItNtnSlicingNetwork
         groundBSOne.x2++ <--> Eth10G <--> satellite7.x2++;
         groundBSOne.x2++ <--> Eth10G <--> satellite8.x2++;
         groundBSOne.x2++ <--> Eth10G <--> satellite9.x2++;
-        for i=0..10 {
+        for i=0..21 {
             groundBSOne.x2++ <--> Eth10G <--> satelliteExtra[i].x2++;
         }
 
@@ -272,10 +274,10 @@ network ItNtnSlicingNetwork
         satellite8.x2++ <--> Eth10G <--> satelliteExtra[0].x2++;
         satellite9.x2++ <--> Eth10G <--> satelliteExtra[0].x2++;
         satellite9.x2++ <--> Eth10G <--> satelliteExtra[1].x2++;
-        for i=0..9 {
+        for i=0..20 {
             satelliteExtra[i].x2++ <--> Eth10G <--> satelliteExtra[i+1].x2++;
         }
-        for i=0..8 {
+        for i=0..19 {
             satelliteExtra[i].x2++ <--> Eth10G <--> satelliteExtra[i+2].x2++;
         }
 }

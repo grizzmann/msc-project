@@ -6,11 +6,12 @@ This is a NED/INI-only OMNeT++ project. It depends on OMNeT++ 6.4, INET
 model uses APIs from that checkout; other Simu5G versions may not provide the
 same parameters or behavior.
 
-`simulations/ItNtnSlicingNetwork.ned` defines two terrestrial gNodeBs, 20
+`simulations/ItNtnSlicingNetwork.ned` defines two terrestrial gNodeBs, 31
 satellite gNodeBs, two parameterized UE populations, a data network and 5G
 core. The terrestrial cells lie 4 km apart along y = 1 km, each with a 2.5 km
 coverage radius, so their coverage overlaps by 1 km. The satellites fly along
-x = 75 km at 600 km altitude, 24 km apart, 24.4 km from TN2; each covers a
+x = 75 km at 600 km altitude, 24 km apart (the leading one starts abeam the
+gNodeBs at y = 1 km, 15 km ahead of the next), 24.4 km from TN2; each covers a
 25.04 km-radius footprint, so a point up to 21.98 km from their track
 (x ≥ 53.02 km) always has a satellite overhead, and a point up to 25.04 km
 (x ≥ 49.96 km) only at times:
