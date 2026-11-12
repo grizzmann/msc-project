@@ -98,7 +98,7 @@ complete NR frame or guard-period configuration.
 | `Harsh_LowLow` / `_mMtcHigh` / `_eMbbHigh` / `_BothHigh` | integrated | 71 | 90 s | 10 each | the four stress scenarios with DL interference and line of sight drawn from the 3GPP probabilities |
 | `StressSat_Capacity` | integrated | 71 | 10 s | 1 | the satellites' capacity for the train at its stop |
 | `Light_LowLow` / `_mMtcHigh` / `_eMbbHigh`, `SharedLight_LowLow` / `_mMtcHigh` / `_eMbbHigh` | integrated | 71 | 90 s | 10 each | separated and shared carrier: train at 10/10, 10/140, 140/10% of TN2's capacity, a baseline light for the satellites too |
-| `Timing_LowLow` | integrated | 71 | 90 s | 10 | stress baseline, the train leaving 1.8 s + 0.32 s x repetition after the start: one whole satellite spacing over the 10 repetitions |
+| `Timing_LowLow` | integrated | 71 | 90 s | 20 | stress baseline, the train leaving 1.8 s + 0.16 s x repetition after the start: one whole satellite spacing over the 20 repetitions |
 
 Further configurations from the earlier plan are kept on the same sections:
 `Load_L1_LowLow` … `Load_L7_mMtcOnly` (L2–L4 are the same runs as
