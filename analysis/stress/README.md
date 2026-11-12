@@ -16,6 +16,7 @@ python3 $S/gnb_summary.py gnb.json SharedCarrier_
 python3 $S/sinr_summary.py sinr.json SharedCarrier_
 python3 $S/isolation_compare.py stress_group.json Stress_ group.json SharedCarrier_   # the cross-slice effect of two setups
 python3 $S/timing_handovers.py $R                           # tower-to-satellite outcomes per start delay
+python3 $S/light_compare.py $R/stress_analysis              # light baseline: separated vs shared, needs light_* and sharedlight_* JSON files
 ```
 
 The default config is `Stress_*`, and repetitions are paired: same seed and same

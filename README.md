@@ -51,15 +51,14 @@ implementation.
 
 The stress test (`Stress_*`) uses its own population: a train of 10 eMBB and 10
 mMTC UEs (`ueEmbb[9..18]`, `ueMmtc[42..51]`) that carry the stress load and
-ride from TN1 (x = 48.0 km) through TN2 to 100 m beyond its edge
-(x = 53.2 km), stop there 9.2 s on the satellites, and return 0.6 km into
-TN2, at 500 km/h (the top speed of 3GPP's high-speed-train scenario, the
-slowest that fits this route into 60 s): TN1→TN2, TN2→NTN, NTN→NTN and
-NTN→TN2 in every run, and a stationary background of three groups of 3 eMBB
-and 14 mMTC UEs (at TN1, at TN2, and beside the train's satellite stop), so
-that the gNodeB carrying the train always shares it with exactly 3 background
-eMBB and 14 background mMTC UEs; 71 UEs in all. The background keeps the fixed
-40% load.
+ride from TN1 (all 20 UEs at the same point, x = 47.0 km, y = 1.1 km, waiting
+there 5 s) through TN2 to 1.9 km beyond its edge (x = 55.0 km, a hard limit
+the train cannot pass) on the satellites, and back 4 km into TN2
+(x = 51.0 km), at 508.2 km/h, in a 90 s run:
+TN1→TN2, TN2→NTN, NTN→NTN and NTN→TN2 in every run, and a
+stationary background of three groups of 3 eMBB and 14 mMTC UEs (at TN1, at
+TN2, and in the satellite-only zone at x = 53.2 km); 71 UEs in all. The
+background keeps the fixed 40% load.
 `simulations/omnetpp.ini` configures mobility, traffic, carrier assignment,
 handover, channel models and recording. `simulations/demo.xml` supplies IP
 addressing.
@@ -92,11 +91,13 @@ complete NR frame or guard-period configuration.
 | `Scalability_32UE` / `_128UE` / `_256UE` | integrated | 32/128/256 | 60 s | 20 each | reference workload |
 | `Mobility_Sensitivity` | integrated | 64 | 60 s | 20 | eMBB vehicles at 20 m/s |
 | `StressTN2_Capacity` | integrated | 71 | 10 s | 1 | TN2's capacity for the train stopped at C |
-| `Stress_LowLow` / `_mMtcHigh` / `_eMbbHigh` / `_BothHigh` | integrated | 71 | 60 s | 10 each | train at 40/40, 40/140, 140/40, 140/140% of that capacity |
+| `Stress_LowLow` / `_mMtcHigh` / `_eMbbHigh` / `_BothHigh` | integrated | 71 | 90 s | 10 each | train at 40/40, 40/140, 140/40, 140/140% of that capacity |
 | `SharedCarrier_Capacity` | integrated | 71 | 10 s | 1 | the shared carrier's capacity for the train stopped at C |
-| `SharedCarrier_LowLow` / `_mMtcHigh` / `_eMbbHigh` / `_BothHigh` | integrated | 71 | 60 s | 10 each | the four stress scenarios with both slices on one carrier (102 RBs at 3900 MHz, same total spectrum and power per RB) |
-| `Harsh_LowLow` / `Harsh_BothHigh` | integrated | 71 | 60 s | 10 each | stress baseline and both overloaded, with DL interference and line of sight drawn from the 3GPP probabilities |
-| `Timing_LowLow` | integrated | 71 | 60 s | 10 | stress baseline, the train leaving 1.8 s + 0.32 s x repetition after the start: one whole satellite spacing over the 10 repetitions |
+| `SharedCarrier_LowLow` / `_mMtcHigh` / `_eMbbHigh` / `_BothHigh` | integrated | 71 | 90 s | 10 each | the four stress scenarios with both slices on one carrier (102 RBs at 3900 MHz, same total spectrum and power per RB) |
+| `Harsh_LowLow` / `_mMtcHigh` / `_eMbbHigh` / `_BothHigh` | integrated | 71 | 90 s | 10 each | the four stress scenarios with DL interference and line of sight drawn from the 3GPP probabilities |
+| `StressSat_Capacity` | integrated | 71 | 10 s | 1 | the satellites' capacity for the train at its stop |
+| `Light_LowLow` / `_mMtcHigh` / `_eMbbHigh`, `SharedLight_LowLow` / `_mMtcHigh` / `_eMbbHigh` | integrated | 71 | 90 s | 10 each | separated and shared carrier: train at 10/10, 10/140, 140/10% of TN2's capacity, a baseline light for the satellites too |
+| `Timing_LowLow` | integrated | 71 | 90 s | 10 | stress baseline, the train leaving 1.8 s + 0.32 s x repetition after the start: one whole satellite spacing over the 10 repetitions |
 
 Further configurations from the earlier plan are kept on the same sections:
 `Load_L1_LowLow` … `Load_L7_mMtcOnly` (L2–L4 are the same runs as
@@ -460,7 +461,10 @@ only. It runs the four `Validate_*` configurations, one repetition each, and
 applies to each the checks that make sense for it (e.g. only NTN→NTN
 handovers may occur in `Validate_NTN_Handover`). `--legacy` checks
 `Integrated_64UE` and `Integrated_64UE_HighMobility` instead, `--stress` the
-four `Stress_*` scenarios. The 64-UE population has no UE in the TN1–TN2
+stress-test scenarios (`Stress_*`, `Light_*`, `Timing_LowLow`, `Harsh_*`, and
+`SharedCarrier_*` and `SharedLight_*` without checks 7 and 13, which assume
+separate carriers). It overwrites the runs' `<run>.handovers.csv` with a shorter
+version: rerun `analysis/handover_records.py` afterwards. The 64-UE population has no UE in the TN1–TN2
 overlap, so TN→TN occurs only in `Validate_TN_NTN_Handover` and the stress
 test.
 

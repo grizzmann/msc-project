@@ -62,9 +62,10 @@ repetition each, with the checks that apply to each:
   Validate_TN_NTN_Handover  6 UEs on reference trajectories 1, 4-13
 
 (--only CONFIG ... for some of them; --legacy for Integrated_64UE and
-Integrated_64UE_HighMobility, all checks; --stress for the stress-test
-scenarios Stress_LowLow, Stress_mMtcHigh, Stress_eMbbHigh and
-Stress_BothHigh, all checks, repetition 0 or --repetition N; the train's
+Integrated_64UE_HighMobility, all checks; --stress for the Stress_*, Light_*,
+Timing_LowLow and Harsh_* scenarios, all checks, and the SharedCarrier_* and
+SharedLight_* scenarios, without checks 7 and 13, repetition 0 or --repetition N;
+pass --results simulations/results for the finished runs; the train's
 TurtleMobility routes are rebuilt from their recorded scripts.) Results go to
 simulations/results/validation/.
 Exit status 1 if any check fails.
@@ -107,7 +108,14 @@ LEGACY_RUNS = [
 # --stress: the stress-test scenarios (omnetpp.ini, 71 UEs: the train and three stationary groups TN1 -> TN2 -> NTN -> TN2), all checks
 STRESS_RUNS = [
     ("omnetpp.ini", config, ALL_CHECKS, CATEGORIES)
-    for config in ("Stress_LowLow", "Stress_mMtcHigh", "Stress_eMbbHigh", "Stress_BothHigh")
+    for config in ("Stress_LowLow", "Stress_mMtcHigh", "Stress_eMbbHigh", "Stress_BothHigh",
+                   "Light_LowLow", "Light_mMtcHigh", "Light_eMbbHigh", "Timing_LowLow",
+                   "Harsh_LowLow", "Harsh_mMtcHigh", "Harsh_eMbbHigh", "Harsh_BothHigh")
+] + [
+    # both slices on one carrier: checks 7 and 13 (slice-to-carrier mapping) do not apply
+    ("omnetpp.ini", config, ALL_CHECKS - {7, 13}, CATEGORIES)
+    for config in ("SharedCarrier_LowLow", "SharedCarrier_mMtcHigh", "SharedCarrier_eMbbHigh", "SharedCarrier_BothHigh",
+                   "SharedLight_LowLow", "SharedLight_mMtcHigh", "SharedLight_eMbbHigh")
 ]
 EARLY_EXIT_LIMIT = 5.0            # s, how early a TN->NTN handover may precede the coverage exit
 
@@ -750,7 +758,7 @@ def main():
     parser.add_argument("--legacy", action="store_true",
                         help="Integrated_64UE and Integrated_64UE_HighMobility, all checks")
     parser.add_argument("--stress", action="store_true",
-                        help="the stress-test scenarios Stress_LowLow, _mMtcHigh, _eMbbHigh, _BothHigh")
+                        help="the stress-test scenarios (Stress_*, Light_*, Timing_LowLow, Harsh_*, SharedCarrier_*, SharedLight_*)")
     args = parser.parse_args()
 
     report = Report()
