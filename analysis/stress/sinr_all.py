@@ -33,7 +33,7 @@ def analyse(base):
         ue = run.ues[u]
         return ue.coverage.covers(run.cells[c].mobility.at(t), ue.mobility.at(t))
 
-    out = {"fb": {}, "rx": {}, "gaps": []}
+    out = {"fb": {}, "rx": {}, "gaps": [], "duration": run.duration}
     for (mod, name), samples in v.items():
         u = mod.split(".")[0]
         if u not in run.ues or not mod.endswith("nrChannelModel[0]"):

@@ -9,7 +9,7 @@ from collections import Counter
 d = json.load(open(sys.argv[1]))
 P = sys.argv[2] if len(sys.argv) > 2 else "Stress_"
 ORDER = [P + n for n in ("LowLow", "mMtcHigh", "eMbbHigh", "BothHigh") if P + n in d]
-CELLS = ["TN1", "TN2"] + [f"satellite{i}" for i in range(1, 10)] + [f"satelliteExtra[{i}]" for i in range(0, 11)]
+CELLS = ["TN1", "TN2"] + [f"satellite{i}" for i in range(1, 10)] + [f"satelliteExtra[{i}]" for i in range(0, 22)]
 T95 = {2: 12.71, 3: 4.30, 4: 3.18, 5: 2.78, 6: 2.57, 7: 2.45, 8: 2.36, 9: 2.31, 10: 2.26}
 
 

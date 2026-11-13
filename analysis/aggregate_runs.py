@@ -26,17 +26,17 @@ Sampling guard. A handover group (all, a category, a slice) is marked
 INSUFFICIENT when it has fewer than --min-events attempts in total or fewer
 than --min-runs runs with at least one attempt (defaults 30 and 10). Its
 numbers are still written, with the observed event count, and must not be
-interpreted. This is a practical guard against over-reading a 60 s run, not a
+interpreted. This is a practical guard against over-reading a short run, not a
 statistical test.
 
 Intervals. t-based, mean +- t(0.975, n-1) * sd / sqrt(n), with sd the sample
 standard deviation. With one run there is no interval (the columns are empty).
 
 Windows. Service and carrier metrics are computed by carrier_cell_metrics.py
-over the measurement interval [5 s, 60 s]: the first 5 s (traffic starts at 1 s;
+over the measurement interval [5 s, end of run] (at most 90 s): the first 5 s (traffic starts at 1 s;
 initial attachment, the first on-demand DL connections, queue and scheduler
 warm-up) are excluded, and the application metrics count packets sent in
-[5 s, 59 s], so every counted packet has a 1 s grace to arrive. Handover metrics
+[5 s, end - 1 s], so every counted packet has a 1 s grace to arrive. Handover metrics
 cover the whole run (a handover is an event, not a rate); attempts still in
 progress at the end of the run are counted as `pending`, neither success nor
 failure.
@@ -492,6 +492,25 @@ def check_seeds(path, rows, reset):
     return msgs
 
 
+def window_label(scas):
+    """The service/carrier window of these runs: 5 s to the run end (the first sim-time-limit of the
+    .sca header, i.e. the most specific ini section), at most carrier_cell_metrics.T_END_MAX."""
+    import carrier_cell_metrics as ccm
+    from ntn_results import to_number
+    ends = set()
+    for sca in scas:
+        end = 60.0
+        with open(sca) as f:
+            for line in f:
+                if line.startswith("config sim-time-limit "):
+                    end = to_number(line.split()[2])
+                    break
+                if line.startswith(("scalar ", "statistic ", "par ")):
+                    break
+        ends.add(min(ccm.T_END_MAX, end))
+    return ", ".join(f"{ccm.T_START:g}-{t:g} s (packets sent {ccm.T_START:g}-{t - ccm.SEND_GRACE:g} s)" for t in sorted(ends))
+
+
 def group_name(config, itervars, varying):
     parts = [f"{k}={v}" for k, v in sorted(itervars.items()) if k != "repetition" and k in varying]
     return config + ("." + ",".join(parts) if parts else "")
@@ -538,7 +557,7 @@ def main():
         write_csv(os.path.join(out_dir, name + ".summary.csv"), rows, SUMMARY_FIELDS)
         seeds = seed_rows(runs)
         msgs = check_seeds(os.path.join(out_dir, name + ".seeds.csv"), seeds, args.reset_seeds)
-        lines = report(name, runs, per_run, rows, "5-60 s (packets sent 5-59 s)")
+        lines = report(name, runs, per_run, rows, window_label([r["sca"] for r in runs]))
         lines += [""] + msgs + [n for r in runs for n in r["notes"]]
         text = "\n".join(lines)
         with open(os.path.join(out_dir, name + ".summary.txt"), "w") as f:

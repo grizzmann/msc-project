@@ -1,7 +1,7 @@
 """Per scenario and repetition: the train's timeline (which gNodeB carried it when), and for
 each gNodeB the train visited: RBs used per carrier while it carried the train vs not, the
 train's delivery, and the background UEs' delivery and delay on that gNodeB with and without
-the train. Packets sent 1-58 s."""
+the train. Packets sent from 1 s to 2 s before the run end (1-88 s in the 90 s runs)."""
 import bisect
 import glob
 import json
@@ -13,7 +13,7 @@ from collections import defaultdict
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 from ntn_results import NODEID_NONE, Run, parse_vec  # noqa: E402
 
-T0, T1 = 1.0, 58.0
+T0, END_MARGIN = 1.0, 2.0
 TRAIN = [f"ueEmbb[{i}]" for i in range(9, 19)] + [f"ueMmtc[{i}]" for i in range(42, 52)]
 SIZE = {"ueEmbb": 1400, "ueMmtc": 500}
 
@@ -25,6 +25,7 @@ def pct(xs, q):
 
 def analyse(base):
     run = Run(base + ".sca", base + ".vec")
+    T1 = run.duration - END_MARGIN
     label = {c.id: ("TN1" if c.name == "groundBSWest" else "TN2" if c.name == "groundBSOne" else c.name)
              for c in run.cells.values()}
     v = parse_vec(run.vec, {"cbrGeneratedBytes:vector", "packetSent:vector(packetBytes)", "cbrRcvdPkt:vector",
@@ -64,7 +65,7 @@ def analyse(base):
             prev = c
         t += 0.01
     timeline[-1][1] = run.duration
-    # spread of each change over the 8 train UEs
+    # spread of each change over the 20 train UEs
     changes = defaultdict(list)
     for u in TRAIN:
         for th, src, dst, _ in run.handovers(u):

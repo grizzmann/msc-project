@@ -18,7 +18,7 @@ for sl,a,b,lab in (("eMBB",L,M,"mMTC 40>140 eMBB 40"),("eMBB",E,B,"mMTC 40>140 e
             flag=" <-- p<.05" if p<.05 or w<.05 else ""
             if flag or gr=="SAT": print(f"  {sl} {gr:5s} {k} {lab:22s} {x.mean():9.2f} -> {y.mean():9.2f}  diff {d.mean():+9.2f} +-{h:8.2f}  t {p:.4f} W {w:.4f}{flag}")
 print("tests run:",n,"Bonferroni 5% threshold",round(.05/n,5))
-print("\nPER gNodeB, with the train (pooled over reps): delivery %, median/p95 delay; RBs of 51 eMBB/mMTC")
+print("\nPER gNodeB, with the train (pooled over reps; sats = every satellite while it carried the train): delivery %, median/p95 delay; RBs of 51 eMBB/mMTC")
 def pool(c,cells,sl,gr):
     S=R=0; med=[];p95=[]
     for r in rp[c].values():
@@ -28,8 +28,8 @@ def pool(c,cells,sl,gr):
                 S+=a["sent"];R+=a["rcvd"]
                 if a["med"] is not None: med.append(a["med"]);p95.append(a["p95"])
     return (100*R/S if S else float("nan"), 1e3*np.median(med) if med else float("nan"), 1e3*np.median(p95) if p95 else float("nan"))
-sats=[f"satelliteExtra[{i}]" for i in (5,6,7)]
-for name,cells in (("TN1",["TN1"]),("TN2",["TN2"]),("sat[5-7]",sats)):
+SATS = ["satellite%d" % i for i in range(1, 10)] + ["satelliteExtra[%d]" % i for i in range(22)]   # all 31
+for name,cells in (("TN1",["TN1"]),("TN2",["TN2"]),("sats",SATS)):
     for c in (L,M,E,B):
         rb=[]
         for mhz in ("3900","2595"):
@@ -55,4 +55,5 @@ for c in (L,B):
             gr="train" if (e and i>=9) or (not e and i>=42) else ("TN1","TN2","SAT")[i//(3 if e else 14)]
             tot[gr]=tot.get(gr,0)+dur
     den={"train":20,"TN1":17,"TN2":17,"SAT":17}
-    print(" ",c[7:],{k:f"{100*v/10/(den[k]*60):.2f}%" for k,v in sorted(tot.items())})
+    dur=next(iter(sa[c].values())).get("duration",60.0); n=len(sa[c])
+    print(" ",c[len(P):],{k:f"{100*v/n/(den[k]*dur):.2f}%" for k,v in sorted(tot.items())})

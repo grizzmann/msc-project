@@ -36,8 +36,8 @@ for sl, b, lab in (("eMBB", "mMtcHigh", "mMTC 10>140"), ("mMTC", "eMbbHigh", "eM
             a0, a1, c0, c1 = v(A,PA+"LowLow",sl,g,k), v(A,PA+b,sl,g,k), v(C,PC+"LowLow",sl,g,k), v(C,PC+b,sl,g,k)
             m1, h1 = ci(a1 - a0); m2, h2 = ci(c1 - c0)
             print(f"  {sl} {g:5s} {k} {lab} sep {a0.mean():9.2f}->{a1.mean():9.2f} ({m1:+9.2f}+-{h1:8.2f}) shared {c0.mean():9.2f}->{c1.mean():9.2f} ({m2:+9.2f}+-{h2:8.2f})")
-print("\nSATELLITES [5-7] WITH THE TRAIN: RBs used (pooled), delivery %")
-sats = [f"satelliteExtra[{i}]" for i in (5, 6, 7)]
+print("\nSATELLITES WITH THE TRAIN (every satellite while it carried the train): RBs used (pooled), delivery %")
+sats = [f"satellite{i}" for i in range(1, 10)] + [f"satelliteExtra[{i}]" for i in range(22)]   # all 31
 def pool(rp, c, sl, gr):
     S = R = 0
     for r in rp[c].values():

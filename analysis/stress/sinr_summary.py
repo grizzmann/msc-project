@@ -39,11 +39,12 @@ for cfg in ORDER:
                     print(f"  {kind} {sl} {link:3s} {role:5s}: n {n:8d}  p5 {q(h,.05):6.1f}  median {q(h,.5):6.1f}  p95 {q(h,.95):6.1f}  min {mn:6.1f} max {mx:6.1f}  >40dB {100*above40:4.1f}%  <-500 {b}")
     # gaps
     gaps = [g for r in reps.values() for g in r["gaps"]]
+    dur = next(iter(reps.values())).get("duration", 60.0)   # s, run length (older files: 60 s)
     for link in ("TN", "NTN"):
         gl = sorted(g[4] for g in gaps if g[2] == link)
         if gl:
             print(f"  gaps on {link}: {len(gl)/len(reps):.1f} per run, total {sum(gl)/len(reps):.1f} UE-s per run "
-                  f"({100*sum(gl)/len(reps)/(71*60):.2f}% of UE time), median {np.median(gl):.2f} s, p95 {np.percentile(gl,95):.2f} s, max {max(gl):.2f} s")
+                  f"({100*sum(gl)/len(reps)/(71*dur):.2f}% of UE time), median {np.median(gl):.2f} s, p95 {np.percentile(gl,95):.2f} s, max {max(gl):.2f} s")
     tg = [g for g in gaps if g[0] in {f"ueEmbb[{i}]" for i in range(9,19)} | {f"ueMmtc[{i}]" for i in range(42,52)}]
     from collections import Counter
     print("  train gaps by cell:", Counter(g[1] for g in tg).most_common(8), "median", np.median([g[4] for g in tg]) if tg else "-")

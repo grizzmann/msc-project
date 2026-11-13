@@ -1,11 +1,11 @@
 """Per run, per group of UEs (train; background at TN1, TN2, satellites; per slice): delivery, delay
-quantiles of received packets, goodput, Jain fairness over the group's UEs. Packets sent 5-59 s, as
-aggregate_runs.py. Usage: group_stats.py <results dir> <out.json> [config glob, default Stress_*]"""
+quantiles of received packets, goodput, Jain fairness over the group's UEs. Packets sent from 5 s to
+1 s before the run end (5-89 s in the 90 s runs), as aggregate_runs.py. Usage: group_stats.py <results dir> <out.json> [config glob, default Stress_*]"""
 import glob, json, multiprocessing, os, sys
 import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 from ntn_results import Run, parse_vec
-T0, T1 = 5.0, 59.0
+T0, GRACE = 5.0, 1.0
 def group(u):
     i = int(u.split("[")[1][:-1])
     if u.startswith("ueEmbb"):
@@ -13,6 +13,7 @@ def group(u):
     return ("mMTC", "train") if i >= 42 else ("mMTC", ("TN1", "TN2", "SAT")[i // 14])
 def analyse(base):
     run = Run(base + ".sca", base + ".vec")
+    T1 = run.duration - GRACE
     v = parse_vec(run.vec, {"cbrGeneratedBytes:vector", "packetSent:vector(packetBytes)", "cbrRcvdPkt:vector", "rcvdPkSeqNo:vector"})
     sent, rcvd = {}, {}
     for (mod, name), s in v.items():

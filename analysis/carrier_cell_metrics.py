@@ -7,7 +7,7 @@
 
 Works on ItNtnSlicingNetwork (omnetpp.ini) and SingleCellSlicingNetwork
 (isolation.ini) runs. In the window from 5 s to the end of the run (at most
-60 s), for each cell and each component carrier (CC0 3900 MHz = eMBB, CC1
+90 s), for each cell and each component carrier (CC0 3900 MHz = eMBB, CC1
 2595 MHz = mMTC), from the gNodeB MAC's per-carrier DL statistics (100 ms
 samples, Simu5G LteMacEnb.ned):
 
@@ -66,7 +66,7 @@ from ntn_results import Run, parse_vec, to_number  # noqa: E402
 import handover_metrics as hm  # noqa: E402
 
 T_START = 5.0
-T_END_MAX = 60.0
+T_END_MAX = 90.0          # s: the 90 s stress runs; shorter runs end the window at their end
 SEND_GRACE = 1.0
 SLICE_CARRIER = {"eMBB": 3900, "mMTC": 2595}
 SLICE_OF_UE = {"ueEmbb": "eMBB", "ueMmtc": "mMTC"}
