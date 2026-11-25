@@ -6,6 +6,12 @@ This is a NED/INI-only OMNeT++ project. It depends on OMNeT++ 6.4, INET
 model uses APIs from that checkout; other Simu5G versions may not provide the
 same parameters or behavior.
 
+The [simulation revision work plan](analysis/revision_work_plan.md) tracks the
+remaining reviewer experiments against the current parameter family. Its first
+step provides an optional C++ SINR observer, built separately from this NED/INI
+study, to diagnose coverage markers and retain raw measurements alongside
+valid-link statistics. The main experiment configurations are unchanged.
+
 `simulations/ItNtnSlicingNetwork.ned` defines two terrestrial gNodeBs, 31
 satellite gNodeBs, two parameterized UE populations, a data network and 5G
 core. The terrestrial cells lie 4 km apart along y = 1 km, each with a 2.5 km

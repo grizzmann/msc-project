@@ -1,6 +1,7 @@
 """Paired comparisons over repetitions (same seeds/positions in every scenario). Cross-slice: only the
 OTHER slice's train load changes. Same-slice: only this slice's train load changes. Reports mean difference
-in delivery (percentage points) with 95% CI, paired t and Wilcoxon p, and equivalence (TOST, margin +-1 point)."""
+in delivery (percentage points) with 95% CI, paired t and Wilcoxon p, and equivalence (TOST, margin +-1 point).
+Usage: cross_slice_paired.py <group_stats.json> [config prefix, default Stress_] [low train load %, default 40]"""
 import json, sys
 import numpy as np
 from scipy import stats
@@ -21,6 +22,7 @@ def row(a, b):
     tost = max(stats.t.sf((m + MARGIN) / se, n - 1), stats.t.sf((MARGIN - m) / se, n - 1))
     return m, h, p, w, tost
 P = sys.argv[2] if len(sys.argv) > 2 else "Stress_"
+LO = sys.argv[3] if len(sys.argv) > 3 else "40"   # the low train load, % of TN2 capacity
 L = P + "LowLow"; M = P + "mMtcHigh"; E = P + "eMbbHigh"; B = P + "BothHigh"
 def table(title, pairs):
     print(f"\n{title}\n  {'observed':14s} {'comparison':30s} {'base %':>7s} {'new %':>7s} {'diff':>7s} {'95% CI':>8s} {'t p':>8s} {'Wilc p':>8s} {'TOST p':>8s}  verdict")
@@ -29,11 +31,11 @@ def table(title, pairs):
             m, h, p, w, t = row((a, sl, g), (b, sl, g))
             v = "no loss in any run" if pdr(a,sl,g).min() == 100 and pdr(b,sl,g).min() == 100 else "equivalent (+-1 pt)" if t < .05 else ("different" if p < .05 else "inconclusive")
             print(f"  {sl+' '+g:14s} {lab:30s} {pdr(a,sl,g).mean():7.2f} {pdr(b,sl,g).mean():7.2f} {m:+7.2f} {h:8.2f} {p:8.4f} {w:8.4f} {t:8.4f}  {v}")
-table("CROSS-SLICE (the other slice's train goes from 40% to 140%)", [
-    ("eMBB", L, M, "mMTC 40->140, eMBB 40"), ("eMBB", E, B, "mMTC 40->140, eMBB 140"),
-    ("mMTC", L, E, "eMBB 40->140, mMTC 40"), ("mMTC", M, B, "eMBB 40->140, mMTC 140")])
-table("SAME-SLICE (this slice's train goes from 40% to 140%)", [
-    ("eMBB", L, E, "eMBB 40->140"), ("mMTC", L, M, "mMTC 40->140")])
+table(f"CROSS-SLICE (the other slice's train goes from {LO}% to 140%)", [
+    ("eMBB", L, M, f"mMTC {LO}->140, eMBB {LO}"), ("eMBB", E, B, f"mMTC {LO}->140, eMBB 140"),
+    ("mMTC", L, E, f"eMBB {LO}->140, mMTC {LO}"), ("mMTC", M, B, f"eMBB {LO}->140, mMTC 140")])
+table(f"SAME-SLICE (this slice's train goes from {LO}% to 140%)", [
+    ("eMBB", L, E, f"eMBB {LO}->140"), ("mMTC", L, M, f"mMTC {LO}->140")])
 print("\nDELIVERY, DELAY AND FAIRNESS PER GROUP (mean over 10 runs, +-95% CI of delivery; delay quantiles of received packets, mean over runs)")
 for cfg in (L, M, E, B):
     print(f"\n {cfg}")

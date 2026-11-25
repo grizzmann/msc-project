@@ -1,4 +1,10 @@
 <config>
+    <interface hosts='groundBS* satellite*' names='x2ppp*' address='172.16.x.x' netmask='255.255.255.0'/>
+    <interface hosts='x2Router' names='ppp*' address='172.16.x.x' netmask='255.255.255.0'/>
     <interface among='eNB* eNodeB* enb* *Enb* gNB* gNodeB* gnb* *Gnb* groundBS* satellite* upf* *Upf* mecHost* pgw*' address='10.x.x.x' netmask='255.255.255.0'/>
     <interface hosts='*' address='192.168.x.x' netmask='255.255.255.0'/>
+    <!-- Keep X2 traffic on the wired router instead of the cellular interfaces. -->
+    <route hosts='ItNtnSlicingNetwork.groundBS* ItNtnSlicingNetwork.satellite*' destination='172.16.0.0/16' gateway='x2Router' interface='x2ppp0'/>
+    <autoroute destinationInterfaces='**.cellular **.ppp*'/>
+    <autoroute sourceHosts='x2Router' destinationInterfaces='**.x2ppp*'/>
 </config>

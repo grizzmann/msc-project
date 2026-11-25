@@ -1,14 +1,15 @@
 import json, numpy as np
 from scipy import stats
-"""Usage: cross_slice_extras.py <group_stats.json> <gnb_report.json> <sinr_all.json> [config prefix, default Stress_]"""
+"""Usage: cross_slice_extras.py <group_stats.json> <gnb_report.json> <sinr_all.json> [config prefix, default Stress_] [low train load %, default 40]"""
 import sys
 g = json.load(open(sys.argv[1])); rp = json.load(open(sys.argv[2])); sa = json.load(open(sys.argv[3]))
 P = sys.argv[4] if len(sys.argv) > 4 else "Stress_"
+LO = sys.argv[5] if len(sys.argv) > 5 else "40"   # the low train load, % of TN2 capacity
 L,M,E,B = P+"LowLow",P+"mMtcHigh",P+"eMbbHigh",P+"BothHigh"
 print("CROSS-SLICE DELAY, paired over 10 runs (ms): base -> new, diff 95% CI, t p, Wilcoxon p")
 def vals(c,sl,gr,k): return np.array([g[c][r][f"{sl}|{gr}"][k]*1e3 for r in sorted(g[c],key=int)])
 n=0
-for sl,a,b,lab in (("eMBB",L,M,"mMTC 40>140 eMBB 40"),("eMBB",E,B,"mMTC 40>140 eMBB 140"),("mMTC",L,E,"eMBB 40>140 mMTC 40"),("mMTC",M,B,"eMBB 40>140 mMTC 140")):
+for sl,a,b,lab in (("eMBB",L,M,f"mMTC {LO}>140 eMBB {LO}"),("eMBB",E,B,f"mMTC {LO}>140 eMBB 140"),("mMTC",L,E,f"eMBB {LO}>140 mMTC {LO}"),("mMTC",M,B,f"eMBB {LO}>140 mMTC 140")):
     for gr in ("train","TN1","TN2","SAT"):
         for k in ("d50","d95","d99"):
             x,y=vals(a,sl,gr,k),vals(b,sl,gr,k); d=y-x; h=stats.t.ppf(.975,9)*d.std(ddof=1)/10**.5; p=stats.ttest_rel(y,x).pvalue
