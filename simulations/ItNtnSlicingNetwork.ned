@@ -31,15 +31,31 @@ import simu5g.world.radio.LteChannelControl;
 //   ueEmbb[0..numEmbbUes-1]  eMBB slice UEs
 //   ueMmtc[0..numMmtcUes-1]  mMTC slice UEs
 //
-// The terrestrial cells are 4 km apart along y = 1 km. Satellites fly
-// along x = 75 km. The radio configuration is in omnetpp.ini.
+// Terrestrial cells (TN), 4 km apart along y = 1 km, with no coverage limit:
+// which cell serves a UE follows from the signals it measures. The satellites
+// fly along x = 75 km, 24.4 km from TN2 (positions in omnetpp.ini); their
+// footprints reach x = 49.96 km, and every point from x = 53.02 km is in one
+// at every instant:
+//
+//   TN1  groundBSWest  cell 22  x = 46.6 km   never in a satellite footprint
+//   TN2  groundBSOne   cell 1   x = 50.6 km   in a satellite footprint at times
 //
 // The data network (serverOne for eMBB traffic and serverMmtc for mMTC traffic,
 // behind routerOne) reaches the anchor UPF (upf),
 // which serves every gNodeB through an intermediate UPF of its own: iUpf1..iUpf9
 // and iUpfExtra[0..21] for satellites; iUpfWest and iUpf10 for TN1 and TN2.
-// Each gNodeB reaches every other gNodeB through the X2 router to forward
-// downlink packets and the End Marker when a UE hands over.
+// X2 links join every pair of cells between which a UE can be handed over:
+// TN1 and TN2, TN2 and every satellite, satellites up to two positions apart,
+// and TN1 and every satellite. The handover itself is decided and prepared
+// without X2. Over X2 the old cell forwards the downlink packets that reach it
+// from the handover command on, and an End Marker; the new cell holds them
+// until the UE has arrived. What the old cell had already queued for the UE is
+// not forwarded: it keeps sending it during the handover's execution (50 ms)
+// and deletes the rest when it releases the UE. A handover between two cells
+// without X2 stops the run.
+// TN1 is never in a footprint, but a UE in one can still find TN1 the
+// strongest cell: each UE-tower link has its own random line of sight and
+// shadowing.
 //
 // The cell IDs follow the paper's serving-cell plots: groundBSOne is cell 1,
 // satelliteK is cell K+1, satelliteExtra[i] is cell i+11 up to i = 10 and
@@ -103,9 +119,6 @@ network ItNtnSlicingNetwork
         }
         routerOne: Router {
             @display("p=372,409;i=device/smallrouter");
-        }
-        x2Router: Router {
-            @display("p=1075,740;i=device/smallrouter");
         }
         upf: Upf {
             @display("p=491,409");
@@ -246,19 +259,62 @@ network ItNtnSlicingNetwork
             iUpfExtra[i].pppg++ <--> Eth10G <--> satelliteExtra[i].ppp;
         }
 
-        // Route handover traffic between any pair of gNodeBs over X2.
-        groundBSWest.x2++ <--> Eth10G <--> x2Router.pppg++;
-        groundBSOne.x2++ <--> Eth10G <--> x2Router.pppg++;
-        satellite1.x2++ <--> Eth10G <--> x2Router.pppg++;
-        satellite2.x2++ <--> Eth10G <--> x2Router.pppg++;
-        satellite3.x2++ <--> Eth10G <--> x2Router.pppg++;
-        satellite4.x2++ <--> Eth10G <--> x2Router.pppg++;
-        satellite5.x2++ <--> Eth10G <--> x2Router.pppg++;
-        satellite6.x2++ <--> Eth10G <--> x2Router.pppg++;
-        satellite7.x2++ <--> Eth10G <--> x2Router.pppg++;
-        satellite8.x2++ <--> Eth10G <--> x2Router.pppg++;
-        satellite9.x2++ <--> Eth10G <--> x2Router.pppg++;
+        // X2 between every pair of cells a UE can be handed over between:
+        // TN1-TN2, TN2 and every satellite, satellites up to two positions
+        // apart, and TN1 and every satellite (at the end, so that the links
+        // before keep their gate indices).
+        groundBSWest.x2++ <--> Eth10G <--> groundBSOne.x2++;
+        groundBSOne.x2++ <--> Eth10G <--> satellite1.x2++;
+        groundBSOne.x2++ <--> Eth10G <--> satellite2.x2++;
+        groundBSOne.x2++ <--> Eth10G <--> satellite3.x2++;
+        groundBSOne.x2++ <--> Eth10G <--> satellite4.x2++;
+        groundBSOne.x2++ <--> Eth10G <--> satellite5.x2++;
+        groundBSOne.x2++ <--> Eth10G <--> satellite6.x2++;
+        groundBSOne.x2++ <--> Eth10G <--> satellite7.x2++;
+        groundBSOne.x2++ <--> Eth10G <--> satellite8.x2++;
+        groundBSOne.x2++ <--> Eth10G <--> satellite9.x2++;
         for i=0..21 {
-            satelliteExtra[i].x2++ <--> Eth10G <--> x2Router.pppg++;
+            groundBSOne.x2++ <--> Eth10G <--> satelliteExtra[i].x2++;
+        }
+
+        // Satellite footprints overlap only up to two positions apart.
+        satellite1.x2++ <--> Eth10G <--> satellite2.x2++;
+        satellite1.x2++ <--> Eth10G <--> satellite3.x2++;
+        satellite2.x2++ <--> Eth10G <--> satellite3.x2++;
+        satellite2.x2++ <--> Eth10G <--> satellite4.x2++;
+        satellite3.x2++ <--> Eth10G <--> satellite4.x2++;
+        satellite3.x2++ <--> Eth10G <--> satellite5.x2++;
+        satellite4.x2++ <--> Eth10G <--> satellite5.x2++;
+        satellite4.x2++ <--> Eth10G <--> satellite6.x2++;
+        satellite5.x2++ <--> Eth10G <--> satellite6.x2++;
+        satellite5.x2++ <--> Eth10G <--> satellite7.x2++;
+        satellite6.x2++ <--> Eth10G <--> satellite7.x2++;
+        satellite6.x2++ <--> Eth10G <--> satellite8.x2++;
+        satellite7.x2++ <--> Eth10G <--> satellite8.x2++;
+        satellite7.x2++ <--> Eth10G <--> satellite9.x2++;
+        satellite8.x2++ <--> Eth10G <--> satellite9.x2++;
+        satellite8.x2++ <--> Eth10G <--> satelliteExtra[0].x2++;
+        satellite9.x2++ <--> Eth10G <--> satelliteExtra[0].x2++;
+        satellite9.x2++ <--> Eth10G <--> satelliteExtra[1].x2++;
+        for i=0..20 {
+            satelliteExtra[i].x2++ <--> Eth10G <--> satelliteExtra[i+1].x2++;
+        }
+        for i=0..19 {
+            satelliteExtra[i].x2++ <--> Eth10G <--> satelliteExtra[i+2].x2++;
+        }
+
+        // TN1 and every satellite: a UE in a footprint can find TN1 the
+        // strongest cell when its own link to TN1 is in line of sight.
+        groundBSWest.x2++ <--> Eth10G <--> satellite1.x2++;
+        groundBSWest.x2++ <--> Eth10G <--> satellite2.x2++;
+        groundBSWest.x2++ <--> Eth10G <--> satellite3.x2++;
+        groundBSWest.x2++ <--> Eth10G <--> satellite4.x2++;
+        groundBSWest.x2++ <--> Eth10G <--> satellite5.x2++;
+        groundBSWest.x2++ <--> Eth10G <--> satellite6.x2++;
+        groundBSWest.x2++ <--> Eth10G <--> satellite7.x2++;
+        groundBSWest.x2++ <--> Eth10G <--> satellite8.x2++;
+        groundBSWest.x2++ <--> Eth10G <--> satellite9.x2++;
+        for i=0..21 {
+            groundBSWest.x2++ <--> Eth10G <--> satelliteExtra[i].x2++;
         }
 }
