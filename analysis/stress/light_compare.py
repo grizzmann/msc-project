@@ -1,4 +1,4 @@
-"""Light baseline: delivery and delay when only the other slice's train goes 10% -> 140%, separated vs
+"""Light baseline: delivery and delay when only the other slice's load goes from light to heavy, separated vs
 shared carrier; per-gNodeB load and delivery on the satellites the train uses.
 Usage: light_compare.py <results analysis dir>"""
 import json, os, sys
@@ -23,14 +23,14 @@ def verdict(x, margin=1.0):
 print("BASELINE delivery % (10/10)")
 for sl in ("eMBB", "mMTC"):
     print(" ", sl, " ".join(f"{g} sep {v(A,PA+'LowLow',sl,g).mean():6.2f} shared {v(C,PC+'LowLow',sl,g).mean():6.2f} |" for g in ("train", "TN1", "TN2", "SAT")))
-print("\nCROSS-SLICE: delivery change when only the other slice's train goes 10->140 (points, 95%)")
-for sl, b, lab in (("eMBB", "mMtcHigh", "mMTC 10>140"), ("mMTC", "eMbbHigh", "eMBB 10>140")):
+print("\nCROSS-SLICE: delivery change when only the other slice's load goes light->heavy (points, 95%)")
+for sl, b, lab in (("eMBB", "mMtcHigh", "mMTC light>heavy"), ("mMTC", "eMbbHigh", "eMBB light>heavy")):
     for g in ("train", "TN1", "TN2", "SAT"):
         x = v(A, PA + b, sl, g) - v(A, PA + "LowLow", sl, g); y = v(C, PC + b, sl, g) - v(C, PC + "LowLow", sl, g)
         m1, h1 = ci(x); m2, h2 = ci(y); m3, h3 = ci(y - x)
         print(f"  {sl} {g:5s} {lab} sep {m1:+6.2f}+-{h1:4.2f} {verdict(x):17s} shared {m2:+7.2f}+-{h2:4.2f} {verdict(y):17s} shared-sep {m3:+7.2f}+-{h3:4.2f}")
 print("\nCROSS-SLICE DELAY, ms")
-for sl, b, lab in (("eMBB", "mMtcHigh", "mMTC 10>140"), ("mMTC", "eMbbHigh", "eMBB 10>140")):
+for sl, b, lab in (("eMBB", "mMtcHigh", "mMTC light>heavy"), ("mMTC", "eMbbHigh", "eMBB light>heavy")):
     for g in ("train", "TN1", "TN2", "SAT"):
         for k in ("d50", "d95", "d99"):
             a0, a1, c0, c1 = v(A,PA+"LowLow",sl,g,k), v(A,PA+b,sl,g,k), v(C,PC+"LowLow",sl,g,k), v(C,PC+b,sl,g,k)

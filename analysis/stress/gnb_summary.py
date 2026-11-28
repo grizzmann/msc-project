@@ -39,12 +39,13 @@ for cfg in ORDER:
             print(f"   rep {rep} differs: " + "; ".join(f"{a}-{b} {c}" for a, b, c in json.loads(tl)))
     # handovers of single train UEs that deviate from the common path
     odd = Counter()
+    n_train = next(iter(reps.values())).get("n_train", 20)   # older files: the 10 + 10 train
     for r in reps.values():
         for k, (lo, hi, cnt) in r["spread"].items():
-            if cnt != 20:
+            if cnt != n_train:
                 odd[k] += cnt
     if odd:
-        print("   individual train-UE handovers not made by all 20 (count over all reps): "
+        print(f"   individual train-UE handovers not made by all {n_train} (count over all reps): "
               + ", ".join(f"{k} x{v}" for k, v in odd.most_common(8)))
     for cell in CELLS:
         rbk = [f"{cell}|3900|train", f"{cell}|2595|train", f"{cell}|3900|alone", f"{cell}|2595|alone"]

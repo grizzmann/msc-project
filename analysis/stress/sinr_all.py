@@ -15,7 +15,11 @@ import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 from ntn_results import NODEID_NONE, Run, parse_vec  # noqa: E402
 
-TRAIN = {f"ueEmbb[{i}]" for i in range(9, 19)} | {f"ueMmtc[{i}]" for i in range(42, 52)}
+def is_train(u):
+    """The train's UEs: the eMBB UEs from index 9 and the mMTC UEs from index 42 (the background
+    UEs come first), whatever the train's size."""
+    i = int(u.split("[")[1].split("]")[0])
+    return i >= (9 if u.startswith("ueEmbb") else 42)
 BINS = np.arange(-60.0, 80.01, 0.1)    # 0.1 dB histogram for valid samples
 
 
@@ -33,13 +37,14 @@ def analyse(base):
         ue = run.ues[u]
         return ue.coverage.covers(run.cells[c].mobility.at(t), ue.mobility.at(t))
 
-    out = {"fb": {}, "rx": {}, "gaps": [], "duration": run.duration}
+    out = {"fb": {}, "rx": {}, "gaps": [], "duration": run.duration,
+           "n_ues": len(run.ues), "n_train": sum(1 for u in run.ues if is_train(u))}
     for (mod, name), samples in v.items():
         u = mod.split(".")[0]
         if u not in run.ues or not mod.endswith("nrChannelModel[0]"):
             continue
         sl = "eMBB" if u.startswith("ueEmbb") else "mMTC"
-        role = "train" if u in TRAIN else "bg"
+        role = "train" if is_train(u) else "bg"
         kind = "fb" if name.startswith("measured") else "rx"
         for t, y in samples:
             c = serving(u, t)
@@ -82,7 +87,7 @@ def analyse(base):
 
 if __name__ == "__main__":
     bases = sorted(p[:-4] for p in glob.glob(os.path.join(sys.argv[1], sys.argv[3] if len(sys.argv) > 3 else "Stress_*", "*.sca")))
-    with multiprocessing.Pool(8) as pool:
+    with multiprocessing.Pool(int(os.environ.get("ANALYSIS_WORKERS", "8"))) as pool:
         res = pool.map(analyse, bases)
     data = {}
     for config, rep, out in res:

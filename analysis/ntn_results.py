@@ -12,6 +12,7 @@ import ast
 import bisect
 import math
 import re
+import sys
 import xml.etree.ElementTree as ET
 from collections import defaultdict
 
@@ -216,8 +217,37 @@ def make_mobility(params, module, duration):
     return Mobility(params, module, duration)
 
 
+def bessel_j1(x):
+    """J1 from Bessel's integral, (1 / 2 pi) int_0^2pi cos(tau - x sin tau) dtau, by the
+    trapezoidal rule, which converges exponentially for this periodic integrand: with
+    64 + 2|x| points the result is exact to rounding."""
+    n = 64 + 2 * int(abs(x))
+    return sum(math.cos(2 * math.pi * k / n - x * math.sin(2 * math.pi * k / n)) for k in range(n)) / n
+
+
+def satellite_pattern(off_boresight, ka):
+    """Tr38811PathLossModel::satelliteAntennaPattern(): the normalized gain (linear) of the
+    TR 38.811 section 6.4.1 reflector antenna, 4 |J1(ka sin theta) / (ka sin theta)|^2."""
+    x = ka * math.sin(math.radians(abs(off_boresight)))
+    if x < 1e-8:
+        return 1.0
+    a = 2 * bessel_j1(x) / x
+    return a * a
+
+
+def ka_of_beamwidth(beamwidth):
+    """Tr38811PathLossModel::kaOfBeamwidth(): the ka whose 3 dB beamwidth (deg) this is."""
+    lo, hi = 1.0, 2.0
+    for _ in range(60):
+        mid = (lo + hi) / 2
+        a = 2 * bessel_j1(mid) / mid
+        lo, hi = (mid, hi) if a * a > 0.5 else (lo, mid)
+    return (lo + hi) / 2 / math.sin(math.radians(beamwidth / 2))
+
+
 class Coverage:
-    """NtnChannelModel::isLinkCovered(), with the parameters of a UE's channel model."""
+    """NtnChannelModel::isLinkCovered(), with the parameters of a UE's channel model, and
+    the satellite antenna pattern of NtnChannelModel::satelliteBeamGain()."""
 
     def __init__(self, params, module):
         def get(name):
@@ -232,6 +262,10 @@ class Coverage:
         self.geometry = to_string(get("ntnGeometry"))
         if self.geometry not in ("spherical", "flat", "flatElevationSphericalRange"):
             raise RuntimeError(f"unknown ntnGeometry {self.geometry}")
+        # satelliteBeamwidth: not recorded by runs from before the antenna pattern (no pattern)
+        beamwidth = params.get((module, "satelliteBeamwidth"))
+        self.beamwidth = to_number(beamwidth) if beamwidth is not None else -1.0
+        self.beam_ka = ka_of_beamwidth(self.beamwidth) if self.beamwidth > 0 else None
 
     @staticmethod
     def _slant_range(elevation, h0):
@@ -250,6 +284,22 @@ class Coverage:
             return math.degrees(math.atan2(h0, horizontal)), math.hypot(horizontal, h0)
         elevation = max(0.0, min(90.0, math.degrees(math.atan2(h0, horizontal))))
         return elevation, self._slant_range(elevation, h0)
+
+    def nadir_angle(self, horizontal, h0):
+        """Tr38811PathLossModel::nadirAngle(): the angle at the platform between the nadir
+        and the terminal, deg."""
+        elevation, _ = self.link_geometry(horizontal, h0)
+        if self.geometry == "spherical":
+            return math.degrees(math.asin(EARTH_RADIUS * math.cos(math.radians(elevation)) / (EARTH_RADIUS + h0)))
+        return 90.0 - elevation
+
+    def beam_gain(self, bs, ue):
+        """NtnChannelModel::satelliteBeamGain(): the satellite antenna pattern toward the UE,
+        dB relative to the bore sight (0 without a pattern)."""
+        if self.beam_ka is None:
+            return 0.0
+        eta = self.nadir_angle(math.hypot(ue[0] - bs[0], ue[1] - bs[1]), bs[2] - ue[2])
+        return 10 * math.log10(max(satellite_pattern(eta, self.beam_ka), sys.float_info.min))
 
     def is_ntn(self, bs):
         return bs[2] > self.altitude_threshold

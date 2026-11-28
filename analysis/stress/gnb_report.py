@@ -14,7 +14,11 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 from ntn_results import NODEID_NONE, Run, parse_vec  # noqa: E402
 
 T0, END_MARGIN = 1.0, 2.0
-TRAIN = [f"ueEmbb[{i}]" for i in range(9, 19)] + [f"ueMmtc[{i}]" for i in range(42, 52)]
+def is_train(u):
+    """The train's UEs: the eMBB UEs from index 9 and the mMTC UEs from index 42 (the background
+    UEs come first), whatever the train's size."""
+    i = int(u.split("[")[1].split("]")[0])
+    return i >= (9 if u.startswith("ueEmbb") else 42)
 SIZE = {"ueEmbb": 1400, "ueMmtc": 500}
 
 
@@ -25,6 +29,7 @@ def pct(xs, q):
 
 def analyse(base):
     run = Run(base + ".sca", base + ".vec")
+    TRAIN = sorted(u for u in run.ues if is_train(u))
     T1 = run.duration - END_MARGIN
     label = {c.id: ("TN1" if c.name == "groundBSWest" else "TN2" if c.name == "groundBSOne" else c.name)
              for c in run.cells.values()}
@@ -50,9 +55,19 @@ def analyse(base):
         i = bisect.bisect_right(starts[u], t) - 1
         return cells[u][i] if i >= 0 else NODEID_NONE
 
-    def train_cell(t):
+    def majority(t):
         tc = [serving(u, t) for u in TRAIN]
         return max(set(tc), key=tc.count)
+
+    # the train's cell changes only when a train UE's serving cell does, so it is
+    # computed once per change instead of once per packet
+    steps = sorted({a for u in TRAIN for a in starts[u]})
+    values = [majority(t) for t in steps]
+    before = majority(steps[0] - 1.0) if steps else NODEID_NONE
+
+    def train_cell(t):
+        i = bisect.bisect_right(steps, t) - 1
+        return values[i] if i >= 0 else before
 
     # timeline: the cell carrying (most of) the train, 10 ms resolution
     timeline, t, prev = [], 0.0, None
@@ -65,7 +80,7 @@ def analyse(base):
             prev = c
         t += 0.01
     timeline[-1][1] = run.duration
-    # spread of each change over the 20 train UEs
+    # spread of each change over the train UEs
     changes = defaultdict(list)
     for u in TRAIN:
         for th, src, dst, _ in run.handovers(u):
@@ -107,7 +122,7 @@ def analyse(base):
             for t, y in samples:
                 if T0 <= t < T1:
                     rb[(label[c.id], mhz, "train" if train_cell(t - 0.05) == c.id else "alone")].append(y)
-    out = {"timeline": timeline, "spread": spread,
+    out = {"timeline": timeline, "spread": spread, "n_train": len(TRAIN),
            "acc": {"|".join(k): {"sent": a["sent"], "rcvd": a["rcvd"], "ue_s": round(a["ue_s"], 2), "nues": len(a["ues"]),
                                  "med": pct(a["d"], 0.5), "p95": pct(a["d"], 0.95), "max": max(a["d"]) if a["d"] else None}
                    for k, a in acc.items()},
@@ -117,7 +132,7 @@ def analyse(base):
 
 if __name__ == "__main__":
     bases = sorted(p[:-4] for p in glob.glob(os.path.join(sys.argv[1], sys.argv[3] if len(sys.argv) > 3 else "Stress_*", "*.sca")))
-    with multiprocessing.Pool(8) as pool:
+    with multiprocessing.Pool(int(os.environ.get("ANALYSIS_WORKERS", "8"))) as pool:
         res = pool.map(analyse, bases)
     data = defaultdict(dict)
     for config, rep, out in res:

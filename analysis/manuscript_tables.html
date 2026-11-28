@@ -1,0 +1,200 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Manuscript tables (preview)</title><style>
+body{font-family:"Times New Roman",Times,serif;color:#000;background:#fff;max-width:760px;margin:30px auto;padding:0 20px;font-size:14px}
+h1{font-size:18px} section{margin:0 0 46px}
+p.note{font-family:Helvetica,Arial,sans-serif;font-size:12px;background:#eee;color:#333;padding:5px 8px;margin:0 0 8px}
+table{border-collapse:collapse;width:100%;border-top:2px solid #000;border-bottom:2px solid #000}
+caption{text-align:left;padding:0 0 6px;line-height:1.35}
+th,td{padding:3px 6px;vertical-align:top;text-align:center}
+th:first-child,td:first-child{text-align:left}
+thead tr:last-child th{border-bottom:1px solid #000}
+th.span{border-bottom:1px solid #999}
+tr.sub td{font-style:italic;text-align:left;padding-top:8px}
+.rg{display:block;font-size:11px;color:#333;white-space:nowrap}
+.foot{font-size:12px;line-height:1.35}.foot p{margin:4px 0}
+section:nth-of-type(-n+2) td{text-align:left}
+section:nth-of-type(-n+2) td:first-child{width:21%}
+</style></head><body><h1>Manuscript tables: preview</h1><p class="note">Grey boxes are notes for you and are not part of the paper. R1.4 means Reviewer 1, comment 4. Table numbers are the new ones.</p><section><p class="note">Section 3 &middot; replaces old Table 1 &middot; answers R1.8, R2.8</p><table>
+<caption><b>TABLE 1</b>&ensp;System, radio and simulation parameters.</caption><thead>
+<tr><th colspan="1">Parameter</th><th colspan="1">Applies to</th><th colspan="1">Value</th></tr>
+</thead><tbody>
+<tr><td>Transmit power</td><td>LEO satellite</td><td>51.65 dBm per 51-RB carrier (34.57 dBm per RB)<sup>a</sup></td></tr>
+<tr><td></td><td>Terrestrial gNodeB</td><td>46 dBm per 51-RB carrier (28.92 dBm per RB)</td></tr>
+<tr><td></td><td>UE</td><td>23 dBm</td></tr>
+<tr><td>Antenna gain</td><td>LEO satellite</td><td>30 dBi at beam centre; TR 38.811 &sect;6.4.1 pattern, 3 dB beamwidth 4.41&deg;</td></tr>
+<tr><td></td><td>Terrestrial gNodeB</td><td>18 dBi</td></tr>
+<tr><td></td><td>UE</td><td>0 dBi</td></tr>
+<tr><td>Losses and noise</td><td>Cable loss</td><td>2 dB, all links</td></tr>
+<tr><td></td><td>Noise figure</td><td>UE 7 dB; base station 5 dB</td></tr>
+<tr><td></td><td>Thermal noise</td><td>−115.43 dBm per RB (720 kHz)</td></tr>
+<tr><td>Channel model</td><td>Terrestrial links</td><td>3GPP TR 38.901 Urban Macro; line of sight drawn from the distance-dependent probability; formulas extrapolated beyond 5 km</td></tr>
+<tr><td></td><td>Satellite links</td><td>3GPP TR 38.811 Urban; line of sight drawn from the elevation-dependent probability; 25.5 dB clutter loss without line of sight; gas and scintillation losses set to zero</td></tr>
+<tr><td></td><td>Blocking and shadowing</td><td>One random value per base station for each 50 m &times; 50 m ground square (satellites: also per 10&deg; of elevation)</td></tr>
+<tr><td></td><td>Fast fading</td><td>Jakes model, 6 paths, 363 ns delay spread, driven by the UE's own speed</td></tr>
+<tr><td></td><td>Satellite Doppler shift</td><td>Not simulated; assumed to be compensated</td></tr>
+<tr><td></td><td>Minimum satellite elevation</td><td>10&deg;</td></tr>
+<tr><td></td><td>Interference</td><td>Downlink, from all cells on the same carrier and four interfering sites (TR 36.814 path loss, no line of sight, ignored beyond 5 km); no leakage between carriers</td></tr>
+<tr><td>Carriers</td><td>Separate carriers</td><td>eMBB: 3900 MHz; mMTC: 2595 MHz; each 51 RBs (40 MHz channel)</td></tr>
+<tr><td></td><td>Shared carrier</td><td>Both slices: 3900 MHz, 102 RBs</td></tr>
+<tr><td></td><td>Numerology</td><td>&mu; = 2 (60 kHz subcarrier spacing)</td></tr>
+<tr><td></td><td>Duplexing</td><td>TDD, fixed split of 7 downlink and 7 uplink symbols per slot</td></tr>
+<tr><td>Radio protocols</td><td>Scheduler</td><td>Maximum C/I (best channel first)</td></tr>
+<tr><td></td><td>HARQ processes</td><td>16 (terrestrial), 32 (satellite)</td></tr>
+<tr><td></td><td>RLC</td><td>Unacknowledged mode; 2 MiB transmit queue per connection (new data dropped when full)</td></tr>
+<tr><td>Handover</td><td>Measurement</td><td>Beacon on each carrier every 0.5 s; decision 10 ms later; beacon SNR without interference</td></tr>
+<tr><td></td><td>Rule</td><td>1 dB hysteresis; no time-to-trigger; no filtering; below −14 dB immediate change or detachment</td></tr>
+<tr><td></td><td>Execution</td><td>50 ms; new packets forwarded to the target cell over X2; data still queued afterwards is discarded</td></tr>
+<tr><td>Wired network</td><td>All links</td><td>10 Gbit/s Ethernet</td></tr>
+<tr><td>Simulation</td><td>Software</td><td>OMNeT++ 6.4.0, INET 4.7.0, modified Simu5G</td></tr>
+<tr><td></td><td>Runs</td><td>90 s per run, 10 runs per scenario; packets sent from 5 s to 89 s are evaluated</td></tr>
+</tbody></table>
+<div class="foot"><p><sup>a</sup> 3GPP TR 38.821 Table 6.1.1.1-1, LEO-600, S-band (EIRP density 34 dBW/MHz).</p></div>
+</section>
+<section><p class="note">Section 3 &middot; replaces old Table 2 (representative UEs) &middot; answers R2.4</p><table>
+<caption><b>TABLE 2</b>&ensp;Network layout and device groups.</caption><thead>
+<tr><th colspan="1">Element</th><th colspan="1">Number</th><th colspan="1">Position and movement</th></tr>
+</thead><tbody>
+<tr class="sub"><td colspan="3">Network</td></tr>
+<tr><td>Terrestrial gNodeB 1 (Tower 1)</td><td>1</td><td>x = 46.6 km, y = 1 km, height 25 m; 28.4 km from the satellite track</td></tr>
+<tr><td>Terrestrial gNodeB 2 (Tower 2)</td><td>1</td><td>x = 50.6 km, y = 1 km, height 25 m; 24.4 km from the satellite track</td></tr>
+<tr><td>Interfering sites</td><td>4</td><td>x = 44.6, 48.6, 58.7 and 66.9 km; y = 1, 0, 1 and 1 km; height 25 m; no evaluated UE attaches to them</td></tr>
+<tr><td>LEO satellites</td><td>31</td><td>Altitude 600 km, one track at x = 75 km, 7.5 km/s along y; 24 km apart (the leading two 15 km); all shifted 2.4 km further along the track in each successive run</td></tr>
+<tr class="sub"><td colspan="3">UEs (height 1.5 m; 81 in total)</td></tr>
+<tr><td>Tower 1 group</td><td>3 eMBB + 14 mMTC</td><td>Stationary; within 150 m of the tower along x and 10–100 m to either side in y; at least 35 m from the tower</td></tr>
+<tr><td>Tower 2 group</td><td>3 eMBB + 14 mMTC</td><td>As Tower 1 group</td></tr>
+<tr><td>Satellite-area group</td><td>3 eMBB + 14 mMTC</td><td>Stationary; within 50 m of x = 53.2 km, 10–100 m to either side in y</td></tr>
+<tr><td>Train</td><td>15 eMBB + 15 mMTC</td><td>Move together from x = 47.0 km, y = 1.1 km: wait 5 s, 8 km towards the satellite track in 56.7 s, 4 km back in 28.3 s (about 508 km/h)</td></tr>
+</tbody></table>
+</section>
+<section><p class="note">Section 3 &middot; new &middot; answers R2.4, R2.9 and the minor comment on traffic</p><table>
+<caption><b>TABLE 3</b>&ensp;Offered downlink traffic (Mbit/s).</caption><thead>
+<tr><th colspan="1">UE group</th><th colspan="2" class=span>eMBB</th><th colspan="2" class=span>mMTC</th></tr>
+<tr><th colspan="1"></th><th colspan="1">Light</th><th colspan="1">Heavy</th><th colspan="1">Light</th><th colspan="1">Heavy</th></tr>
+</thead><tbody>
+<tr><td>Train (all 15 UEs of the slice)</td><td>2.4</td><td>147.6</td><td>2.0</td><td>123.3</td></tr>
+<tr><td>Tower 1 group</td><td>2.2</td><td>300</td><td>8.0</td><td>300</td></tr>
+<tr><td>Tower 2 group</td><td>2.2</td><td>300</td><td>8.0</td><td>300</td></tr>
+<tr><td>Satellite-area group</td><td>2.2</td><td>300</td><td>8.0</td><td>300</td></tr>
+<tr><td>All 81 UEs</td><td>9.1</td><td>1,047.6</td><td>26.0</td><td>1,023.3</td></tr>
+<tr><td>Each interfering site</td><td>2.2</td><td>2.2</td><td>8.0</td><td>8.0</td></tr>
+</tbody></table>
+<div class="foot"><p>Eight scenarios: two carrier setups (separate, shared) &times; four loads (both light, mMTC heavy, eMBB heavy, both heavy). A heavy slice is heavy in the train and in all three stationary groups.</p><p>eMBB: constant-rate UDP, 1400-byte packets. mMTC: UDP, 500-byte messages at exponentially distributed intervals. Interfering sites stay light in every scenario.</p><p>With one slice heavy, a tower group received on average 112–117 Mbit/s of its 300 Mbit/s on a separate carrier and 204–218 Mbit/s on the shared carrier.</p></div>
+</section>
+<section><p class="note">Section 4 &middot; new &middot; answers R1.4, R2.7</p><table>
+<caption><b>TABLE 4</b>&ensp;Downlink packet delivery (%) by UE group: mean &plusmn; 95% confidence interval over 10 runs.</caption><thead>
+<tr><th colspan="1">UE group</th><th colspan="1">Both light</th><th colspan="1">mMTC heavy</th><th colspan="1">eMBB heavy</th><th colspan="1">Both heavy</th></tr>
+</thead><tbody>
+<tr class="sub"><td colspan="5">(a) Separate carriers</td></tr>
+<tr><td>eMBB Train</td><td>67.8 ± 1.8</td><td>68.0 ± 1.7</td><td>1.6 ± 0.3</td><td>1.6 ± 0.3</td></tr>
+<tr><td>eMBB Tower 1</td><td>100</td><td>100</td><td>38.9 ± 1.2</td><td>38.9 ± 1.2</td></tr>
+<tr><td>eMBB Tower 2</td><td>100</td><td>100</td><td>37.4 ± 2.1</td><td>37.4 ± 2.2</td></tr>
+<tr><td>eMBB Satellite area</td><td>96.8 ± 0.3</td><td>96.8 ± 0.4</td><td>3.4 ± 0.4</td><td>3.5 ± 0.4</td></tr>
+<tr><td>mMTC Train</td><td>56.2 ± 2.2</td><td>1.1 ± 0.2</td><td>55.8 ± 2.2</td><td>1.1 ± 0.2</td></tr>
+<tr><td>mMTC Tower 1</td><td>100</td><td>37.7 ± 0.4</td><td>100</td><td>37.7 ± 0.4</td></tr>
+<tr><td>mMTC Tower 2</td><td>100</td><td>37.3 ± 0.2</td><td>100</td><td>37.3 ± 0.2</td></tr>
+<tr><td>mMTC Satellite area</td><td>86.9 ± 2.1</td><td>5.7 ± 0.5</td><td>86.8 ± 2.0</td><td>5.7 ± 0.5</td></tr>
+<tr class="sub"><td colspan="5">(b) Shared carrier</td></tr>
+<tr><td>eMBB Train</td><td>48.9 ± 2.2</td><td>20.8 ± 2.0</td><td>2.1 ± 0.7</td><td>0.7 ± 0.2</td></tr>
+<tr><td>eMBB Tower 1</td><td>100</td><td>77.0 ± 16.8</td><td>70.8 ± 2.5</td><td>29.1 ± 10.7</td></tr>
+<tr><td>eMBB Tower 2</td><td>100</td><td>82.7 ± 15.6</td><td>67.9 ± 5.3</td><td>29.6 ± 13.0</td></tr>
+<tr><td>eMBB Satellite area</td><td>88.7 ± 2.4</td><td>50.5 ± 4.9</td><td>3.6 ± 0.5</td><td>1.4 ± 0.4</td></tr>
+<tr><td>mMTC Train</td><td>56.5 ± 2.5</td><td>1.9 ± 0.3</td><td>29.8 ± 2.1</td><td>1.0 ± 0.3</td></tr>
+<tr><td>mMTC Tower 1</td><td>100</td><td>72.7 ± 1.1</td><td>96.9 ± 3.9</td><td>47.1 ± 9.9</td></tr>
+<tr><td>mMTC Tower 2</td><td>&gt;99.9</td><td>70.8 ± 1.3</td><td>98.4 ± 2.2</td><td>45.6 ± 10.8</td></tr>
+<tr><td>mMTC Satellite area</td><td>94.7 ± 1.1</td><td>9.0 ± 0.8</td><td>81.3 ± 2.4</td><td>8.3 ± 0.7</td></tr>
+</tbody></table>
+<div class="foot"><p>100: every evaluated packet arrived in all 10 runs. &gt;99.9: a few packets were lost in at least one run.</p></div>
+</section>
+<section><p class="note">Section 4 &middot; new, the main result &middot; answers R1.2, R1.4, R2.2</p><table>
+<caption><b>TABLE 5</b>&ensp;Isolation: change in packet delivery (percentage points) when only the <i>other</i> slice goes from light to heavy load; mean paired difference &plusmn; 95% confidence interval over 10 runs.</caption><thead>
+<tr><th colspan="1">UE group</th><th colspan="2" class=span>Own slice light</th><th colspan="2" class=span>Own slice heavy</th></tr>
+<tr><th colspan="1"></th><th colspan="1">Separate</th><th colspan="1">Shared</th><th colspan="1">Separate</th><th colspan="1">Shared</th></tr>
+</thead><tbody>
+<tr class="sub"><td colspan="5">eMBB</td></tr>
+<tr><td>Train</td><td>+0.15 ± 0.19</td><td>−28.1 ± 2.3</td><td>−0.02 ± 0.03</td><td>−1.4 ± 0.5</td></tr>
+<tr><td>Tower 1</td><td>0.00</td><td>−23.0 ± 16.8 †</td><td>+0.02 ± 0.06</td><td>−41.7 ± 10.3</td></tr>
+<tr><td>Tower 2</td><td>0.00</td><td>−17.3 ± 15.6 †</td><td>−0.03 ± 0.15</td><td>−38.3 ± 9.9</td></tr>
+<tr><td>Satellite area</td><td>−0.06 ± 0.15</td><td>−38.2 ± 4.3</td><td>+0.04 ± 0.05</td><td>−2.1 ± 0.5</td></tr>
+<tr class="sub"><td colspan="5">mMTC</td></tr>
+<tr><td>Train</td><td>−0.35 ± 0.31 ‡</td><td>−26.6 ± 2.1</td><td>0.00 ± 0.01</td><td>−0.9 ± 0.2</td></tr>
+<tr><td>Tower 1</td><td>0.00</td><td>−3.1 ± 3.9 †</td><td>+0.01 ± 0.03</td><td>−25.6 ± 9.1</td></tr>
+<tr><td>Tower 2</td><td>0.00</td><td>−1.6 ± 2.2 †</td><td>0.00 ± 0.02</td><td>−25.2 ± 11.1</td></tr>
+<tr><td>Satellite area</td><td>−0.06 ± 0.18</td><td>−13.4 ± 2.8</td><td>0.00 ± 0.02</td><td>−0.7 ± 0.2</td></tr>
+</tbody></table>
+<div class="foot"><p>All 16 separate-carrier changes lie within &plusmn;1 point (two one-sided tests, p &lt; 0.001). The &plusmn;1 point margin was chosen by the authors.</p><p>&Dagger; Different from zero on its own (paired t-test, p = 0.03), but within the margin and not significant after Holm correction over 16 tests.</p><p>&dagger; Not significant after Holm correction over the 16 shared-carrier tests. Tower results on the shared carrier vary strongly between runs: the scheduler serves the best channel first and can leave single UEs with almost nothing.</p><p>All unmarked shared-carrier changes are significant after the same correction. With the own slice already heavy, the train and satellite-area groups had little delivery left to lose.</p></div>
+</section>
+<section><p class="note">Section 4 &middot; replaces old Table 4 &middot; answers R2.7</p><table>
+<caption><b>TABLE 6</b>&ensp;Downlink delay of delivered packets with the own slice light, for the other slice light and heavy: mean of the per-run percentile &plusmn; 95% confidence interval over 10 runs.</caption><thead>
+<tr><th colspan="1">UE group</th><th colspan="2" class=span>Separate carriers</th><th colspan="2" class=span>Shared carrier</th></tr>
+<tr><th colspan="1"></th><th colspan="1">Other light</th><th colspan="1">Other heavy</th><th colspan="1">Other light</th><th colspan="1">Other heavy</th></tr>
+</thead><tbody>
+<tr class="sub"><td colspan="5">(a) Median delay (ms)</td></tr>
+<tr><td>eMBB Train</td><td>19 ± 1</td><td>19 ± 1</td><td>16 ± 1</td><td>527 ± 133</td></tr>
+<tr><td>eMBB Tower 1</td><td>1.20 ± &lt;0.01</td><td>1.20 ± &lt;0.01</td><td>1.14 ± &lt;0.01</td><td>2.3 ± 1.1</td></tr>
+<tr><td>eMBB Tower 2</td><td>1.21 ± 0.01</td><td>1.21 ± 0.01</td><td>1.15 ± 0.01</td><td>2.5 ± 1.5</td></tr>
+<tr><td>eMBB Satellite area</td><td>9.7 ± 0.5</td><td>9.7 ± 0.5</td><td>14 ± 2</td><td>257 ± 102</td></tr>
+<tr><td>mMTC Train</td><td>12 ± 2</td><td>12 ± 2</td><td>9.9 ± 1.3</td><td>197 ± 69</td></tr>
+<tr><td>mMTC Tower 1</td><td>1.13 ± &lt;0.01</td><td>1.13 ± &lt;0.01</td><td>1.13 ± &lt;0.01</td><td>1.22 ± 0.05</td></tr>
+<tr><td>mMTC Tower 2</td><td>1.13 ± &lt;0.01</td><td>1.13 ± &lt;0.01</td><td>1.13 ± &lt;0.01</td><td>1.4 ± 0.4</td></tr>
+<tr><td>mMTC Satellite area</td><td>14 ± 4</td><td>14 ± 3</td><td>8.8 ± 1.1</td><td>19 ± 4</td></tr>
+<tr class="sub"><td colspan="5">(b) 95th-percentile delay (ms)</td></tr>
+<tr><td>eMBB Train</td><td>80 ± 3</td><td>81 ± 4</td><td>273 ± 61</td><td>4,280 ± 1,227</td></tr>
+<tr><td>eMBB Tower 1</td><td>1.9 ± 0.4</td><td>1.9 ± 0.4</td><td>1.8 ± 0.4</td><td>varies &sect; (1.2–49,620)</td></tr>
+<tr><td>eMBB Tower 2</td><td>2.0 ± 0.4</td><td>2.0 ± 0.4</td><td>2.0 ± 0.5</td><td>varies &sect; (1.2–36,381)</td></tr>
+<tr><td>eMBB Satellite area</td><td>47 ± 9</td><td>47 ± 11</td><td>674 ± 204</td><td>2,607 ± 206</td></tr>
+<tr><td>mMTC Train</td><td>271 ± 60</td><td>271 ± 53</td><td>199 ± 39</td><td>3,887 ± 1,115</td></tr>
+<tr><td>mMTC Tower 1</td><td>1.24 ± &lt;0.01</td><td>1.25 ± &lt;0.01</td><td>1.24 ± &lt;0.01</td><td>varies &sect; (1.3–23,077)</td></tr>
+<tr><td>mMTC Tower 2</td><td>1.3 ± 0.1</td><td>1.3 ± 0.1</td><td>1.28 ± 0.03</td><td>varies &sect; (1.8–15,141)</td></tr>
+<tr><td>mMTC Satellite area</td><td>846 ± 135</td><td>836 ± 128</td><td>390 ± 111</td><td>1,298 ± 145</td></tr>
+</tbody></table>
+<div class="foot"><p>Only delivered packets have a delay; read this table together with Table 4.</p><p>&sect; The value differs strongly from run to run, so no mean is given; the smallest and largest of the 10 runs are shown.</p></div>
+</section>
+<section><p class="note">Section 4 &middot; replaces old Table 3 &middot; answers R2.2, R2.7</p><table>
+<caption><b>TABLE 7</b>&ensp;Delivered downlink application traffic (Mbit/s), all UEs: mean &plusmn; 95% confidence interval over 10 runs.</caption><thead>
+<tr><th colspan="1">Load</th><th colspan="3" class=span>Separate carriers</th><th colspan="3" class=span>Shared carrier</th></tr>
+<tr><th colspan="1"></th><th colspan="1">eMBB</th><th colspan="1">mMTC</th><th colspan="1">Total</th><th colspan="1">eMBB</th><th colspan="1">mMTC</th><th colspan="1">Total</th></tr>
+</thead><tbody>
+<tr><td>Both light</td><td>8.23 ± 0.05</td><td>24.1 ± 0.2</td><td>32.3 ± 0.2</td><td>7.6 ± 0.1</td><td>24.7 ± 0.1</td><td>32.3 ± 0.2</td></tr>
+<tr><td>mMTC heavy</td><td>8.23 ± 0.05</td><td>243.5 ± 2.3</td><td>251.7 ± 2.3</td><td>5.2 ± 0.4</td><td>460.1 ± 5.7</td><td>465.2 ± 6.0</td></tr>
+<tr><td>eMBB heavy</td><td>241.6 ± 6.7</td><td>24.1 ± 0.2</td><td>265.7 ± 6.8</td><td>430.1 ± 16.8</td><td>22.7 ± 0.3</td><td>452.8 ± 16.9</td></tr>
+<tr><td>Both heavy</td><td>241.7 ± 7.0</td><td>243.5 ± 2.2</td><td>485.2 ± 8.7</td><td>181.4 ± 41.3</td><td>304.3 ± 35.7</td><td>485.8 ± 7.6</td></tr>
+</tbody></table>
+<div class="foot"><p>With both slices heavy, the shared carrier divides the traffic between the slices unequally and differently from run to run.</p></div>
+</section>
+<section><p class="note">Section 4 &middot; new &middot; answers R1.6, R2.5</p><table>
+<caption><b>TABLE 8</b>&ensp;Handover performance with both slices light: value over all 10 runs (upper) and range of the single-run values (lower).</caption><thead>
+<tr><th colspan="1">Measure</th><th colspan="2" class=span>Separate carriers</th><th colspan="2" class=span>Shared carrier</th></tr>
+<tr><th colspan="1"></th><th colspan="1">Train</th><th colspan="1">Satellite area</th><th colspan="1">Train</th><th colspan="1">Satellite area</th></tr>
+</thead><tbody>
+<tr><td>Handovers per run</td><td>2,225<span class="rg">2,013–2,486</span></td><td>340<span class="rg">311–374</span></td><td>2,212<span class="rg">2,040–2,498</span></td><td>339<span class="rg">297–369</span></td></tr>
+<tr><td>Handovers per UE in 90 s</td><td>74.2<span class="rg">67.1–82.9</span></td><td>20.0<span class="rg">18.3–22.0</span></td><td>73.7<span class="rg">68.0–83.3</span></td><td>19.9<span class="rg">17.5–21.7</span></td></tr>
+<tr><td>Ping-pong, back within 1 s (%)</td><td>39.7<span class="rg">30.8–44.6</span></td><td>0.0<span class="rg">0.0–0.0</span></td><td>39.5<span class="rg">29.5–45.0</span></td><td>0.0<span class="rg">0.0–0.0</span></td></tr>
+<tr><td>Interruption, median (ms)<sup>a</sup></td><td>35<span class="rg">30–41</span></td><td>23<span class="rg">18–30</span></td><td>37<span class="rg">30–54</span></td><td>42<span class="rg">36–48</span></td></tr>
+<tr><td>Interruption, 95th percentile (ms)</td><td>329<span class="rg">265–387</span></td><td>196<span class="rg">91–414</span></td><td>375<span class="rg">185–440</span></td><td>139<span class="rg">71–336</span></td></tr>
+<tr><td>Gap between received packets, median (ms)<sup>b</sup></td><td>332<span class="rg">276–390</span></td><td>58<span class="rg">53–64</span></td><td>462<span class="rg">391–562</span></td><td>59<span class="rg">57–60</span></td></tr>
+<tr><td>Gap between received packets, 95th percentile (ms)</td><td>1,070<span class="rg">996–1,307</span></td><td>346<span class="rg">230–465</span></td><td>1,702<span class="rg">1,418–2,116</span></td><td>289<span class="rg">137–485</span></td></tr>
+<tr><td>Delivery within &plusmn;0.5 s of a handover (%)</td><td>44<span class="rg">38–49</span></td><td>74<span class="rg">70–77</span></td><td>38<span class="rg">30–45</span></td><td>85<span class="rg">81–91</span></td></tr>
+<tr><td>Delivery of the same group, whole run (%)</td><td>60<span class="rg">55–65</span></td><td>88<span class="rg">83–91</span></td><td>54<span class="rg">50–59</span></td><td>94<span class="rg">91–97</span></td></tr>
+<tr><td>Throughput back to 90% before next handover (%)<sup>c</sup></td><td>23<span class="rg">15–30</span></td><td>97<span class="rg">94–99</span></td><td>18<span class="rg">10–26</span></td><td>98<span class="rg">97–100</span></td></tr>
+<tr><td>Throughput not back (%)</td><td>9<span class="rg">7–11</span></td><td>2<span class="rg">1–5</span></td><td>9<span class="rg">7–11</span></td><td>1<span class="rg">0–2</span></td></tr>
+<tr><td>Recovery not measurable, too few packets (%)</td><td>68<span class="rg">61–76</span></td><td>1<span class="rg">0–2</span></td><td>73<span class="rg">64–81</span></td><td>1<span class="rg">0–1</span></td></tr>
+</tbody></table>
+<div class="foot"><p>Tower-group UEs never hand over. Every handover completed; the model has no coverage limit, refusal or signalling failure, so this holds by construction. Radio link failure is not modelled.</p><p><sup>a</sup> Time from the last downlink frame of the old cell to the first of the new one: a lower bound. The old cell keeps sending during the 50 ms execution (at least one frame in 68% of handovers on separate carriers), and random access and connection signalling are not simulated. Handovers with no measurable interruption are left out (189 of 22,252 for the train on separate carriers).</p><p><sup>b</sup> Time between the last application packet received before and the first received after the handover.</p><p><sup>c</sup> First 100 ms window reaching 90% of the earlier rate. Where throughput recovers, the median time is 0 ms; the 95th percentile on separate carriers is 0.49 s (train) and 0.77 s (satellite area).</p></div>
+</section>
+<section><p class="note">Section 4 &middot; replaces old Table 5 &middot; answers R1.7, R2.6</p><table>
+<caption><b>TABLE 9</b>&ensp;Downlink SINR (dB) measured by the UEs for channel-quality reporting, grouped by the type of serving cell; all 10 runs.</caption><thead>
+<tr><th colspan="1">UE group</th><th colspan="2" class=span>Separate carriers</th><th colspan="2" class=span>Shared carrier</th></tr>
+<tr><th colspan="1"></th><th colspan="1">eMBB</th><th colspan="1">mMTC</th><th colspan="1">eMBB</th><th colspan="1">mMTC</th></tr>
+</thead><tbody>
+<tr class="sub"><td colspan="5">(a) Both slices light: median, with 5th to 95th percentile and the range of the single-run medians</td></tr>
+<tr><td>Stationary, served by a tower</td><td>47.6<span class="rg">26 to 75</span><span class="rg">runs 37.0 to 62.3</span></td><td>44.6<span class="rg">25 to 69</span><span class="rg">runs 40.0 to 53.3</span></td><td>43.4<span class="rg">23 to 71</span><span class="rg">runs 31.6 to 57.9</span></td><td>44.6<span class="rg">26 to 69</span><span class="rg">runs 40.4 to 54.0</span></td></tr>
+<tr><td>Train, served by a tower</td><td>15.0<span class="rg">−5 to 47</span><span class="rg">runs 12.0 to 18.6</span></td><td>12.0<span class="rg">−11 to 45</span><span class="rg">runs 8.0 to 15.1</span></td><td>11.7<span class="rg">−9 to 44</span><span class="rg">runs 8.2 to 14.5</span></td><td>11.7<span class="rg">−9 to 44</span><span class="rg">runs 8.4 to 14.5</span></td></tr>
+<tr><td>Stationary, served by a satellite</td><td>5.8<span class="rg">−3 to 12</span><span class="rg">runs 4.7 to 7.1</span></td><td>2.4<span class="rg">−4 to 14</span><span class="rg">runs 1.6 to 3.5</span></td><td>2.4<span class="rg">−4 to 11</span><span class="rg">runs 1.3 to 3.6</span></td><td>2.6<span class="rg">−4 to 11</span><span class="rg">runs 1.8 to 3.6</span></td></tr>
+<tr><td>Train, served by a satellite</td><td>3.9<span class="rg">−7 to 12</span><span class="rg">runs 2.9 to 4.8</span></td><td>−0.7<span class="rg">−12 to 10</span><span class="rg">runs −1.4 to 0.6</span></td><td>−0.4<span class="rg">−11 to 9</span><span class="rg">runs −1.2 to 0.7</span></td><td>−0.4<span class="rg">−11 to 9</span><span class="rg">runs −1.2 to 0.7</span></td></tr>
+<tr class="sub"><td colspan="5">(b) Stationary UEs: median when only the other slice goes from light to heavy</td></tr>
+<tr><td>eMBB, served by a tower</td><td colspan="2"><span class="wide">47.6 → 47.6</span></td><td colspan="2"><span class="wide">43.4 → 39.9</span></td></tr>
+<tr><td>eMBB, served by a satellite</td><td colspan="2"><span class="wide">5.8 → 5.8</span></td><td colspan="2"><span class="wide">2.4 → −0.5</span></td></tr>
+<tr><td>mMTC, served by a tower</td><td colspan="2"><span class="wide">44.6 → 44.6</span></td><td colspan="2"><span class="wide">44.6 → 41.5</span></td></tr>
+<tr><td>mMTC, served by a satellite</td><td colspan="2"><span class="wide">2.4 → 2.4</span></td><td colspan="2"><span class="wide">2.6 → 0.4</span></td></tr>
+</tbody></table>
+<div class="foot"><p>SINR is averaged over the resource blocks of the UE's carrier and includes interference. With both slices light, 58–68% of the samples of stationary UEs served by a tower exceed 40 dB: the model has no hardware impairments, and its error rate is already zero above about 40 dB.</p><p>Over all eight scenarios the report samples lie between −46 and 88 dB.</p></div>
+</section></body></html>

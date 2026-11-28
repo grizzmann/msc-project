@@ -53,7 +53,7 @@ def analyse(base):
     return run.config, run.repetition, out
 if __name__ == "__main__":
     bases = sorted(p[:-4] for p in glob.glob(os.path.join(sys.argv[1], sys.argv[3] if len(sys.argv) > 3 else "Stress_*", "*.sca")))
-    with multiprocessing.Pool(8) as pool:
+    with multiprocessing.Pool(int(os.environ.get("ANALYSIS_WORKERS", "8"))) as pool:
         res = pool.map(analyse, bases)
     data = {}
     for c, r, o in res:

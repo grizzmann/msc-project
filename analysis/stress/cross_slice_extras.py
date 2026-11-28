@@ -1,25 +1,24 @@
 import json, numpy as np
 from scipy import stats
-"""Usage: cross_slice_extras.py <group_stats.json> <gnb_report.json> <sinr_all.json> [config prefix, default Stress_] [low train load %, default 40]"""
+"""Usage: cross_slice_extras.py <group_stats.json> <gnb_report.json> <sinr_all.json> [config prefix, default Stress_]"""
 import sys
 g = json.load(open(sys.argv[1])); rp = json.load(open(sys.argv[2])); sa = json.load(open(sys.argv[3]))
 P = sys.argv[4] if len(sys.argv) > 4 else "Stress_"
-LO = sys.argv[5] if len(sys.argv) > 5 else "40"   # the low train load, % of TN2 capacity
 L,M,E,B = P+"LowLow",P+"mMtcHigh",P+"eMbbHigh",P+"BothHigh"
-print("CROSS-SLICE DELAY, paired over 10 runs (ms): base -> new, diff 95% CI, t p, Wilcoxon p")
+print(f"CROSS-SLICE DELAY, paired over {len(g[L])} runs (ms): base -> new, diff 95% CI, t p, Wilcoxon p")
 def vals(c,sl,gr,k): return np.array([g[c][r][f"{sl}|{gr}"][k]*1e3 for r in sorted(g[c],key=int)])
 n=0
-for sl,a,b,lab in (("eMBB",L,M,f"mMTC {LO}>140 eMBB {LO}"),("eMBB",E,B,f"mMTC {LO}>140 eMBB 140"),("mMTC",L,E,f"eMBB {LO}>140 mMTC {LO}"),("mMTC",M,B,f"eMBB {LO}>140 mMTC 140")):
+for sl,a,b,lab in (("eMBB",L,M,"mMTC up, eMBB light"),("eMBB",E,B,"mMTC up, eMBB heavy"),("mMTC",L,E,"eMBB up, mMTC light"),("mMTC",M,B,"eMBB up, mMTC heavy")):
     for gr in ("train","TN1","TN2","SAT"):
         for k in ("d50","d95","d99"):
-            x,y=vals(a,sl,gr,k),vals(b,sl,gr,k); d=y-x; h=stats.t.ppf(.975,9)*d.std(ddof=1)/10**.5; p=stats.ttest_rel(y,x).pvalue
+            x,y=vals(a,sl,gr,k),vals(b,sl,gr,k); d=y-x; h=stats.t.ppf(.975,len(d)-1)*d.std(ddof=1)/len(d)**.5; p=stats.ttest_rel(y,x).pvalue
             try: w=stats.wilcoxon(d).pvalue
             except ValueError: w=1.0
             n+=1
             flag=" <-- p<.05" if p<.05 or w<.05 else ""
             if flag or gr=="SAT": print(f"  {sl} {gr:5s} {k} {lab:22s} {x.mean():9.2f} -> {y.mean():9.2f}  diff {d.mean():+9.2f} +-{h:8.2f}  t {p:.4f} W {w:.4f}{flag}")
 print("tests run:",n,"Bonferroni 5% threshold",round(.05/n,5))
-print("\nPER gNodeB, with the train (pooled over reps; sats = every satellite while it carried the train): delivery %, median/p95 delay; RBs of 51 eMBB/mMTC")
+print("\nPER gNodeB, with the train (pooled over reps; sats = every satellite while it carried the train): delivery %, median/p95 delay; RB columns: 3900/2595 MHz, of 51 each (shared setup: 3900 MHz of 102)")
 def pool(c,cells,sl,gr):
     S=R=0; med=[];p95=[]
     for r in rp[c].values():
@@ -55,6 +54,6 @@ for c in (L,B):
             i=int(u.split("[")[1][:-1]); e=u.startswith("ueEmbb")
             gr="train" if (e and i>=9) or (not e and i>=42) else ("TN1","TN2","SAT")[i//(3 if e else 14)]
             tot[gr]=tot.get(gr,0)+dur
-    den={"train":20,"TN1":17,"TN2":17,"SAT":17}
+    den={"train":next(iter(sa[c].values())).get("n_train",20),"TN1":17,"TN2":17,"SAT":17}   # older files: 20 train UEs
     dur=next(iter(sa[c].values())).get("duration",60.0); n=len(sa[c])
     print(" ",c[len(P):],{k:f"{100*v/n/(den[k]*dur):.2f}%" for k,v in sorted(tot.items())})
