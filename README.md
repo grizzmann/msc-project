@@ -228,8 +228,8 @@ GitHub (a single `.vec` file is 0.3–2.2 GB). `data/revision-satcap-20261127/`
   `carrier_cell_metrics.py` (`handovers`, `connections`, `continuity`,
   `ho_aligned`, `goodput_1s`, `carriers`, `services`; see "Per-handover
   records" and "Per-carrier, per-cell metrics" below).
-- `Light_LowLow/0.sca`: the scalar file of one run, as a sample of the raw
-  output.
+- `raw_sample/Light_LowLow/0.sca`: the scalar file of one run (repetition 0 of
+  `Light_LowLow`), as a sample of the raw output.
 
 Not included: the `.vec` and `.vci` files of all runs and the `.sca` files of
 the other 79. Every number in the paper can be checked from the files above
