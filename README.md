@@ -1,39 +1,44 @@
 # NTN carrier-aggregation slicing simulation
 
 This is a NED/INI-only OMNeT++ project. It depends on OMNeT++ 6.4, INET
-4.7, and the adjacent Simu5G checkout, including its `NtnChannelModel`
-(with its hard coverage cutoffs) and multi-carrier beacon implementation. The
-model uses APIs from that checkout; other Simu5G versions may not provide the
-same parameters or behavior.
+4.7, and the adjacent Simu5G checkout, including its `NtnChannelModel`, its
+multi-carrier beacon implementation and the satellite antenna pattern
+(`satelliteBeamwidth`, Simu5G branch `ntn-satellite-beam-pattern`). The model
+uses APIs from that checkout; other Simu5G versions may not provide the same
+parameters or behavior.
 
 The [simulation revision work plan](analysis/revision_work_plan.md) tracks the
-remaining reviewer experiments against the current parameter family. Its first
-step provides an optional C++ SINR observer, built separately from this NED/INI
-study, to diagnose coverage markers and retain raw measurements alongside
-valid-link statistics. The main experiment configurations are unchanged.
+reviewer experiments; it dates from the earlier hard-coverage layout. The
+current results and what they support are in
+[`analysis/reviewer_response.md`](analysis/reviewer_response.md) (80 runs of
+90 s: 8 scenarios, 10 repetitions each, separate against shared carrier).
+`analysis/verify_tables.py` recomputes the tables of those results.
 
 `simulations/ItNtnSlicingNetwork.ned` defines two terrestrial gNodeBs, 31
 satellite gNodeBs, two parameterized UE populations, a data network and 5G
-core. The terrestrial cells lie 4 km apart along y = 1 km, each with a 2.5 km
-coverage radius, so their coverage overlaps by 1 km. The satellites fly along
-x = 75 km at 600 km altitude, 24 km apart (the leading one starts abeam the
-gNodeBs at y = 1 km, 15 km ahead of the next), 24.4 km from TN2; each covers a
-25.04 km-radius footprint, so a point up to 21.98 km from their track
-(x ≥ 53.02 km) always has a satellite overhead, and a point up to 25.04 km
-(x ≥ 49.96 km) only at times:
+core. **No cell has a hard coverage edge**: which cell serves a UE follows from
+the signals it measures. The terrestrial cells lie 4 km apart along y = 1 km;
+their links are evaluated with the TR 38.901 formulas at any length
+(extrapolated beyond their 5 km range). The satellites fly along x = 75 km at
+600 km altitude, 24 km apart (the leading one starts abeam the gNodeBs at
+y = 1 km, 15 km ahead of the next), 24.4 km from TN2. Each has one 50 km beam
+pointing at the ground below it, with the TR 38.811 section 6.4.1 antenna
+pattern (TR 38.821 LEO-600 S-band: 30 dBi, 4.4127° beamwidth): the gain is 3 dB
+down 23.1 km from the track and keeps falling beyond it (-21.7 dB at 50 km), so
+a satellite's signal, its beacons and its interference weaken gradually
+instead of stopping at an edge. Only the 10° minimum elevation applies, and all
+31 satellites meet it for every UE.
 
-| Cell | Module | Cell ID | Position | Coverage along y = 1 km |
+| Cell | Module | Cell ID | Position | Beam gain towards it (satellite abeam) |
 |---|---|---|---|---|
-| TN1 | `groundBSWest` | 22 | (46.6, 1) km | x = 44.1–49.1 km; no satellite reaches it |
-| TN2 | `groundBSOne` | 1 | (50.6, 1) km | x = 48.1–53.1 km; the last 79 m always have a satellite |
-| — | satellites only | 2–21 | | x > 53.1 km |
+| TN1 | `groundBSWest` | 22 | (46.6, 1) km | 28.4 km from the track, -4.7 dB |
+| TN2 | `groundBSOne` | 1 | (50.6, 1) km | 24.4 km from the track, -3.4 dB |
+| — | satellites only | 2–21, 23–33 | | |
 
-Handovers are TN→TN (TN1→TN2 in the 1 km overlap), TN2→NTN and NTN→TN2 at
-TN2's satellite-side edge, and NTN→NTN as the satellites pass. X2 links join
-the cells whose coverage can overlap: TN1–TN2, TN2 and every satellite, and
-each satellite and the satellites up to two positions away (with 24 km
-spacing and 25 km footprints, only those can overlap); TN1 has no X2 link to
-the satellites (58 X2 links in all).
+Handovers are TN→TN (TN1↔TN2), TN↔NTN where a UE finds a satellite stronger
+than its tower or the reverse, and NTN→NTN as the satellites pass. With no
+coverage edge, every pair of gNodeBs has an X2 link (through the X2 router), and
+any satellite can become a handover target.
 
 The UEs are `ueEmbb[0..numEmbbUes-1]` (CBR traffic from `serverOne`) and
 `ueMmtc[0..numMmtcUes-1]` (bursty UDP traffic from `serverMmtc`), 16 and 48 by
@@ -56,16 +61,16 @@ strongest one that supports its carrier and covers it
 These are carrier-based groups, not a complete 5G network slicing
 implementation.
 
-The stress test (`Stress_*`) uses its own population: a train of 10 eMBB and 10
-mMTC UEs (`ueEmbb[9..18]`, `ueMmtc[42..51]`) that carry the stress load and
-ride from TN1 (all 20 UEs at the same point, x = 47.0 km, y = 1.1 km, waiting
-there 5 s) through TN2 to 1.9 km beyond its edge (x = 55.0 km, a hard limit
-the train cannot pass) on the satellites, and back 4 km into TN2
-(x = 51.0 km), at 508.2 km/h, in a 90 s run:
-TN1→TN2, TN2→NTN, NTN→NTN and NTN→TN2 in every run, and a
-stationary background of three groups of 3 eMBB and 14 mMTC UEs (at TN1, at
-TN2, and in the satellite-only zone at x = 53.2 km); 71 UEs in all. The
-background keeps the fixed 40% load.
+The stress test (`Stress_*`) uses its own population: a train of 15 eMBB and 15
+mMTC UEs (`ueEmbb[9..23]`, `ueMmtc[42..56]`) that carry the stress load and
+ride from TN1 (all 30 UEs at the same point, x = 47.0 km, y = 1.1 km, waiting
+there 5 s) 8 km east to x = 55.0 km, in the satellites' beams, and back 4 km to
+x = 51.0 km, at 508.2 km/h, in a 90 s run: TN1→TN2, TN2→NTN, NTN→NTN and
+NTN→TN2 as the signals cross. The background is stationary: three groups of 3
+eMBB and 14 mMTC UEs (at TN1, at TN2, and in the satellite area at
+x = 53.2 km); 81 UEs in all. The background keeps the same light load in
+every scenario. `Train15_*` (3 repetitions) and `Train20_*` (a 20+20 train, 6
+repetitions, same total train load) are smaller checks on the same route.
 `simulations/omnetpp.ini` configures mobility, traffic, carrier assignment,
 handover, channel models and recording. `simulations/demo.xml` supplies IP
 addressing.
@@ -91,20 +96,21 @@ complete NR frame or guard-period configuration.
 | `Validate_NTN_Handover` | integrated | 4 | 60 s | 1 | NTN→NTN only (UEs beyond TN2) |
 | `Validate_TN_NTN_Handover` | integrated | 6 | 60 s | 1 | deterministic TN→TN and TN↔NTN trajectories |
 | `Capacity_Calibration` | integrated | 64 | 60 s | 10 (pilot) | each carrier alone, 5 rates |
-| `Integrated_64UE` | integrated | 71 (19 eMBB + 52 mMTC; the name is historical) | 60 s | 20 | **principal**, reference workload; not yet run on the current layout |
+| `Integrated_64UE` | integrated | 71 (19 eMBB + 52 mMTC; the name is historical) | 60 s | 20 | reference workload; not yet run on the current layout |
 | `Isolation_SingleCell` | single cell | 64 | 60 s | 20 | both slices 40% (baseline) |
 | `Isolation_SingleCell_mMTC_High` / `_eMBB_High` / `_Both_High` | single cell | 64 | 60 s | 20 each | 40/140, 140/40, 140/140% |
 | `Isolation_mMTC_High` / `_eMBB_High` / `_Both_High` | integrated | 64 | 60 s | 20 each | 40/140, 140/40, 140/140% (baseline `Load_L1_LowLow`) |
 | `Scalability_32UE` / `_128UE` / `_256UE` | integrated | 32/128/256 | 60 s | 20 each | reference workload |
 | `Mobility_Sensitivity` | integrated | 64 | 60 s | 20 | eMBB vehicles at 20 m/s |
-| `StressTN2_Capacity` | integrated | 71 | 10 s | 1 | TN2's capacity for the train stopped at C |
-| `Stress_LowLow` / `_mMtcHigh` / `_eMbbHigh` / `_BothHigh` | integrated | 71 | 90 s | 10 each | train at 40/40, 40/140, 140/40, 140/140% of that capacity |
-| `SharedCarrier_Capacity` | integrated | 71 | 10 s | 1 | the shared carrier's capacity for the train stopped at C |
-| `SharedCarrier_LowLow` / `_mMtcHigh` / `_eMbbHigh` / `_BothHigh` | integrated | 71 | 90 s | 10 each | the four stress scenarios with both slices on one carrier (102 RBs at 3900 MHz, same total spectrum and power per RB) |
-| `Harsh_LowLow` / `_mMtcHigh` / `_eMbbHigh` / `_BothHigh` | integrated | 71 | 90 s | 10 each | the four stress scenarios with DL interference and line of sight drawn from the 3GPP probabilities |
-| `StressSat_Capacity` | integrated | 71 | 10 s | 1 | the satellites' capacity for the train at its stop |
-| `Light_LowLow` / `_mMtcHigh` / `_eMbbHigh`, `SharedLight_LowLow` / `_mMtcHigh` / `_eMbbHigh` | integrated | 71 | 90 s | 10 each | separated and shared carrier: train at 10/10, 10/140, 140/10% of TN2's capacity, a baseline light for the satellites too |
-| `Timing_LowLow` | integrated | 71 | 90 s | 20 | stress baseline, the train leaving 1.8 s + 0.16 s x repetition after the start: one whole satellite spacing over the 20 repetitions |
+| `StressTN2_Capacity`, `StressSat_Capacity` | integrated | 81 | 10 s | 1 each | capacity of TN2 and of the satellites for the train stopped at x = 52.6 km (TN2) or 53.2 km (satellites) |
+| `Stress_LowLow` / `_mMtcHigh` / `_eMbbHigh` / `_BothHigh` | integrated | 81 | 90 s | 10 each | train at 40/40, 40/140, 140/40, 140/140% of a reference rate (see "Loads" above `StressTN2Base`) |
+| `SharedCarrier_Capacity` | integrated | 81 | 10 s | 1 | the shared carrier's capacity for the train |
+| `SharedCarrier_LowLow` / `_mMtcHigh` / `_eMbbHigh` / `_BothHigh` | integrated | 81 | 90 s | 10 each | the four stress scenarios with both slices on one carrier (102 RBs at 3900 MHz, same total spectrum and power per RB) |
+| `Light_LowLow` / `_mMtcHigh` / `_eMbbHigh`, `SharedLight_LowLow` / `_mMtcHigh` / `_eMbbHigh` | integrated | 81 | 90 s | 10 each | **main comparison (reviewer response)**: separate and shared carrier, light baseline (train at 0.1 x the satellites' reference rate, about 24 Mbit/s eMBB and 20 Mbit/s mMTC) and one slice overloaded (train 6.15 / 6.165 x, each standing group 300 Mbit/s) |
+| `Train15_*`, `Train20_*` | integrated | 81 / 91 | 90 s | 3 / 6 | the light and stress scenarios with other train sizes (15+15, 20+20) |
+| `Mmtc3800_Light_LowLow` / `_mMtcHigh` | integrated | 81 | 90 s | 10 each | matched-frequency control: the mMTC carrier at 3800 MHz instead of 2595 MHz |
+| `Harsh_LowLow` / `_mMtcHigh` / `_eMbbHigh` / `_BothHigh` | integrated | 81 | 90 s | 10 each | the four stress scenarios with DL interference and line of sight drawn from the 3GPP probabilities |
+| `Timing_LowLow` | integrated | 81 | 90 s | 20 | stress baseline, the train leaving 1.8 s + 0.16 s x repetition after the start: one whole satellite spacing over the 20 repetitions |
 
 Further configurations from the earlier plan are kept on the same sections:
 `Load_L1_LowLow` … `Load_L7_mMtcOnly` (L2–L4 are the same runs as
@@ -222,7 +228,10 @@ carrier: `Integrated_64UE` with one slice's traffic only, swept over a
 constant per-UE rate. `analysis/capacity.py` takes as capacity the offered
 load at which the delivery ratio in 5–60 s falls to 95% of its low-load value
 (handovers lose some traffic at any load, most of all on the satellites).
-Repetition 0 gives:
+Repetition 0 gave the following with the earlier hard-coverage layout (2.5 km
+terrestrial radius, 25.04 km satellite footprint); with the beam pattern they
+have not been re-measured, and the stress and light loads use the references
+measured by `StressSat_Capacity` instead:
 
 | Carrier | Sustainable capacity | Per UE | Set by |
 |---|---|---|---|
@@ -453,24 +462,25 @@ with the start time derived (`start_evidence = derived`).
 ## Validation
 
 `tests/validate_topology.py` checks the topology on what the simulation
-records: the 2.5 km terrestrial radius (and that the simulated PHY never
-serves a UE from a terrestrial cell beyond it), the layout (TN1 and TN2 4 km
-apart and overlapping, TN2 24.4 km from the satellites' track, TN1 out of
-every satellite's reach), that a satellite covers TN2's satellite-side edge
-and the zone beyond it at every instant, TN→NTN and NTN→TN handovers at
-every TN2 edge a UE crosses (and that a UE leaving TN1 inside TN2 is on
-TN2 by then), NTN→NTN handovers, carrier preservation, an eligible candidate
-cell for every UE throughout the run, that every mobile UE crosses an edge,
-that each expected handover category is observed and no other, application
-continuity around the handovers, and the per-UE traffic mapping, and that
-the gNodeBs' per-carrier statistics count every UE on its slice carrier
-only. It runs the four `Validate_*` configurations, one repetition each, and
+records. No cell has a hard coverage edge, so it checks the layout (TN1 and TN2
+4 km apart, TN2 24.4 km from the satellites' track), the satellites' antenna
+pattern (-3 dB at 23.1 km, -3.4 dB towards TN2 and -4.7 dB towards TN1 from a
+satellite abeam) and that no distance limit is set; that the satellite-area UEs
+stay inside a satellite's nominal 25.04 km beam contour (a reference contour of
+the checks, not a limit of the model); that TN→NTN, NTN→TN and NTN→NTN
+handovers go to a cell that reaches the UE, and a UE on a satellite that no
+longer reaches it moves on; carrier preservation; an eligible candidate cell
+for every UE throughout the run; that every mobile UE crosses the line its
+trajectory is laid out for; that each expected handover category is observed
+and no other; application continuity around the handovers; the per-UE traffic
+mapping; and that the gNodeBs' per-carrier statistics count every UE on its
+slice carrier only. It runs the four `Validate_*` configurations, one repetition each, and
 applies to each the checks that make sense for it (e.g. only NTN→NTN
 handovers may occur in `Validate_NTN_Handover`). `--legacy` checks
 `Integrated_64UE` and `Integrated_64UE_HighMobility` instead, `--stress` the
 stress-test scenarios (`Stress_*`, `Light_*`, `Timing_LowLow`, `Harsh_*`, and
-`SharedCarrier_*` and `SharedLight_*` without checks 7 and 13, which assume
-separate carriers). It overwrites the runs' `<run>.handovers.csv` with a shorter
+`SharedCarrier_*` and `SharedLight_*` without the carrier-preservation and
+per-carrier-statistics checks, which assume separate carriers). It overwrites the runs' `<run>.handovers.csv` with a shorter
 version: rerun `analysis/handover_records.py` afterwards. The 64-UE population has no UE in the TN1–TN2
 overlap, so TN→TN occurs only in `Validate_TN_NTN_Handover` and the stress
 test.
