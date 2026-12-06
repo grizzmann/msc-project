@@ -209,7 +209,7 @@ on the next aggregation a changed seed set or a missing repetition is reported,
 
 The 80 runs behind the reviewer response (8 scenarios, 10 repetitions of 90 s
 each, 27–28 Nov 2026) produced about 98 GB of raw OMNeT++ output, too large for
-GitHub (a single `.vec` file is 0.3–2.2 GB). `data/revision-satcap-20261127/`
+GitHub (a single `.vec` file is 0.3–2.2 GB). `data/results/`
 (167 MB) holds the processed results instead:
 
 - `analysis/`: every table the reviewer response and the paper report.
@@ -238,7 +238,7 @@ GitHub (a single `.vec` file is 0.3–2.2 GB). `data/revision-satcap-20261127/`
 Not included: the `.vec` and `.vci` files of the other 79 runs (0.27–2.2 GB
 each) and their `.sca` files. Every number in the paper can be checked from the files above
 (`analysis/verify_tables.py` reads only processed results; set its `BASE` to
-`data/revision-satcap-20261127`); recomputing them from scratch needs the raw
+`data/results`); recomputing them from scratch needs the raw
 output, which is kept outside the repository, or a rerun of the scenarios
 (`./run -u Cmdenv -c <scenario> -r <repetition>`, 20–85 min per run).
 
