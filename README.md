@@ -228,11 +228,15 @@ GitHub (a single `.vec` file is 0.3–2.2 GB). `data/revision-satcap-20261127/`
   `carrier_cell_metrics.py` (`handovers`, `connections`, `continuity`,
   `ho_aligned`, `goodput_1s`, `carriers`, `services`; see "Per-handover
   records" and "Per-carrier, per-cell metrics" below).
-- `raw_sample/Light_LowLow/0.sca`: the scalar file of one run (repetition 0 of
-  `Light_LowLow`), as a sample of the raw output.
+- `raw_sample/Light_LowLow/`: the raw output of one run (repetition 0 of
+  `Light_LowLow`): its scalar file `0.sca` and its vector file `0.vec.xz`. The
+  vector file is 314 MB, over GitHub's 100 MB per-file limit, so it is stored
+  compressed with `xz` (63 MB; gzip only reaches 100 MB). Unpack it with
+  `xz -d -k 0.vec.xz` to get the original `0.vec`, which OMNeT++ opens as
+  usual.
 
-Not included: the `.vec` and `.vci` files of all runs and the `.sca` files of
-the other 79. Every number in the paper can be checked from the files above
+Not included: the `.vec` and `.vci` files of the other 79 runs (0.27–2.2 GB
+each) and their `.sca` files. Every number in the paper can be checked from the files above
 (`analysis/verify_tables.py` reads only processed results; set its `BASE` to
 `data/revision-satcap-20261127`); recomputing them from scratch needs the raw
 output, which is kept outside the repository, or a rerun of the scenarios
