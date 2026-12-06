@@ -1,0 +1,20 @@
+own light SAT   ueEmbb separate window delivery %  93.1± 0.8 ->  92.9± 0.9  change   -0.20±0.43 (runs -0.91 to +1.15)  TOST Holm p 0.012  t Holm p 1  | interruption   50.7 ->   51.7 ms (measurable 100% -> 100%)  same handovers True
+own light SAT   ueEmbb shared   window delivery %  77.1± 3.7 ->  46.1± 2.4  change  -30.93±3.25 (runs -39.69 to -25.27)  TOST Holm p 1  t Holm p 6.1e-08  | interruption   35.7 ->   58.2 ms (measurable 100% -> 94%)  same handovers True
+own light SAT   ueMmtc separate window delivery %  71.9± 2.1 ->  71.7± 2.2  change   -0.20±0.27 (runs -0.58 to +0.66)  TOST Holm p 0.00058  t Holm p 0.97  | interruption   16.3 ->   15.7 ms (measurable 100% -> 100%)  same handovers True
+own light SAT   ueMmtc shared   window delivery %  86.4± 2.1 ->  69.0± 1.1  change  -17.45±1.70 (runs -21.39 to -14.13)  TOST Holm p 1  t Holm p 3.7e-08  | interruption   42.5 ->   34.3 ms (measurable 100% -> 99%)  same handovers True
+own light train ueEmbb separate window delivery %  57.1± 2.5 ->  57.4± 2.4  change   +0.21±0.27 (runs -0.36 to +0.86)  TOST Holm p 0.00058  t Holm p 0.96  | interruption   27.0 ->   27.3 ms (measurable 100% -> 100%)  same handovers True
+own light train ueEmbb shared   window delivery %  33.8± 2.7 ->  10.3± 1.2  change  -23.57±2.37 (runs -29.16 to -17.50)  TOST Holm p 1  t Holm p 4.5e-08  | interruption   33.3 ->  228.3 ms (measurable 99% -> 53%)  same handovers True
+own light train ueMmtc separate window delivery %  42.2± 2.7 ->  41.9± 2.4  change   -0.28±0.39 (runs -1.10 to +0.80)  TOST Holm p 0.012  t Holm p 0.97  | interruption   49.5 ->   49.5 ms (measurable 98% -> 98%)  same handovers True
+own light train ueMmtc shared   window delivery %  42.6± 3.1 ->  18.5± 1.9  change  -24.07±2.30 (runs -29.12 to -20.18)  TOST Holm p 1  t Holm p 3.3e-08  | interruption   41.8 ->  173.2 ms (measurable 99% -> 75%)  same handovers True
+own heavy SAT   ueEmbb separate window delivery %   8.0± 0.8 ->   8.0± 0.7  change   -0.05±0.08 (runs -0.30 to +0.09)  TOST Holm p 4.2e-09  t Holm p 1  | interruption   11.0 ->   11.0 ms (measurable 94% -> 94%)  same handovers True
+own heavy SAT   ueEmbb shared   window delivery %   6.7± 0.8 ->   3.5± 0.5  change   -3.19±0.48 (runs -3.92 to -1.88)  TOST Holm p 1  t Holm p 1.5e-06  | interruption   13.8 ->   99.2 ms (measurable 96% -> 93%)  same handovers True
+own heavy SAT   ueMmtc separate window delivery %  13.2± 0.8 ->  13.2± 0.8  change   +0.00±0.05 (runs -0.09 to +0.17)  TOST Holm p 1e-10  t Holm p 1  | interruption   36.5 ->   38.5 ms (measurable 92% -> 92%)  same handovers True
+own heavy SAT   ueMmtc shared   window delivery %  16.3± 1.1 ->  15.7± 1.0  change   -0.62±0.24 (runs -1.31 to -0.16)  TOST Holm p 0.027  t Holm p 0.0027  | interruption   36.2 ->   66.5 ms (measurable 94% -> 94%)  same handovers True
+own heavy train ueEmbb separate window delivery %   2.0± 0.2 ->   2.0± 0.2  change   -0.03±0.04 (runs -0.19 to +0.02)  TOST Holm p 1.2e-11  t Holm p 1  | interruption   29.8 ->   28.5 ms (measurable 63% -> 63%)  same handovers True
+own heavy train ueEmbb shared   window delivery %   1.9± 0.2 ->   1.0± 0.3  change   -0.91±0.21 (runs -1.34 to -0.35)  TOST Holm p 1  t Holm p 4.1e-05  | interruption  173.2 ->  235.8 ms (measurable 74% -> 52%)  same handovers True
+own heavy train ueMmtc separate window delivery %   1.5± 0.2 ->   1.5± 0.2  change   +0.00±0.02 (runs -0.04 to +0.03)  TOST Holm p 1.5e-15  t Holm p 1  | interruption  194.0 ->  193.2 ms (measurable 53% -> 53%)  same handovers True
+own heavy train ueMmtc shared   window delivery %   1.9± 0.2 ->   1.3± 0.3  change   -0.63±0.38 (runs -1.77 to -0.17)  TOST Holm p 0.19  t Holm p 0.045  | interruption  225.0 ->  227.3 ms (measurable 55% -> 53%)  same handovers True
+Light_LowLow         SAT   packets inside windows 23%   interruption, both slices pooled: median 23.5 ms
+Light_LowLow         train packets inside windows 61%   interruption, both slices pooled: median 35.0 ms
+SharedLight_LowLow   SAT   packets inside windows 23%   interruption, both slices pooled: median 41.8 ms
+SharedLight_LowLow   train packets inside windows 61%   interruption, both slices pooled: median 37.0 ms

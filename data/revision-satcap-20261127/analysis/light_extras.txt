@@ -1,0 +1,38 @@
+CROSS-SLICE DELAY, paired over 10 runs (ms): base -> new, diff 95% CI, t p, Wilcoxon p
+  eMBB SAT   d50 mMTC up, eMBB light         9.66 ->      9.67  diff     +0.01 +-    0.04  t 0.6746 W 0.9219
+  eMBB SAT   d95 mMTC up, eMBB light        46.97 ->     47.22  diff     +0.25 +-    1.81  t 0.7631 W 1.0000
+  eMBB SAT   d99 mMTC up, eMBB light       149.87 ->    151.04  diff     +1.18 +-   17.80  t 0.8846 W 0.4316
+  eMBB SAT   d50 mMTC up, eMBB heavy      1369.61 ->   1356.74  diff    -12.87 +-   46.62  t 0.5479 W 0.7695
+  eMBB SAT   d95 mMTC up, eMBB heavy      3551.59 ->   3560.15  diff     +8.56 +-   70.00  t 0.7884 W 0.6953
+  eMBB SAT   d99 mMTC up, eMBB heavy      4895.84 ->   4857.18  diff    -38.66 +-  119.76  t 0.4838 W 0.7695
+  mMTC SAT   d50 eMBB up, mMTC light        14.43 ->     13.90  diff     -0.53 +-    0.97  t 0.2428 W 0.5566
+  mMTC SAT   d95 eMBB up, mMTC light       845.96 ->    835.54  diff    -10.43 +-   17.40  t 0.2083 W 0.2754
+  mMTC SAT   d99 eMBB up, mMTC light      1507.76 ->   1511.14  diff     +3.38 +-   40.02  t 0.8528 W 0.6953
+  mMTC SAT   d50 eMBB up, mMTC heavy      1845.44 ->   1848.69  diff     +3.25 +-   13.51  t 0.5998 W 0.5566
+  mMTC SAT   d95 eMBB up, mMTC heavy      4283.10 ->   4283.39  diff     +0.29 +-   13.40  t 0.9620 W 0.9219
+  mMTC SAT   d99 eMBB up, mMTC heavy      5891.98 ->   5880.28  diff    -11.70 +-   26.21  t 0.3389 W 0.4316
+tests run: 48 Bonferroni 5% threshold 0.00104
+
+PER gNodeB, with the train (pooled over reps; sats = every satellite while it carried the train): delivery %, median/p95 delay; RB columns: 3900/2595 MHz, of 51 each (shared setup: 3900 MHz of 102)
+  TN1      LowLow    RB 10.6/16.2 | eMBB train  87.0%      4.5/    41.2 | eMBB bg+train 100.0%      1.2/     2.0 | mMTC train  79.7%      2.6/    68.7 | mMTC bg+train 100.0%      1.1/     1.4
+  TN1      mMtcHigh  RB 10.6/50.5 | eMBB train  87.0%      4.5/    43.9 | eMBB bg+train 100.0%      1.2/     1.9 | mMTC train   2.7%    511.9/  1136.2 | mMTC bg+train  41.2%      1.5/  5692.3
+  TN1      eMbbHigh  RB 50.5/16.2 | eMBB train   3.0%    645.9/  1975.1 | eMBB bg+train  38.8%    268.1/  1141.4 | mMTC train  79.9%      2.6/    67.8 | mMTC bg+train 100.0%      1.1/     1.5
+  TN1      BothHigh  RB 50.5/50.5 | eMBB train   3.0%    752.3/  1888.2 | eMBB bg+train  38.8%    268.3/  1013.3 | mMTC train   2.8%    504.5/  1175.4 | mMTC bg+train  41.2%      1.6/  5608.1
+           bg alone in LowLow eMBB: 100.0% 1.2/1.5 ms
+           bg alone in LowLow mMTC: 100.0% 1.1/1.2 ms
+  TN2      LowLow    RB 11.5/20.6 | eMBB train  86.0%      5.6/    37.5 | eMBB bg+train 100.0%      1.2/     2.0 | mMTC train  77.5%      2.7/    94.1 | mMTC bg+train  99.9%      1.1/     1.9
+  TN2      mMtcHigh  RB 11.4/51.0 | eMBB train  86.0%      5.4/    35.8 | eMBB bg+train 100.0%      1.2/     2.0 | mMTC train   2.2%   6441.7/  8761.5 | mMTC bg+train  35.8%      1.2/  3617.8
+  TN2      eMbbHigh  RB 51.0/20.9 | eMBB train   3.3%   6246.6/  7726.4 | eMBB bg+train  35.4%    225.2/  1806.2 | mMTC train  77.2%      2.7/    92.4 | mMTC bg+train  99.9%      1.1/     2.1
+  TN2      BothHigh  RB 51.0/51.0 | eMBB train   3.3%   6262.6/  7649.1 | eMBB bg+train  35.4%    214.9/  1696.1 | mMTC train   2.2%   6415.2/  8517.2 | mMTC bg+train  35.8%      1.2/  3615.3
+           bg alone in LowLow eMBB: 100.0% 1.2/2.0 ms
+           bg alone in LowLow mMTC:  99.9% 1.1/1.2 ms
+  sats     LowLow    RB 27.1/45.9 | eMBB train  59.1%     30.8/    84.8 | eMBB bg+train  98.2%     10.1/    31.8 | mMTC train  46.1%     33.3/   199.5 | mMTC bg+train  85.4%     60.2/   777.5
+  sats     mMtcHigh  RB 27.0/49.4 | eMBB train  59.3%     30.9/    84.8 | eMBB bg+train  98.1%     10.1/    32.0 | mMTC train   0.8%    568.9/  1457.0 | mMTC bg+train   3.9%   1728.6/  3586.8
+  sats     eMbbHigh  RB 45.1/45.9 | eMBB train   1.1%    629.8/  1488.3 | eMBB bg+train   2.5%   1477.6/  2629.2 | mMTC train  45.6%     32.6/   201.4 | mMTC bg+train  85.2%     58.6/   807.7
+  sats     BothHigh  RB 45.0/49.4 | eMBB train   1.1%    629.2/  1500.8 | eMBB bg+train   2.6%   1347.5/  2508.5 | mMTC train   0.8%    565.1/  1486.0 | mMTC bg+train   4.0%   1750.0/  3616.8
+           bg alone in LowLow eMBB:  96.3% 10.8/38.5 ms
+           bg alone in LowLow mMTC:  87.7% 14.7/474.1 ms
+
+OUT-OF-COVERAGE TIME per group (UE time attached to a cell not covering it), LowLow
+  LowLow {}
+  BothHigh {}

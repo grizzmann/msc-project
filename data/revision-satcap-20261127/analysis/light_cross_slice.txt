@@ -1,0 +1,76 @@
+
+CROSS-SLICE (the other slice goes from light to heavy)
+  observed       comparison                      base %   new %    diff   95% CI      t p   Wilc p   TOST p  verdict
+  eMBB train     mMTC light->heavy, eMBB light    67.85   68.00   +0.15     0.19   0.1112   0.1309   0.0000  equivalent (+-1 pt)
+  eMBB TN1       mMTC light->heavy, eMBB light   100.00  100.00   +0.00     0.00   1.0000   1.0000   0.0000  no loss in any run
+  eMBB TN2       mMTC light->heavy, eMBB light   100.00  100.00   +0.00     0.00   1.0000   1.0000   0.0000  no loss in any run
+  eMBB SAT       mMTC light->heavy, eMBB light    96.85   96.78   -0.06     0.15   0.3637   0.4316   0.0000  equivalent (+-1 pt)
+  eMBB train     mMTC light->heavy, eMBB heavy     1.58    1.56   -0.02     0.03   0.2115   0.1309   0.0000  equivalent (+-1 pt)
+  eMBB TN1       mMTC light->heavy, eMBB heavy    38.89   38.91   +0.02     0.06   0.5630   0.8203   0.0000  equivalent (+-1 pt)
+  eMBB TN2       mMTC light->heavy, eMBB heavy    37.43   37.40   -0.03     0.15   0.6947   0.9219   0.0000  equivalent (+-1 pt)
+  eMBB SAT       mMTC light->heavy, eMBB heavy     3.44    3.47   +0.04     0.05   0.1176   0.2754   0.0000  equivalent (+-1 pt)
+  mMTC train     eMBB light->heavy, mMTC light    56.19   55.84   -0.35     0.31   0.0317   0.0371   0.0005  equivalent (+-1 pt)
+  mMTC TN1       eMBB light->heavy, mMTC light   100.00  100.00   +0.00     0.00   1.0000   1.0000   0.0000  no loss in any run
+  mMTC TN2       eMBB light->heavy, mMTC light   100.00  100.00   +0.00     0.00   1.0000   1.0000   0.0000  no loss in any run
+  mMTC SAT       eMBB light->heavy, mMTC light    86.89   86.83   -0.06     0.18   0.4622   0.6250   0.0000  equivalent (+-1 pt)
+  mMTC train     eMBB light->heavy, mMTC heavy     1.07    1.07   -0.00     0.01   0.9786   1.0000   0.0000  equivalent (+-1 pt)
+  mMTC TN1       eMBB light->heavy, mMTC heavy    37.65   37.66   +0.01     0.03   0.4092   0.2754   0.0000  equivalent (+-1 pt)
+  mMTC TN2       eMBB light->heavy, mMTC heavy    37.33   37.33   +0.00     0.02   0.8177   0.7695   0.0000  equivalent (+-1 pt)
+  mMTC SAT       eMBB light->heavy, mMTC heavy     5.74    5.74   +0.00     0.02   0.7827   0.7695   0.0000  equivalent (+-1 pt)
+
+SAME-SLICE (this slice goes from light to heavy)
+  observed       comparison                      base %   new %    diff   95% CI      t p   Wilc p   TOST p  verdict
+  eMBB train     eMBB light->heavy                67.85    1.58  -66.27     1.96   0.0000   0.0020   1.0000  different
+  eMBB TN1       eMBB light->heavy               100.00   38.89  -61.11     1.19   0.0000   0.0020   1.0000  different
+  eMBB TN2       eMBB light->heavy               100.00   37.43  -62.57     2.09   0.0000   0.0020   1.0000  different
+  eMBB SAT       eMBB light->heavy                96.85    3.44  -93.41     0.39   0.0000   0.0020   1.0000  different
+  mMTC train     mMTC light->heavy                56.19    1.07  -55.12     2.27   0.0000   0.0020   1.0000  different
+  mMTC TN1       mMTC light->heavy               100.00   37.65  -62.35     0.44   0.0000   0.0020   1.0000  different
+  mMTC TN2       mMTC light->heavy               100.00   37.33  -62.67     0.19   0.0000   0.0020   1.0000  different
+  mMTC SAT       mMTC light->heavy                86.89    5.74  -81.15     1.76   0.0000   0.0020   1.0000  different
+
+DELIVERY, DELAY AND FAIRNESS PER GROUP (mean over 10 runs, +-95% CI of delivery; delay quantiles of received packets, mean over runs)
+
+ Light_LowLow
+   group              deliv %   Mbit/s        p5       p50       p95       p99   Jain worst UE %
+   eMBB train    67.85+-1.80     1.63     2.6ms    18.9ms    80.3ms   183.3ms  1.000       65.2
+   eMBB TN1     100.00+-0.00     2.22     1.0ms     1.2ms     1.9ms     2.7ms  1.000      100.0
+   eMBB TN2     100.00+-0.00     2.22     1.0ms     1.2ms     2.0ms     2.7ms  1.000      100.0
+   eMBB SAT      96.85+-0.31     2.15     3.4ms     9.7ms    47.0ms   149.9ms  1.000       96.0
+   mMTC train    56.19+-2.23     1.12     1.1ms    12.4ms   271.1ms   529.5ms  0.999       53.7
+   mMTC TN1     100.00+-0.00     8.00     1.0ms     1.1ms     1.2ms     2.3ms  1.000      100.0
+   mMTC TN2     100.00+-0.00     7.99     1.0ms     1.1ms     1.3ms     2.6ms  1.000      100.0
+   mMTC SAT      86.89+-2.06     6.95     3.1ms    14.4ms   846.0ms    1.51s   0.998       80.2
+
+ Light_mMtcHigh
+   group              deliv %   Mbit/s        p5       p50       p95       p99   Jain worst UE %
+   eMBB train    68.00+-1.73     1.63     2.6ms    19.0ms    80.9ms   184.4ms  1.000       65.7
+   eMBB TN1     100.00+-0.00     2.22     1.0ms     1.2ms     1.9ms     2.7ms  1.000      100.0
+   eMBB TN2     100.00+-0.00     2.22     1.0ms     1.2ms     2.0ms     2.7ms  1.000      100.0
+   eMBB SAT      96.78+-0.37     2.15     3.4ms     9.7ms    47.2ms   151.0ms  1.000       95.9
+   mMTC train     1.07+-0.21     1.32   147.0ms    3.09s     7.69s     8.63s   0.957        0.7
+   mMTC TN1      37.65+-0.44   112.97     1.1ms   334.3ms    4.03s     9.58s   0.515        0.0
+   mMTC TN2      37.33+-0.19   112.00     1.0ms     1.2ms    3.46s    10.64s   0.464        0.2
+   mMTC SAT       5.74+-0.52    17.21   469.5ms    1.85s     4.28s     5.89s   0.753        1.2
+
+ Light_eMbbHigh
+   group              deliv %   Mbit/s        p5       p50       p95       p99   Jain worst UE %
+   eMBB train     1.58+-0.32     2.33   164.2ms    2.81s     7.57s     8.32s   0.962        1.0
+   eMBB TN1      38.89+-1.19   116.68    44.6ms   169.9ms   914.5ms    2.91s   0.611        5.2
+   eMBB TN2      37.43+-2.09   112.28    94.2ms   189.5ms    1.38s     2.90s   0.579        7.7
+   eMBB SAT       3.44+-0.41    10.31   395.6ms    1.37s     3.55s     4.90s   0.888        2.2
+   mMTC train    55.84+-2.17     1.12     1.1ms    12.0ms   271.1ms   533.8ms  0.999       53.2
+   mMTC TN1     100.00+-0.00     8.01     1.0ms     1.1ms     1.2ms     2.3ms  1.000      100.0
+   mMTC TN2     100.00+-0.00     8.00     1.0ms     1.1ms     1.3ms     2.6ms  1.000      100.0
+   mMTC SAT      86.83+-2.03     6.95     3.1ms    13.9ms   835.5ms    1.51s   0.998       79.8
+
+ Light_BothHigh
+   group              deliv %   Mbit/s        p5       p50       p95       p99   Jain worst UE %
+   eMBB train     1.56+-0.33     2.30   162.5ms    2.77s     7.54s     8.34s   0.963        1.0
+   eMBB TN1      38.91+-1.18   116.73    44.5ms   169.7ms   913.7ms    2.90s   0.610        5.1
+   eMBB TN2      37.40+-2.17   112.20    94.4ms   188.4ms    1.37s     2.94s   0.581        7.7
+   eMBB SAT       3.47+-0.44    10.42   395.0ms    1.36s     3.56s     4.86s   0.885        2.2
+   mMTC train     1.07+-0.21     1.32   146.1ms    3.10s     7.63s     8.44s   0.959        0.7
+   mMTC TN1      37.66+-0.43   112.97     1.1ms   331.5ms    4.05s     9.54s   0.515        0.0
+   mMTC TN2      37.33+-0.18   112.01     1.0ms     1.2ms    3.47s    10.61s   0.464        0.2
+   mMTC SAT       5.74+-0.51    17.22   464.4ms    1.85s     4.28s     5.88s   0.752        1.2

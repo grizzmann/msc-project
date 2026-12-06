@@ -1,0 +1,84 @@
+
+===== Light_LowLow
+  feedback in      : 12136746 samples (100.0%), below -500 dB      0, min   -40.5 max   87.8
+  all samples below -500: 0, of which in coverage: 0
+  fb eMBB TN  bg   : n   909843  p5   26.3  median   47.6  p95   75.0  min   -6.3 max   80.2  >40dB 68.0%  <-500 0
+  fb eMBB TN  train: n   862576  p5   -4.7  median   15.0  p95   47.1  min  -32.0 max   73.9  >40dB  7.8%  <-500 0
+  fb eMBB NTN bg   : n   439794  p5   -2.5  median    5.8  p95   12.2  min  -13.2 max   18.5  >40dB  0.0%  <-500 0
+  fb eMBB NTN train: n  1381791  p5   -7.4  median    3.9  p95   11.6  min  -40.5 max   20.9  >40dB  0.0%  <-500 0
+  fb mMTC TN  bg   : n  4245429  p5   25.5  median   44.6  p95   69.5  min   -7.7 max   87.8  >40dB 61.6%  <-500 0
+  fb mMTC TN  train: n   862728  p5  -10.8  median   12.0  p95   45.3  min  -34.8 max   76.7  >40dB  6.9%  <-500 0
+  fb mMTC NTN bg   : n  2052948  p5   -4.2  median    2.4  p95   13.6  min  -31.3 max   27.9  >40dB  0.0%  <-500 0
+  fb mMTC NTN train: n  1381637  p5  -12.1  median   -0.7  p95   10.1  min  -39.6 max   21.6  >40dB  0.0%  <-500 0
+  rx eMBB TN  bg   : n   531345  p5    7.2  median   44.6  p95   74.0  min   -6.1 max   89.5  >40dB 62.0%  <-500 0
+  rx eMBB TN  train: n   866735  p5   -4.1  median    6.4  p95   26.2  min  -15.0 max   76.2  >40dB  1.0%  <-500 0
+  rx eMBB NTN bg   : n  1988859  p5   -2.8  median    4.8  p95   12.0  min  -12.4 max   26.4  >40dB  0.0%  <-500 0
+  rx eMBB NTN train: n  2826038  p5   -5.1  median    2.7  p95   11.1  min  -15.0 max   28.4  >40dB  0.0%  <-500 0
+  rx mMTC TN  bg   : n  3978765  p5    0.1  median   42.5  p95   68.3  min  -11.0 max   91.2  >40dB 57.9%  <-500 0
+  rx mMTC TN  train: n   866244  p5   -4.5  median    2.7  p95   26.5  min  -15.0 max   78.2  >40dB  1.4%  <-500 0
+  rx mMTC NTN bg   : n 11093842  p5   -3.9  median    3.5  p95   13.0  min  -14.1 max   34.6  >40dB  0.0%  <-500 0
+  rx mMTC NTN train: n  2608202  p5   -5.4  median    1.1  p95    9.7  min  -15.0 max   27.1  >40dB  0.0%  <-500 0
+  train gaps by cell: [] median -
+
+===== Light_mMtcHigh
+  feedback in      : 12136746 samples (100.0%), below -500 dB      0, min   -46.2 max   87.8
+  all samples below -500: 0, of which in coverage: 0
+  fb eMBB TN  bg   : n   909843  p5   26.3  median   47.6  p95   75.0  min   -6.3 max   80.2  >40dB 68.0%  <-500 0
+  fb eMBB TN  train: n   862576  p5   -4.7  median   15.0  p95   47.1  min  -32.0 max   73.9  >40dB  7.8%  <-500 0
+  fb eMBB NTN bg   : n   439794  p5   -2.5  median    5.8  p95   12.2  min  -13.2 max   18.5  >40dB  0.0%  <-500 0
+  fb eMBB NTN train: n  1381791  p5   -7.4  median    3.9  p95   11.6  min  -40.5 max   20.8  >40dB  0.0%  <-500 0
+  fb mMTC TN  bg   : n  4245429  p5   24.3  median   41.2  p95   65.6  min   -7.7 max   87.8  >40dB 53.2%  <-500 0
+  fb mMTC TN  train: n   862728  p5  -12.7  median    6.0  p95   38.3  min  -35.5 max   68.4  >40dB  4.2%  <-500 0
+  fb mMTC NTN bg   : n  2052948  p5   -5.2  median    0.2  p95    8.6  min  -32.3 max   27.3  >40dB  0.0%  <-500 0
+  fb mMTC NTN train: n  1381637  p5  -15.2  median   -3.0  p95    5.3  min  -46.2 max   16.7  >40dB  0.0%  <-500 0
+  rx eMBB TN  bg   : n   531217  p5    7.2  median   44.6  p95   74.0  min   -6.6 max   89.5  >40dB 62.1%  <-500 0
+  rx eMBB TN  train: n   863169  p5   -4.0  median    6.4  p95   26.2  min  -15.0 max   76.2  >40dB  1.0%  <-500 0
+  rx eMBB NTN bg   : n  1984679  p5   -2.8  median    4.8  p95   12.0  min  -13.3 max   26.6  >40dB  0.0%  <-500 0
+  rx eMBB NTN train: n  2832805  p5   -5.1  median    2.7  p95   11.1  min  -15.0 max   25.3  >40dB  0.0%  <-500 0
+  rx mMTC TN  bg   : n 23450919  p5   38.3  median   57.3  p95   69.5  min   18.3 max   86.1  >40dB 90.4%  <-500 0
+  rx mMTC TN  train: n    63462  p5   32.9  median   49.0  p95   58.5  min  -13.7 max   68.1  >40dB 65.0%  <-500 0
+  rx mMTC NTN bg   : n 17160170  p5   -4.0  median    5.1  p95   12.8  min  -12.8 max   30.9  >40dB  0.0%  <-500 0
+  rx mMTC NTN train: n  2592984  p5   -5.3  median    1.5  p95    9.7  min  -15.0 max   24.5  >40dB  0.0%  <-500 0
+  train gaps by cell: [] median -
+
+===== Light_eMbbHigh
+  feedback in      : 12136746 samples (100.0%), below -500 dB      0, min   -45.7 max   87.8
+  all samples below -500: 0, of which in coverage: 0
+  fb eMBB TN  bg   : n   909843  p5   22.3  median   41.6  p95   69.1  min   -6.3 max   80.2  >40dB 53.9%  <-500 0
+  fb eMBB TN  train: n   862576  p5  -11.1  median    8.4  p95   39.6  min  -33.2 max   67.7  >40dB  4.8%  <-500 0
+  fb eMBB NTN bg   : n   439794  p5   -4.5  median    1.7  p95    9.6  min  -13.6 max   17.8  >40dB  0.0%  <-500 0
+  fb eMBB NTN train: n  1381791  p5  -14.3  median   -1.9  p95    7.8  min  -45.7 max   20.5  >40dB  0.0%  <-500 0
+  fb mMTC TN  bg   : n  4245429  p5   25.6  median   44.6  p95   69.5  min   -7.7 max   87.8  >40dB 61.6%  <-500 0
+  fb mMTC TN  train: n   862728  p5  -10.7  median   11.8  p95   45.6  min  -34.7 max   76.8  >40dB  7.0%  <-500 0
+  fb mMTC NTN bg   : n  2052948  p5   -4.2  median    2.4  p95   13.5  min  -31.0 max   27.9  >40dB  0.0%  <-500 0
+  fb mMTC NTN train: n  1381637  p5  -12.1  median   -0.7  p95   10.1  min  -40.5 max   21.5  >40dB  0.0%  <-500 0
+  rx eMBB TN  bg   : n 12994694  p5   26.4  median   43.9  p95   69.4  min   15.7 max   80.0  >40dB 64.2%  <-500 0
+  rx eMBB TN  train: n   219202  p5    8.1  median   34.4  p95   59.3  min  -15.0 max   70.2  >40dB 33.3%  <-500 0
+  rx eMBB NTN bg   : n  6778447  p5   -3.1  median    5.8  p95   12.5  min  -12.1 max   22.7  >40dB  0.0%  <-500 0
+  rx eMBB NTN train: n  4499618  p5   -5.3  median    2.1  p95   11.1  min  -15.0 max   28.0  >40dB  0.0%  <-500 0
+  rx mMTC TN  bg   : n  3988169  p5   -0.0  median   42.5  p95   68.3  min  -12.0 max   91.9  >40dB 57.8%  <-500 0
+  rx mMTC TN  train: n   870180  p5   -4.4  median    2.7  p95   26.6  min  -15.0 max   78.1  >40dB  1.4%  <-500 0
+  rx mMTC NTN bg   : n 11101388  p5   -3.9  median    3.5  p95   13.0  min  -14.3 max   34.1  >40dB  0.0%  <-500 0
+  rx mMTC NTN train: n  2609098  p5   -5.4  median    1.1  p95    9.7  min  -15.0 max   30.1  >40dB  0.0%  <-500 0
+  train gaps by cell: [] median -
+
+===== Light_BothHigh
+  feedback in      : 12136746 samples (100.0%), below -500 dB      0, min   -46.2 max   87.8
+  all samples below -500: 0, of which in coverage: 0
+  fb eMBB TN  bg   : n   909843  p5   22.3  median   41.6  p95   69.1  min   -6.3 max   80.2  >40dB 53.8%  <-500 0
+  fb eMBB TN  train: n   862576  p5  -11.0  median    8.3  p95   39.6  min  -33.2 max   67.9  >40dB  4.8%  <-500 0
+  fb eMBB NTN bg   : n   439794  p5   -4.5  median    1.7  p95    9.5  min  -12.7 max   17.8  >40dB  0.0%  <-500 0
+  fb eMBB NTN train: n  1381791  p5  -14.3  median   -2.0  p95    7.6  min  -45.7 max   20.5  >40dB  0.0%  <-500 0
+  fb mMTC TN  bg   : n  4245429  p5   24.3  median   41.2  p95   65.6  min   -7.7 max   87.8  >40dB 53.2%  <-500 0
+  fb mMTC TN  train: n   862728  p5  -12.7  median    6.0  p95   38.3  min  -35.9 max   68.4  >40dB  4.2%  <-500 0
+  fb mMTC NTN bg   : n  2052948  p5   -5.2  median    0.2  p95    8.6  min  -32.3 max   27.3  >40dB  0.0%  <-500 0
+  fb mMTC NTN train: n  1381637  p5  -15.2  median   -3.0  p95    5.3  min  -46.2 max   16.5  >40dB  0.0%  <-500 0
+  rx eMBB TN  bg   : n 12958011  p5   26.3  median   43.9  p95   69.4  min   -0.5 max   80.0  >40dB 64.4%  <-500 0
+  rx eMBB TN  train: n   215733  p5   10.8  median   34.8  p95   59.4  min  -15.0 max   68.5  >40dB 33.7%  <-500 0
+  rx eMBB NTN bg   : n  6815008  p5   -3.1  median    5.8  p95   12.5  min  -11.9 max   22.8  >40dB  0.0%  <-500 0
+  rx eMBB NTN train: n  4489794  p5   -5.3  median    2.0  p95   11.0  min  -15.0 max   27.7  >40dB  0.0%  <-500 0
+  rx mMTC TN  bg   : n 23450365  p5   38.3  median   57.3  p95   69.5  min   20.0 max   84.6  >40dB 90.4%  <-500 0
+  rx mMTC TN  train: n    63336  p5   33.0  median   49.8  p95   58.5  min   -9.0 max   67.8  >40dB 65.6%  <-500 0
+  rx mMTC NTN bg   : n 17166641  p5   -4.0  median    5.1  p95   12.8  min  -12.8 max   30.9  >40dB  0.0%  <-500 0
+  rx mMTC NTN train: n  2591360  p5   -5.3  median    1.5  p95    9.7  min  -15.0 max   24.4  >40dB  0.0%  <-500 0
+  train gaps by cell: [] median -

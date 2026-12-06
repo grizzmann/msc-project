@@ -1,0 +1,20 @@
+08:07:10 aggregate_runs start
+09:34:35 aggregate_runs exit 0
+09:45:57 group_stats exit 0
+10:01:48 gnb_report exit 0
+10:14:51 sinr_all exit 0
+10:14:51 split group_stats exit 0
+10:14:51 split gnb exit 0
+10:14:52 split sinr exit 0
+10:14:52 cross_slice_paired light exit 0
+10:14:53 cross_slice_extras light exit 0
+10:14:53 gnb_summary light exit 0
+10:14:53 sinr_summary light exit 0
+10:14:53 cross_slice_paired sharedlight exit 0
+10:14:54 cross_slice_extras sharedlight exit 0
+10:14:54 gnb_summary sharedlight exit 0
+10:14:54 sinr_summary sharedlight exit 0
+10:14:54 isolation_compare exit 0
+10:14:55 light_compare exit 0
+10:14:56 check_ho exit 0
+10:14:56 reports done

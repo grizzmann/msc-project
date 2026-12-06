@@ -1,0 +1,91 @@
+=== Stress_BothHigh ===
+10 runs (repetitions 0-9); network ItNtnSlicingNetwork; seed sets 0,1,2,3,4,5,6,7,8,9
+measurement interval for service and carrier metrics: 5-90 s (packets sent 5-89 s); handover metrics: whole run
+unit of analysis: one run; mean +-95% CI half-width (t) (sd); intervals need >= 2 runs
+
+Per-service (all cells; cells = the cell serving the UE when each packet was sent)
+  eMBB
+    offered Mbit/s       1047.60 +-0.00 (sd 0.00)
+    delivered Mbit/s     241.66 +-7.01 (sd 9.80)
+    delivery ratio       0.231 +-0.007 (sd 0.009)
+    median delay ms      199.63 +-63.36 (sd 88.58)
+    p95 delay ms         1652.88 +-437.19 (sd 611.19)
+    lost packets         6044582.50 +-52591.25 (sd 73522.60)
+  mMTC
+    offered Mbit/s       1023.30 +-0.07 (sd 0.10)
+    delivered Mbit/s     243.52 +-2.24 (sd 3.14)
+    delivery ratio       0.238 +-0.002 (sd 0.003)
+    median delay ms      111.88 +-175.83 (sd 245.82)
+    p95 delay ms         4113.96 +-573.52 (sd 801.79)
+    lost packets         16375502.20 +-48167.41 (sd 67338.07)
+
+Per-carrier (summed over all cells; utilization = busiest cell)
+  CC0(3900)
+    offered to MAC Mbit/s  372.29 +-8.75 (sd 12.23)
+    acked Mbit/s           250.57 +-6.29 (sd 8.79)
+    allocated RBs/slot     181.11 +-1.80 (sd 2.51)
+    utilization            1.00 +-0.00 (sd 0.00)
+    connected UEs          24.00 +-0.00 (sd 0.00)
+    backlog bytes          33326832.62 +-1424831.85 (sd 1991915.97)
+    H-ARQ drops bytes      1906612.20 +-216634.45 (sd 302855.12)
+    buffer drops bytes     0.00 +-0.00 (sd 0.00)
+    release drops bytes    1304312851.20 +-47540706.90 (sd 66461943.14)
+  CC1(2595)
+    offered to MAC Mbit/s  414.06 +-3.95 (sd 5.53)
+    acked Mbit/s           263.02 +-2.30 (sd 3.21)
+    allocated RBs/slot     219.96 +-2.87 (sd 4.02)
+    utilization            1.00 +-0.00 (sd 0.00)
+    connected UEs          57.00 +-0.00 (sd 0.00)
+    backlog bytes          86650021.64 +-1516716.01 (sd 2120370.10)
+    H-ARQ drops bytes      1239287.70 +-206524.42 (sd 288721.30)
+    buffer drops bytes     0.00 +-0.00 (sd 0.00)
+    release drops bytes    1626035364.50 +-44157471.45 (sd 61732177.50)
+
+Handovers (counts per run, over all runs; continuous metrics: run means over runs with events)
+  group           attempts  runs  success  failed  pend  pingpong  success ratio [95% CI]            sampling
+  all                25651    10    25651       0     0      8841  1.000 [1.000, 1.000]             ok
+  cat:TN->TN           146     6      146       0     0        30  1.000 [1.000, 1.000]             INSUFFICIENT: 146 attempts in 6 of 10 runs
+  cat:TN->NTN         4408    10     4408       0     0      2072  1.000 [1.000, 1.000]             ok
+  cat:NTN->TN         4392    10     4392       0     0      1362  1.000 [1.000, 1.000]             ok
+  cat:NTN->NTN       16705    10    16705       0     0      5377  1.000 [1.000, 1.000]             ok
+  slice:eMBB         11738    10    11738       0     0      4429  1.000 [1.000, 1.000]             ok
+  slice:mMTC         13913    10    13913       0     0      4412  1.000 [1.000, 1.000]             ok
+  (attempts exclude those still in progress at the end of the run = pending)
+  all: attempts per run 2565.10 +-116.56 (sd 162.94)
+      DL interruption s          0.26 +-0.04 (sd 0.05)  [runs with events: 10]
+      reception gap s            1.42 +-0.11 (sd 0.16)  [runs with events: 10]
+      delivery ratio in window   0.03 +-0.00 (sd 0.00)  [runs with events: 10]
+      throughput recovery s      0.45 +-0.04 (sd 0.06)  [runs with events: 10]
+  cat:TN->TN: attempts per run 14.60 +-19.81 (sd 27.69)
+      reception gap s            7.16 +-3.81 (sd 0.42)  [runs with events: 2]  INSUFFICIENT: 146 attempts in 6 of 10 runs
+      delivery ratio in window   0.08 +-0.17 (sd 0.16)  [runs with events: 6]  INSUFFICIENT: 146 attempts in 6 of 10 runs
+  cat:TN->NTN: attempts per run 440.80 +-72.99 (sd 102.03)
+      DL interruption s          0.51 +-0.26 (sd 0.32)  [runs with events: 8]  INSUFFICIENT: metric available in only 8 of 10 runs
+      reception gap s            2.90 +-0.38 (sd 0.53)  [runs with events: 10]
+      delivery ratio in window   0.01 +-0.00 (sd 0.00)  [runs with events: 10]
+      throughput recovery s      0.49  [runs with events: 1]  INSUFFICIENT: metric available in only 1 of 10 runs
+  cat:NTN->TN: attempts per run 439.20 +-73.41 (sd 102.63)
+      DL interruption s          3.35 +-1.61 (sd 2.24)  [runs with events: 10]
+      reception gap s            6.64 +-1.63 (sd 2.28)  [runs with events: 10]
+      delivery ratio in window   0.03 +-0.01 (sd 0.01)  [runs with events: 10]
+      throughput recovery s      2.39 +-6.50 (sd 2.62)  [runs with events: 3]  INSUFFICIENT: metric available in only 3 of 10 runs
+  cat:NTN->NTN: attempts per run 1670.50 +-60.15 (sd 84.09)
+      DL interruption s          0.18 +-0.01 (sd 0.02)  [runs with events: 10]
+      reception gap s            0.99 +-0.08 (sd 0.11)  [runs with events: 10]
+      delivery ratio in window   0.04 +-0.00 (sd 0.01)  [runs with events: 10]
+      throughput recovery s      0.45 +-0.04 (sd 0.06)  [runs with events: 10]
+
+Per-run results
+  rep seedset  eMBB deliv  eMBB pdr  mMTC deliv  mMTC pdr HO attempts  success  failed  pending
+    0       0      249.43     0.238      243.77     0.238        2676     2676       0        0
+    1       1      242.28     0.231      240.54     0.235        2822     2822       0        0
+    2       2      254.82     0.243      248.83     0.243        2464     2464       0        0
+    3       3      222.03     0.212      239.94     0.234        2386     2386       0        0
+    4       4      228.69     0.218      240.63     0.235        2490     2490       0        0
+    5       5      243.99     0.233      245.58     0.240        2525     2525       0        0
+    6       6      243.53     0.233      242.67     0.237        2353     2353       0        0
+    7       7      249.73     0.238      245.26     0.240        2717     2717       0        0
+    8       8      239.98     0.229      247.27     0.242        2469     2469       0        0
+    9       9      242.08     0.231      240.66     0.235        2749     2749       0        0
+
+seed configuration stored in simulations/results/revision-satcap-20261127/analysis/aggregate/Stress_BothHigh.seeds.csv

@@ -1,0 +1,764 @@
+== Light_LowLow 0.handovers.csv: 2676 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1731
+    ('NTN->TN', 'success') 472
+    ('TN->NTN', 'success') 472
+    ('TN->TN', 'success') 1
+   TN->NTN: 472 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 411, 12.0: 61}
+   connection events: {}
+   ping-pong handovers: 969
+   train (30 UEs): fraction of time all on one cell 0.733
+== Light_LowLow 1.handovers.csv: 2822 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1700
+    ('NTN->TN', 'success') 560
+    ('TN->NTN', 'success') 560
+    ('TN->TN', 'success') 2
+   TN->NTN: 560 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 330, 12.0: 230}
+   connection events: {}
+   ping-pong handovers: 974
+   train (30 UEs): fraction of time all on one cell 0.700
+== Light_LowLow 2.handovers.csv: 2464 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1779
+    ('NTN->TN', 'success') 342
+    ('TN->NTN', 'success') 343
+   TN->NTN: 343 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 258, 12.0: 85}
+   connection events: {}
+   ping-pong handovers: 952
+   train (30 UEs): fraction of time all on one cell 0.684
+== Light_LowLow 3.handovers.csv: 2386 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1654
+    ('NTN->TN', 'success') 366
+    ('TN->NTN', 'success') 366
+   TN->NTN: 366 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 260, 12.0: 106}
+   connection events: {}
+   ping-pong handovers: 638
+   train (30 UEs): fraction of time all on one cell 0.706
+== Light_LowLow 4.handovers.csv: 2490 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1667
+    ('NTN->TN', 'success') 400
+    ('TN->NTN', 'success') 400
+    ('TN->TN', 'success') 23
+   TN->NTN: 400 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 335, 12.0: 65}
+   connection events: {}
+   ping-pong handovers: 852
+   train (30 UEs): fraction of time all on one cell 0.689
+== Light_LowLow 5.handovers.csv: 2525 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1730
+    ('NTN->TN', 'success') 388
+    ('TN->NTN', 'success') 402
+    ('TN->TN', 'success') 5
+   TN->NTN: 402 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 253, 12.0: 149}
+   connection events: {}
+   ping-pong handovers: 973
+   train (30 UEs): fraction of time all on one cell 0.690
+== Light_LowLow 6.handovers.csv: 2353 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1711
+    ('NTN->TN', 'success') 321
+    ('TN->NTN', 'success') 321
+   TN->NTN: 321 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 232, 12.0: 89}
+   connection events: {}
+   ping-pong handovers: 620
+   train (30 UEs): fraction of time all on one cell 0.822
+== Light_LowLow 7.handovers.csv: 2717 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1539
+    ('NTN->TN', 'success') 545
+    ('TN->NTN', 'success') 545
+    ('TN->TN', 'success') 88
+   TN->NTN: 545 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 469, 12.0: 76}
+   connection events: {}
+   ping-pong handovers: 995
+   train (30 UEs): fraction of time all on one cell 0.745
+== Light_LowLow 8.handovers.csv: 2469 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1680
+    ('NTN->TN', 'success') 381
+    ('TN->NTN', 'success') 381
+    ('TN->TN', 'success') 27
+   TN->NTN: 381 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 264, 12.0: 117}
+   connection events: {}
+   ping-pong handovers: 851
+   train (30 UEs): fraction of time all on one cell 0.733
+== Light_LowLow 9.handovers.csv: 2749 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1514
+    ('NTN->TN', 'success') 617
+    ('TN->NTN', 'success') 618
+   TN->NTN: 618 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 388, 12.0: 230}
+   connection events: {}
+   ping-pong handovers: 1017
+   train (30 UEs): fraction of time all on one cell 0.661
+== Light_mMtcHigh 0.handovers.csv: 2676 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1731
+    ('NTN->TN', 'success') 472
+    ('TN->NTN', 'success') 472
+    ('TN->TN', 'success') 1
+   TN->NTN: 472 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 411, 12.0: 61}
+   connection events: {}
+   ping-pong handovers: 969
+   train (30 UEs): fraction of time all on one cell 0.733
+== Light_mMtcHigh 1.handovers.csv: 2822 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1700
+    ('NTN->TN', 'success') 560
+    ('TN->NTN', 'success') 560
+    ('TN->TN', 'success') 2
+   TN->NTN: 560 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 330, 12.0: 230}
+   connection events: {}
+   ping-pong handovers: 974
+   train (30 UEs): fraction of time all on one cell 0.700
+== Light_mMtcHigh 2.handovers.csv: 2464 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1779
+    ('NTN->TN', 'success') 342
+    ('TN->NTN', 'success') 343
+   TN->NTN: 343 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 258, 12.0: 85}
+   connection events: {}
+   ping-pong handovers: 952
+   train (30 UEs): fraction of time all on one cell 0.684
+== Light_mMtcHigh 3.handovers.csv: 2386 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1654
+    ('NTN->TN', 'success') 366
+    ('TN->NTN', 'success') 366
+   TN->NTN: 366 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 260, 12.0: 106}
+   connection events: {}
+   ping-pong handovers: 638
+   train (30 UEs): fraction of time all on one cell 0.706
+== Light_mMtcHigh 4.handovers.csv: 2490 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1667
+    ('NTN->TN', 'success') 400
+    ('TN->NTN', 'success') 400
+    ('TN->TN', 'success') 23
+   TN->NTN: 400 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 335, 12.0: 65}
+   connection events: {}
+   ping-pong handovers: 852
+   train (30 UEs): fraction of time all on one cell 0.689
+== Light_mMtcHigh 5.handovers.csv: 2525 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1730
+    ('NTN->TN', 'success') 388
+    ('TN->NTN', 'success') 402
+    ('TN->TN', 'success') 5
+   TN->NTN: 402 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 253, 12.0: 149}
+   connection events: {}
+   ping-pong handovers: 973
+   train (30 UEs): fraction of time all on one cell 0.690
+== Light_mMtcHigh 6.handovers.csv: 2353 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1711
+    ('NTN->TN', 'success') 321
+    ('TN->NTN', 'success') 321
+   TN->NTN: 321 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 232, 12.0: 89}
+   connection events: {}
+   ping-pong handovers: 620
+   train (30 UEs): fraction of time all on one cell 0.822
+== Light_mMtcHigh 7.handovers.csv: 2717 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1539
+    ('NTN->TN', 'success') 545
+    ('TN->NTN', 'success') 545
+    ('TN->TN', 'success') 88
+   TN->NTN: 545 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 469, 12.0: 76}
+   connection events: {}
+   ping-pong handovers: 995
+   train (30 UEs): fraction of time all on one cell 0.745
+== Light_mMtcHigh 8.handovers.csv: 2469 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1680
+    ('NTN->TN', 'success') 381
+    ('TN->NTN', 'success') 381
+    ('TN->TN', 'success') 27
+   TN->NTN: 381 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 264, 12.0: 117}
+   connection events: {}
+   ping-pong handovers: 851
+   train (30 UEs): fraction of time all on one cell 0.733
+== Light_mMtcHigh 9.handovers.csv: 2749 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1514
+    ('NTN->TN', 'success') 617
+    ('TN->NTN', 'success') 618
+   TN->NTN: 618 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 388, 12.0: 230}
+   connection events: {}
+   ping-pong handovers: 1017
+   train (30 UEs): fraction of time all on one cell 0.661
+== Light_eMbbHigh 0.handovers.csv: 2676 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1731
+    ('NTN->TN', 'success') 472
+    ('TN->NTN', 'success') 472
+    ('TN->TN', 'success') 1
+   TN->NTN: 472 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 411, 12.0: 61}
+   connection events: {}
+   ping-pong handovers: 969
+   train (30 UEs): fraction of time all on one cell 0.733
+== Light_eMbbHigh 1.handovers.csv: 2822 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1700
+    ('NTN->TN', 'success') 560
+    ('TN->NTN', 'success') 560
+    ('TN->TN', 'success') 2
+   TN->NTN: 560 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 330, 12.0: 230}
+   connection events: {}
+   ping-pong handovers: 974
+   train (30 UEs): fraction of time all on one cell 0.700
+== Light_eMbbHigh 2.handovers.csv: 2464 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1779
+    ('NTN->TN', 'success') 342
+    ('TN->NTN', 'success') 343
+   TN->NTN: 343 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 258, 12.0: 85}
+   connection events: {}
+   ping-pong handovers: 952
+   train (30 UEs): fraction of time all on one cell 0.684
+== Light_eMbbHigh 3.handovers.csv: 2386 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1654
+    ('NTN->TN', 'success') 366
+    ('TN->NTN', 'success') 366
+   TN->NTN: 366 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 260, 12.0: 106}
+   connection events: {}
+   ping-pong handovers: 638
+   train (30 UEs): fraction of time all on one cell 0.706
+== Light_eMbbHigh 4.handovers.csv: 2490 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1667
+    ('NTN->TN', 'success') 400
+    ('TN->NTN', 'success') 400
+    ('TN->TN', 'success') 23
+   TN->NTN: 400 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 335, 12.0: 65}
+   connection events: {}
+   ping-pong handovers: 852
+   train (30 UEs): fraction of time all on one cell 0.689
+== Light_eMbbHigh 5.handovers.csv: 2525 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1730
+    ('NTN->TN', 'success') 388
+    ('TN->NTN', 'success') 402
+    ('TN->TN', 'success') 5
+   TN->NTN: 402 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 253, 12.0: 149}
+   connection events: {}
+   ping-pong handovers: 973
+   train (30 UEs): fraction of time all on one cell 0.690
+== Light_eMbbHigh 6.handovers.csv: 2353 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1711
+    ('NTN->TN', 'success') 321
+    ('TN->NTN', 'success') 321
+   TN->NTN: 321 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 232, 12.0: 89}
+   connection events: {}
+   ping-pong handovers: 620
+   train (30 UEs): fraction of time all on one cell 0.822
+== Light_eMbbHigh 7.handovers.csv: 2717 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1539
+    ('NTN->TN', 'success') 545
+    ('TN->NTN', 'success') 545
+    ('TN->TN', 'success') 88
+   TN->NTN: 545 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 469, 12.0: 76}
+   connection events: {}
+   ping-pong handovers: 995
+   train (30 UEs): fraction of time all on one cell 0.745
+== Light_eMbbHigh 8.handovers.csv: 2469 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1680
+    ('NTN->TN', 'success') 381
+    ('TN->NTN', 'success') 381
+    ('TN->TN', 'success') 27
+   TN->NTN: 381 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 264, 12.0: 117}
+   connection events: {}
+   ping-pong handovers: 851
+   train (30 UEs): fraction of time all on one cell 0.733
+== Light_eMbbHigh 9.handovers.csv: 2749 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1514
+    ('NTN->TN', 'success') 617
+    ('TN->NTN', 'success') 618
+   TN->NTN: 618 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 388, 12.0: 230}
+   connection events: {}
+   ping-pong handovers: 1017
+   train (30 UEs): fraction of time all on one cell 0.661
+== Stress_BothHigh 0.handovers.csv: 2676 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1731
+    ('NTN->TN', 'success') 472
+    ('TN->NTN', 'success') 472
+    ('TN->TN', 'success') 1
+   TN->NTN: 472 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 411, 12.0: 61}
+   connection events: {}
+   ping-pong handovers: 969
+   train (30 UEs): fraction of time all on one cell 0.733
+== Stress_BothHigh 1.handovers.csv: 2822 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1700
+    ('NTN->TN', 'success') 560
+    ('TN->NTN', 'success') 560
+    ('TN->TN', 'success') 2
+   TN->NTN: 560 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 330, 12.0: 230}
+   connection events: {}
+   ping-pong handovers: 974
+   train (30 UEs): fraction of time all on one cell 0.700
+== Stress_BothHigh 2.handovers.csv: 2464 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1779
+    ('NTN->TN', 'success') 342
+    ('TN->NTN', 'success') 343
+   TN->NTN: 343 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 258, 12.0: 85}
+   connection events: {}
+   ping-pong handovers: 952
+   train (30 UEs): fraction of time all on one cell 0.684
+== Stress_BothHigh 3.handovers.csv: 2386 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1654
+    ('NTN->TN', 'success') 366
+    ('TN->NTN', 'success') 366
+   TN->NTN: 366 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 260, 12.0: 106}
+   connection events: {}
+   ping-pong handovers: 638
+   train (30 UEs): fraction of time all on one cell 0.706
+== Stress_BothHigh 4.handovers.csv: 2490 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1667
+    ('NTN->TN', 'success') 400
+    ('TN->NTN', 'success') 400
+    ('TN->TN', 'success') 23
+   TN->NTN: 400 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 335, 12.0: 65}
+   connection events: {}
+   ping-pong handovers: 852
+   train (30 UEs): fraction of time all on one cell 0.689
+== Stress_BothHigh 5.handovers.csv: 2525 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1730
+    ('NTN->TN', 'success') 388
+    ('TN->NTN', 'success') 402
+    ('TN->TN', 'success') 5
+   TN->NTN: 402 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 253, 12.0: 149}
+   connection events: {}
+   ping-pong handovers: 973
+   train (30 UEs): fraction of time all on one cell 0.690
+== Stress_BothHigh 6.handovers.csv: 2353 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1711
+    ('NTN->TN', 'success') 321
+    ('TN->NTN', 'success') 321
+   TN->NTN: 321 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 232, 12.0: 89}
+   connection events: {}
+   ping-pong handovers: 620
+   train (30 UEs): fraction of time all on one cell 0.822
+== Stress_BothHigh 7.handovers.csv: 2717 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1539
+    ('NTN->TN', 'success') 545
+    ('TN->NTN', 'success') 545
+    ('TN->TN', 'success') 88
+   TN->NTN: 545 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 469, 12.0: 76}
+   connection events: {}
+   ping-pong handovers: 995
+   train (30 UEs): fraction of time all on one cell 0.745
+== Stress_BothHigh 8.handovers.csv: 2469 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1680
+    ('NTN->TN', 'success') 381
+    ('TN->NTN', 'success') 381
+    ('TN->TN', 'success') 27
+   TN->NTN: 381 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 264, 12.0: 117}
+   connection events: {}
+   ping-pong handovers: 851
+   train (30 UEs): fraction of time all on one cell 0.733
+== Stress_BothHigh 9.handovers.csv: 2749 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1514
+    ('NTN->TN', 'success') 617
+    ('TN->NTN', 'success') 618
+   TN->NTN: 618 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 388, 12.0: 230}
+   connection events: {}
+   ping-pong handovers: 1017
+   train (30 UEs): fraction of time all on one cell 0.661
+== SharedLight_LowLow 0.handovers.csv: 2614 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1682
+    ('NTN->TN', 'success') 466
+    ('TN->NTN', 'success') 466
+   TN->NTN: 466 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 408, 12.0: 58}
+   connection events: {}
+   ping-pong handovers: 926
+   train (30 UEs): fraction of time all on one cell 0.811
+== SharedLight_LowLow 1.handovers.csv: 2835 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1686
+    ('NTN->TN', 'success') 574
+    ('TN->NTN', 'success') 574
+    ('TN->TN', 'success') 1
+   TN->NTN: 574 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 334, 12.0: 240}
+   connection events: {}
+   ping-pong handovers: 1003
+   train (30 UEs): fraction of time all on one cell 0.806
+== SharedLight_LowLow 2.handovers.csv: 2462 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1791
+    ('NTN->TN', 'success') 335
+    ('TN->NTN', 'success') 336
+   TN->NTN: 336 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 267, 12.0: 69}
+   connection events: {}
+   ping-pong handovers: 975
+   train (30 UEs): fraction of time all on one cell 0.783
+== SharedLight_LowLow 3.handovers.csv: 2391 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1705
+    ('NTN->TN', 'success') 343
+    ('TN->NTN', 'success') 343
+   TN->NTN: 343 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 249, 12.0: 94}
+   connection events: {}
+   ping-pong handovers: 607
+   train (30 UEs): fraction of time all on one cell 0.783
+== SharedLight_LowLow 4.handovers.csv: 2462 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1630
+    ('NTN->TN', 'success') 404
+    ('TN->NTN', 'success') 404
+    ('TN->TN', 'success') 24
+   TN->NTN: 404 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 359, 12.0: 45}
+   connection events: {}
+   ping-pong handovers: 842
+   train (30 UEs): fraction of time all on one cell 0.778
+== SharedLight_LowLow 5.handovers.csv: 2499 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1691
+    ('NTN->TN', 'success') 397
+    ('TN->NTN', 'success') 408
+    ('TN->TN', 'success') 3
+   TN->NTN: 408 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 248, 12.0: 160}
+   connection events: {}
+   ping-pong handovers: 962
+   train (30 UEs): fraction of time all on one cell 0.778
+== SharedLight_LowLow 6.handovers.csv: 2383 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1713
+    ('NTN->TN', 'success') 335
+    ('TN->NTN', 'success') 335
+   TN->NTN: 335 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 240, 12.0: 95}
+   connection events: {}
+   ping-pong handovers: 629
+   train (30 UEs): fraction of time all on one cell 0.850
+== SharedLight_LowLow 7.handovers.csv: 2652 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1478
+    ('NTN->TN', 'success') 542
+    ('TN->NTN', 'success') 542
+    ('TN->TN', 'success') 90
+   TN->NTN: 542 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 464, 12.0: 78}
+   connection events: {}
+   ping-pong handovers: 983
+   train (30 UEs): fraction of time all on one cell 0.806
+== SharedLight_LowLow 8.handovers.csv: 2495 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1728
+    ('NTN->TN', 'success') 369
+    ('TN->NTN', 'success') 369
+    ('TN->TN', 'success') 29
+   TN->NTN: 369 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 256, 12.0: 113}
+   connection events: {}
+   ping-pong handovers: 856
+   train (30 UEs): fraction of time all on one cell 0.795
+== SharedLight_LowLow 9.handovers.csv: 2719 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1512
+    ('NTN->TN', 'success') 602
+    ('TN->NTN', 'success') 605
+   TN->NTN: 605 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 386, 12.0: 219}
+   connection events: {}
+   ping-pong handovers: 950
+   train (30 UEs): fraction of time all on one cell 0.750
+== SharedLight_mMtcHigh 0.handovers.csv: 2614 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1682
+    ('NTN->TN', 'success') 466
+    ('TN->NTN', 'success') 466
+   TN->NTN: 466 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 408, 12.0: 58}
+   connection events: {}
+   ping-pong handovers: 926
+   train (30 UEs): fraction of time all on one cell 0.811
+== SharedLight_mMtcHigh 1.handovers.csv: 2835 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1686
+    ('NTN->TN', 'success') 574
+    ('TN->NTN', 'success') 574
+    ('TN->TN', 'success') 1
+   TN->NTN: 574 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 334, 12.0: 240}
+   connection events: {}
+   ping-pong handovers: 1003
+   train (30 UEs): fraction of time all on one cell 0.806
+== SharedLight_mMtcHigh 2.handovers.csv: 2462 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1791
+    ('NTN->TN', 'success') 335
+    ('TN->NTN', 'success') 336
+   TN->NTN: 336 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 267, 12.0: 69}
+   connection events: {}
+   ping-pong handovers: 975
+   train (30 UEs): fraction of time all on one cell 0.783
+== SharedLight_mMtcHigh 3.handovers.csv: 2391 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1705
+    ('NTN->TN', 'success') 343
+    ('TN->NTN', 'success') 343
+   TN->NTN: 343 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 249, 12.0: 94}
+   connection events: {}
+   ping-pong handovers: 607
+   train (30 UEs): fraction of time all on one cell 0.783
+== SharedLight_mMtcHigh 4.handovers.csv: 2462 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1630
+    ('NTN->TN', 'success') 404
+    ('TN->NTN', 'success') 404
+    ('TN->TN', 'success') 24
+   TN->NTN: 404 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 359, 12.0: 45}
+   connection events: {}
+   ping-pong handovers: 842
+   train (30 UEs): fraction of time all on one cell 0.778
+== SharedLight_mMtcHigh 5.handovers.csv: 2499 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1691
+    ('NTN->TN', 'success') 397
+    ('TN->NTN', 'success') 408
+    ('TN->TN', 'success') 3
+   TN->NTN: 408 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 248, 12.0: 160}
+   connection events: {}
+   ping-pong handovers: 962
+   train (30 UEs): fraction of time all on one cell 0.778
+== SharedLight_mMtcHigh 6.handovers.csv: 2383 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1713
+    ('NTN->TN', 'success') 335
+    ('TN->NTN', 'success') 335
+   TN->NTN: 335 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 240, 12.0: 95}
+   connection events: {}
+   ping-pong handovers: 629
+   train (30 UEs): fraction of time all on one cell 0.850
+== SharedLight_mMtcHigh 7.handovers.csv: 2652 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1478
+    ('NTN->TN', 'success') 542
+    ('TN->NTN', 'success') 542
+    ('TN->TN', 'success') 90
+   TN->NTN: 542 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 464, 12.0: 78}
+   connection events: {}
+   ping-pong handovers: 983
+   train (30 UEs): fraction of time all on one cell 0.806
+== SharedLight_mMtcHigh 8.handovers.csv: 2495 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1728
+    ('NTN->TN', 'success') 369
+    ('TN->NTN', 'success') 369
+    ('TN->TN', 'success') 29
+   TN->NTN: 369 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 256, 12.0: 113}
+   connection events: {}
+   ping-pong handovers: 856
+   train (30 UEs): fraction of time all on one cell 0.795
+== SharedLight_mMtcHigh 9.handovers.csv: 2719 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1512
+    ('NTN->TN', 'success') 602
+    ('TN->NTN', 'success') 605
+   TN->NTN: 605 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 386, 12.0: 219}
+   connection events: {}
+   ping-pong handovers: 950
+   train (30 UEs): fraction of time all on one cell 0.750
+== SharedLight_eMbbHigh 0.handovers.csv: 2614 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1682
+    ('NTN->TN', 'success') 466
+    ('TN->NTN', 'success') 466
+   TN->NTN: 466 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 408, 12.0: 58}
+   connection events: {}
+   ping-pong handovers: 926
+   train (30 UEs): fraction of time all on one cell 0.811
+== SharedLight_eMbbHigh 1.handovers.csv: 2835 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1686
+    ('NTN->TN', 'success') 574
+    ('TN->NTN', 'success') 574
+    ('TN->TN', 'success') 1
+   TN->NTN: 574 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 334, 12.0: 240}
+   connection events: {}
+   ping-pong handovers: 1003
+   train (30 UEs): fraction of time all on one cell 0.806
+== SharedLight_eMbbHigh 2.handovers.csv: 2462 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1791
+    ('NTN->TN', 'success') 335
+    ('TN->NTN', 'success') 336
+   TN->NTN: 336 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 267, 12.0: 69}
+   connection events: {}
+   ping-pong handovers: 975
+   train (30 UEs): fraction of time all on one cell 0.783
+== SharedLight_eMbbHigh 3.handovers.csv: 2391 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1705
+    ('NTN->TN', 'success') 343
+    ('TN->NTN', 'success') 343
+   TN->NTN: 343 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 249, 12.0: 94}
+   connection events: {}
+   ping-pong handovers: 607
+   train (30 UEs): fraction of time all on one cell 0.783
+== SharedLight_eMbbHigh 4.handovers.csv: 2462 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1630
+    ('NTN->TN', 'success') 404
+    ('TN->NTN', 'success') 404
+    ('TN->TN', 'success') 24
+   TN->NTN: 404 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 359, 12.0: 45}
+   connection events: {}
+   ping-pong handovers: 842
+   train (30 UEs): fraction of time all on one cell 0.778
+== SharedLight_eMbbHigh 5.handovers.csv: 2499 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1691
+    ('NTN->TN', 'success') 397
+    ('TN->NTN', 'success') 408
+    ('TN->TN', 'success') 3
+   TN->NTN: 408 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 248, 12.0: 160}
+   connection events: {}
+   ping-pong handovers: 962
+   train (30 UEs): fraction of time all on one cell 0.778
+== SharedLight_eMbbHigh 6.handovers.csv: 2383 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1713
+    ('NTN->TN', 'success') 335
+    ('TN->NTN', 'success') 335
+   TN->NTN: 335 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 240, 12.0: 95}
+   connection events: {}
+   ping-pong handovers: 629
+   train (30 UEs): fraction of time all on one cell 0.850
+== SharedLight_eMbbHigh 7.handovers.csv: 2652 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1478
+    ('NTN->TN', 'success') 542
+    ('TN->NTN', 'success') 542
+    ('TN->TN', 'success') 90
+   TN->NTN: 542 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 464, 12.0: 78}
+   connection events: {}
+   ping-pong handovers: 983
+   train (30 UEs): fraction of time all on one cell 0.806
+== SharedLight_eMbbHigh 8.handovers.csv: 2495 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1728
+    ('NTN->TN', 'success') 369
+    ('TN->NTN', 'success') 369
+    ('TN->TN', 'success') 29
+   TN->NTN: 369 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 256, 12.0: 113}
+   connection events: {}
+   ping-pong handovers: 856
+   train (30 UEs): fraction of time all on one cell 0.795
+== SharedLight_eMbbHigh 9.handovers.csv: 2719 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1512
+    ('NTN->TN', 'success') 602
+    ('TN->NTN', 'success') 605
+   TN->NTN: 605 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 386, 12.0: 219}
+   connection events: {}
+   ping-pong handovers: 950
+   train (30 UEs): fraction of time all on one cell 0.750
+== SharedCarrier_BothHigh 0.handovers.csv: 2614 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1682
+    ('NTN->TN', 'success') 466
+    ('TN->NTN', 'success') 466
+   TN->NTN: 466 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 408, 12.0: 58}
+   connection events: {}
+   ping-pong handovers: 926
+   train (30 UEs): fraction of time all on one cell 0.811
+== SharedCarrier_BothHigh 1.handovers.csv: 2835 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1686
+    ('NTN->TN', 'success') 574
+    ('TN->NTN', 'success') 574
+    ('TN->TN', 'success') 1
+   TN->NTN: 574 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 334, 12.0: 240}
+   connection events: {}
+   ping-pong handovers: 1003
+   train (30 UEs): fraction of time all on one cell 0.806
+== SharedCarrier_BothHigh 2.handovers.csv: 2462 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1791
+    ('NTN->TN', 'success') 335
+    ('TN->NTN', 'success') 336
+   TN->NTN: 336 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 267, 12.0: 69}
+   connection events: {}
+   ping-pong handovers: 975
+   train (30 UEs): fraction of time all on one cell 0.783
+== SharedCarrier_BothHigh 3.handovers.csv: 2391 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1705
+    ('NTN->TN', 'success') 343
+    ('TN->NTN', 'success') 343
+   TN->NTN: 343 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 249, 12.0: 94}
+   connection events: {}
+   ping-pong handovers: 607
+   train (30 UEs): fraction of time all on one cell 0.783
+== SharedCarrier_BothHigh 4.handovers.csv: 2462 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1630
+    ('NTN->TN', 'success') 404
+    ('TN->NTN', 'success') 404
+    ('TN->TN', 'success') 24
+   TN->NTN: 404 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 359, 12.0: 45}
+   connection events: {}
+   ping-pong handovers: 842
+   train (30 UEs): fraction of time all on one cell 0.778
+== SharedCarrier_BothHigh 5.handovers.csv: 2499 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1691
+    ('NTN->TN', 'success') 397
+    ('TN->NTN', 'success') 408
+    ('TN->TN', 'success') 3
+   TN->NTN: 408 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 248, 12.0: 160}
+   connection events: {}
+   ping-pong handovers: 962
+   train (30 UEs): fraction of time all on one cell 0.778
+== SharedCarrier_BothHigh 6.handovers.csv: 2383 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1713
+    ('NTN->TN', 'success') 335
+    ('TN->NTN', 'success') 335
+   TN->NTN: 335 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 240, 12.0: 95}
+   connection events: {}
+   ping-pong handovers: 629
+   train (30 UEs): fraction of time all on one cell 0.850
+== SharedCarrier_BothHigh 7.handovers.csv: 2652 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1478
+    ('NTN->TN', 'success') 542
+    ('TN->NTN', 'success') 542
+    ('TN->TN', 'success') 90
+   TN->NTN: 542 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 464, 12.0: 78}
+   connection events: {}
+   ping-pong handovers: 983
+   train (30 UEs): fraction of time all on one cell 0.806
+== SharedCarrier_BothHigh 8.handovers.csv: 2495 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1728
+    ('NTN->TN', 'success') 369
+    ('TN->NTN', 'success') 369
+    ('TN->TN', 'success') 29
+   TN->NTN: 369 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 256, 12.0: 113}
+   connection events: {}
+   ping-pong handovers: 856
+   train (30 UEs): fraction of time all on one cell 0.795
+== SharedCarrier_BothHigh 9.handovers.csv: 2719 handover attempts, 0 connection events
+    ('NTN->NTN', 'success') 1512
+    ('NTN->TN', 'success') 602
+    ('TN->NTN', 'success') 605
+   TN->NTN: 605 attempts, 0 failed
+   TN->NTN report time within the beacon round (ms -> count): {10.0: 386, 12.0: 219}
+   connection events: {}
+   ping-pong handovers: 950
+   train (30 UEs): fraction of time all on one cell 0.750

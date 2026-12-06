@@ -205,6 +205,39 @@ of each run and the command that reruns it (`./run -u Cmdenv -c <config> -r <n>`
 on the next aggregation a changed seed set or a missing repetition is reported,
 `--reset-seeds` adopts the new one.
 
+## Results included in this repository
+
+The 80 runs behind the reviewer response (8 scenarios, 10 repetitions of 90 s
+each, 27–28 Nov 2026) produced about 98 GB of raw OMNeT++ output, too large for
+GitHub (a single `.vec` file is 0.3–2.2 GB). `data/revision-satcap-20261127/`
+(167 MB) holds the processed results instead:
+
+- `analysis/`: every table the reviewer response and the paper report.
+  `aggregate/` has the per-run and summary CSVs of `aggregate_runs.py` for
+  each scenario; the `*_group_stats.json`, `*_gnb.json` and `*_sinr.json` files
+  are the per-device-group, per-gNodeB and SINR results of the scripts in
+  `analysis/stress/`, read from the raw `.sca`/`.vec` files; the `.txt` files
+  are the tables derived from them (cross-slice changes, separate against
+  shared carrier, SINR, handovers). In these files the two both-heavy
+  scenarios are labelled `Light_BothHigh` (`Stress_BothHigh`) and
+  `SharedLight_BothHigh` (`SharedCarrier_BothHigh`).
+- `<scenario>/<repetition>.*.csv`, for the 8 scenarios (`Light_LowLow`,
+  `Light_mMtcHigh`, `Light_eMbbHigh`, `Stress_BothHigh`, `SharedLight_LowLow`,
+  `SharedLight_mMtcHigh`, `SharedLight_eMbbHigh`, `SharedCarrier_BothHigh`):
+  the seven per-run CSVs of `handover_records.py` and
+  `carrier_cell_metrics.py` (`handovers`, `connections`, `continuity`,
+  `ho_aligned`, `goodput_1s`, `carriers`, `services`; see "Per-handover
+  records" and "Per-carrier, per-cell metrics" below).
+- `Light_LowLow/0.sca`: the scalar file of one run, as a sample of the raw
+  output.
+
+Not included: the `.vec` and `.vci` files of all runs and the `.sca` files of
+the other 79. Every number in the paper can be checked from the files above
+(`analysis/verify_tables.py` reads only processed results; set its `BASE` to
+`data/revision-satcap-20261127`); recomputing them from scratch needs the raw
+output, which is kept outside the repository, or a rerun of the scenarios
+(`./run -u Cmdenv -c <scenario> -r <repetition>`, 20–85 min per run).
+
 ## Traffic
 
 Every UE has its own sender: `serverOne.app[i]` (`CbrSender`, local port

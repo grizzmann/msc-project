@@ -1,0 +1,125 @@
+######## response_handover_groups
+== Light_LowLow (10 runs)  outcomes {'success': 25651}  carrier_preserved {'True': 25651}  covers {('True', 'True'): 25651}  conn events {}
+   train: per run  2225.2  per UE per run  74.2  ping-pong  884.1 (39.7%)  interruption ms median   35.0 p95   329.2 mean   76.2 (unresolved 189)  reception gap ms median  332.3 p95  1070.5
+   TN1: no handovers
+   TN2: no handovers
+   SAT  : per run   339.9  per UE per run  20.0  ping-pong    0.0 ( 0.0%)  interruption ms median   23.5 p95   196.3 mean   51.6 (unresolved 1)  reception gap ms median   58.0 p95   346.5
+== Light_mMtcHigh (10 runs)  outcomes {'success': 25651}  carrier_preserved {'True': 25651}  covers {('True', 'True'): 25651}  conn events {}
+   train: per run  2225.2  per UE per run  74.2  ping-pong  884.1 (39.7%)  interruption ms median   43.7 p95   470.7 mean  143.6 (unresolved 5230)  reception gap ms median  402.0 p95  2540.0
+   TN1: no handovers
+   TN2: no handovers
+   SAT  : per run   339.9  per UE per run  20.0  ping-pong    0.0 ( 0.0%)  interruption ms median   48.7 p95   972.2 mean  223.5 (unresolved 222)  reception gap ms median  131.0 p95  2573.8
+== Light_eMbbHigh (10 runs)  outcomes {'success': 25651}  carrier_preserved {'True': 25651}  covers {('True', 'True'): 25651}  conn events {}
+   train: per run  2225.2  per UE per run  74.2  ping-pong  884.1 (39.7%)  interruption ms median   42.7 p95   433.2 mean  150.8 (unresolved 4291)  reception gap ms median  518.8 p95  2952.2
+   TN1: no handovers
+   TN2: no handovers
+   SAT  : per run   339.9  per UE per run  20.0  ping-pong    0.0 ( 0.0%)  interruption ms median   14.2 p95   342.2 mean   60.1 (unresolved 35)  reception gap ms median   56.7 p95   533.5
+== Stress_BothHigh (10 runs)  outcomes {'success': 25651}  carrier_preserved {'True': 25651}  covers {('True', 'True'): 25651}  conn events {}
+   train: per run  2225.2  per UE per run  74.2  ping-pong  884.1 (39.7%)  interruption ms median   88.5 p95   588.3 mean  264.8 (unresolved 9434)  reception gap ms median 1022.2 p95  6031.0
+   TN1: no handovers
+   TN2: no handovers
+   SAT  : per run   339.9  per UE per run  20.0  ping-pong    0.0 ( 0.0%)  interruption ms median   21.2 p95   993.2 mean  232.4 (unresolved 257)  reception gap ms median  199.7 p95  2790.2
+== SharedLight_LowLow (10 runs)  outcomes {'success': 25512}  carrier_preserved {'True': 25512}  covers {('True', 'True'): 25512}  conn events {}
+   train: per run  2212.4  per UE per run  73.7  ping-pong  873.3 (39.5%)  interruption ms median   37.0 p95   374.7 mean   86.0 (unresolved 301)  reception gap ms median  462.5 p95  1702.0
+   TN1: no handovers
+   TN2: no handovers
+   SAT  : per run   338.8  per UE per run  19.9  ping-pong    0.0 ( 0.0%)  interruption ms median   41.8 p95   139.2 mean   52.6 (unresolved 5)  reception gap ms median   59.2 p95   289.0
+== SharedLight_mMtcHigh (10 runs)  outcomes {'success': 25512}  carrier_preserved {'True': 25512}  covers {('True', 'True'): 25512}  conn events {}
+   train: per run  2212.4  per UE per run  73.7  ping-pong  873.3 (39.5%)  interruption ms median  227.0 p95   705.7 mean  335.9 (unresolved 10205)  reception gap ms median 1374.5 p95  7636.7
+   TN1: no handovers
+   TN2: no handovers
+   SAT  : per run   338.8  per UE per run  19.9  ping-pong    0.0 ( 0.0%)  interruption ms median   42.0 p95   846.2 mean  236.1 (unresolved 203)  reception gap ms median  248.0 p95  2187.5
+== SharedLight_eMbbHigh (10 runs)  outcomes {'success': 25512}  carrier_preserved {'True': 25512}  covers {('True', 'True'): 25512}  conn events {}
+   train: per run  2212.4  per UE per run  73.7  ping-pong  873.3 (39.5%)  interruption ms median  173.2 p95   508.5 mean  249.8 (unresolved 5688)  reception gap ms median 1064.5 p95  5473.2
+   TN1: no handovers
+   TN2: no handovers
+   SAT  : per run   338.8  per UE per run  19.9  ping-pong    0.0 ( 0.0%)  interruption ms median   25.8 p95   515.2 mean  107.8 (unresolved 46)  reception gap ms median   68.7 p95   783.5
+== SharedCarrier_BothHigh (10 runs)  outcomes {'success': 25512}  carrier_preserved {'True': 25512}  covers {('True', 'True'): 25512}  conn events {}
+   train: per run  2212.4  per UE per run  73.7  ping-pong  873.3 (39.5%)  interruption ms median  231.5 p95   687.0 mean  337.1 (unresolved 10484)  reception gap ms median 1416.5 p95  7935.0
+   TN1: no handovers
+   TN2: no handovers
+   SAT  : per run   338.8  per UE per run  19.9  ping-pong    0.0 ( 0.0%)  interruption ms median   72.2 p95   923.0 mean  264.6 (unresolved 219)  reception gap ms median  278.5 p95  2498.7
+######## response_loss_recovery
+## tower devices that received under 1% of their packets (count of devices per run)
+Light_LowLow {}
+Light_mMtcHigh {'Mmtc TN1': [3, 2, 1, 0, 2, 2, 1, 3, 6, 1], 'Mmtc TN2': [2, 3, 1, 5, 4, 3, 4, 2, 0, 2]}
+Light_eMbbHigh {'Embb TN1': [1, 0, 1, 0, 0, 0, 0, 0, 0, 1], 'Embb TN2': [0, 0, 1, 0, 0, 0, 1, 0, 0, 0]}
+Stress_BothHigh {'Embb TN1': [1, 0, 1, 0, 0, 0, 0, 0, 0, 1], 'Embb TN2': [0, 0, 1, 0, 0, 0, 1, 0, 0, 0], 'Mmtc TN1': [3, 2, 1, 0, 2, 2, 1, 3, 6, 1], 'Mmtc TN2': [2, 3, 1, 5, 4, 3, 4, 2, 0, 2]}
+SharedLight_LowLow {}
+SharedLight_mMtcHigh {'Embb TN1': [0, 0, 1, 1, 0, 0, 0, 0, 0, 0], 'Embb TN2': [0, 1, 0, 0, 0, 0, 0, 0, 0, 1], 'Mmtc TN1': [2, 2, 0, 0, 1, 2, 1, 1, 1, 0], 'Mmtc TN2': [0, 2, 1, 2, 1, 1, 0, 1, 0, 0]}
+SharedLight_eMbbHigh {'Mmtc TN1': [0, 0, 0, 0, 1, 0, 0, 1, 1, 0]}
+SharedCarrier_BothHigh {'Embb TN1': [1, 0, 1, 2, 0, 2, 1, 0, 0, 1], 'Embb TN2': [0, 2, 1, 0, 1, 0, 1, 0, 1, 1], 'Mmtc TN1': [3, 2, 1, 0, 3, 2, 1, 1, 1, 4], 'Mmtc TN2': [3, 3, 1, 3, 1, 1, 10, 5, 0, 2]}
+## offered and delivered per slice, MB lost at app, MAC bytes deleted at handover and after last retry (sum over cells, mean per run)
+Light_LowLow             offered Mbit/s eMBB     9.1 mMTC    26.0 | lost MB     29.1  deleted at release MB     15.3  H-ARQ MB    3.3
+Light_mMtcHigh           offered Mbit/s eMBB     9.1 mMTC  1023.4 | lost MB   8197.9  deleted at release MB   1627.7  H-ARQ MB    2.5
+Light_eMbbHigh           offered Mbit/s eMBB  1047.6 mMTC    26.0 | lost MB   8483.3  deleted at release MB   1318.1  H-ARQ MB    3.9
+Stress_BothHigh          offered Mbit/s eMBB  1047.6 mMTC  1023.3 | lost MB  16650.2  deleted at release MB   2930.3  H-ARQ MB    3.1
+SharedLight_LowLow       offered Mbit/s eMBB     9.1 mMTC    26.0 | lost MB     29.1  deleted at release MB     13.4  H-ARQ MB    6.2
+SharedLight_mMtcHigh     offered Mbit/s eMBB     9.1 mMTC  1023.3 | lost MB   5955.3  deleted at release MB   1649.7  H-ARQ MB    3.9
+SharedLight_eMbbHigh     offered Mbit/s eMBB  1047.6 mMTC    26.0 | lost MB   6518.3  deleted at release MB   1323.8  H-ARQ MB    5.1
+SharedCarrier_BothHigh   offered Mbit/s eMBB  1047.6 mMTC  1023.2 | lost MB  16643.0  deleted at release MB   2925.2  H-ARQ MB    3.9
+## handover window (+-0.5 s) delivery and recovery per group
+Light_LowLow             train window delivery  44.3% (group overall, packet weighted  59.7%) | recovered 23.0% median     0 ms p95    487 ms | not recovered  8.8% | not measurable 68.2%
+Light_LowLow             SAT   window delivery  73.7% (group overall, packet weighted  87.8%) | recovered 97.4% median     0 ms p95    774 ms | not recovered  1.9% | not measurable  0.7%
+Light_mMtcHigh           train window delivery   1.8% (group overall, packet weighted   1.5%) | recovered 11.3% median     0 ms p95    724 ms | not recovered  7.6% | not measurable 81.1%
+Light_mMtcHigh           SAT   window delivery  13.3% (group overall, packet weighted   6.0%) | recovered 70.3% median     0 ms p95   2343 ms | not recovered 14.3% | not measurable 15.4%
+Light_eMbbHigh           train window delivery   3.3% (group overall, packet weighted   3.6%) | recovered 17.0% median    37 ms p95    782 ms | not recovered 12.2% | not measurable 70.8%
+Light_eMbbHigh           SAT   window delivery  12.4% (group overall, packet weighted   9.2%) | recovered 93.6% median     0 ms p95    948 ms | not recovered  3.1% | not measurable  3.3%
+Stress_BothHigh          train window delivery   1.6% (group overall, packet weighted   1.2%) | recovered  5.4% median   163 ms p95   1378 ms | not recovered 11.1% | not measurable 83.5%
+Stress_BothHigh          SAT   window delivery  11.7% (group overall, packet weighted   5.1%) | recovered 66.7% median    24 ms p95   2522 ms | not recovered 15.7% | not measurable 17.6%
+SharedLight_LowLow       train window delivery  37.6% (group overall, packet weighted  54.2%) | recovered 18.0% median     0 ms p95    688 ms | not recovered  9.4% | not measurable 72.6%
+SharedLight_LowLow       SAT   window delivery  85.4% (group overall, packet weighted  94.2%) | recovered 98.5% median     0 ms p95    554 ms | not recovered  0.7% | not measurable  0.8%
+SharedLight_mMtcHigh     train window delivery   1.8% (group overall, packet weighted   2.0%) | recovered  2.4% median   325 ms p95   1358 ms | not recovered  6.2% | not measurable 91.4%
+SharedLight_mMtcHigh     SAT   window delivery  16.2% (group overall, packet weighted   9.1%) | recovered 70.0% median     0 ms p95   2481 ms | not recovered 15.6% | not measurable 14.4%
+SharedLight_eMbbHigh     train window delivery   2.3% (group overall, packet weighted   3.1%) | recovered  5.4% median   197 ms p95   1466 ms | not recovered  9.1% | not measurable 85.4%
+SharedLight_eMbbHigh     SAT   window delivery  10.9% (group overall, packet weighted   9.0%) | recovered 87.6% median     0 ms p95   1352 ms | not recovered  6.5% | not measurable  6.0%
+SharedCarrier_BothHigh   train window delivery   1.1% (group overall, packet weighted   0.9%) | recovered  2.5% median   364 ms p95   1421 ms | not recovered  6.6% | not measurable 90.9%
+SharedCarrier_BothHigh   SAT   window delivery  12.4% (group overall, packet weighted   6.5%) | recovered 67.7% median     0 ms p95   2526 ms | not recovered 16.7% | not measurable 15.6%
+######## response_traffic_perrun
+SharedLight_mMtcHigh     eMBB|TN1:  66.7  99.8  66.7  33.3 100.0  51.8  83.8 100.0 100.0  68.1   worst UE:    0   99    0    0  100    4   51  100  100    4
+SharedLight_eMbbHigh     eMBB|TN1:  71.6  73.0  69.4  64.9  73.7  65.2  70.2  74.7  73.4  72.0   worst UE:   15   45    8   12   53   38   15   55   59   16
+SharedCarrier_BothHigh   eMBB|TN1:  45.7  35.8  35.1  33.3  26.2   4.5   9.8  27.1  20.0  53.1   worst UE:    0    2    0    0   10    0    0    4   10    0
+SharedLight_mMtcHigh     eMBB|TN2: 100.0  33.3  79.7  97.2  68.7 100.0 100.0 100.0  81.5  66.7   worst UE:  100    0   39   93   37  100  100  100   56    0
+SharedLight_eMbbHigh     eMBB|TN2:  72.9  58.8  72.5  58.6  56.5  74.5  74.6  75.9  68.3  66.8   worst UE:   41   37   20   31   30   61   24   29   24    5
+SharedCarrier_BothHigh   eMBB|TN2:  35.5  33.3  35.4   8.4  12.5  42.6  51.4  56.7   6.7  13.7   worst UE:    4    0    0    2    1   14    0    1    1    0
+SharedLight_mMtcHigh     mMTC|TN1:  71.0  72.5  73.2  73.6  72.7  73.3  73.8  74.3  73.3  69.4   worst UE:    0    0    1    4    0    0    0    0    0    2
+SharedLight_eMbbHigh     mMTC|TN1: 100.0  99.5 100.0 100.0  84.1 100.0 100.0  92.9  92.5 100.0   worst UE:  100   94  100  100    0  100  100    0    0  100
+SharedCarrier_BothHigh   mMTC|TN1:  31.8  40.3  41.8  43.9  49.6  69.2  64.9  49.9  55.5  24.3   worst UE:    0    0    0    0    0    0    0    0    0    0
+SharedLight_mMtcHigh     mMTC|TN2:  71.8  71.4  73.0  67.2  68.9  69.6  71.1  71.4  73.2  70.7   worst UE:    5    0    0    0    0    0    5    0   12    1
+SharedLight_eMbbHigh     mMTC|TN2:  99.6 100.0 100.0  98.0 100.0  90.8 100.0  95.3 100.0 100.0   worst UE:   98  100  100   84  100    1  100   46  100  100
+SharedCarrier_BothHigh   mMTC|TN2:  41.6  43.3  41.3  60.3  58.6  33.7  28.2  22.4  67.0  59.6   worst UE:    0    0    0    0    0    0    0    0   10    0
+
+Light_LowLow             delivered Mbit/s eMBB     8.2 +-  0.0  mMTC    24.1 +-  0.2  both    32.3 +-  0.2
+Light_mMtcHigh           delivered Mbit/s eMBB     8.2 +-  0.0  mMTC   243.5 +-  2.3  both   251.7 +-  2.3
+Light_eMbbHigh           delivered Mbit/s eMBB   241.6 +-  6.7  mMTC    24.1 +-  0.2  both   265.7 +-  6.8
+Stress_BothHigh          delivered Mbit/s eMBB   241.7 +-  7.0  mMTC   243.5 +-  2.2  both   485.2 +-  8.7
+SharedLight_LowLow       delivered Mbit/s eMBB     7.6 +-  0.1  mMTC    24.7 +-  0.1  both    32.3 +-  0.2
+SharedLight_mMtcHigh     delivered Mbit/s eMBB     5.2 +-  0.4  mMTC   460.1 +-  5.7  both   465.2 +-  6.0
+SharedLight_eMbbHigh     delivered Mbit/s eMBB   430.1 +- 16.8  mMTC    22.7 +-  0.3  both   452.8 +- 16.9
+SharedCarrier_BothHigh   delivered Mbit/s eMBB   181.4 +- 41.3  mMTC   304.3 +- 35.7  both   485.8 +-  7.6
+['eMBB|TN1', 'eMBB|TN2', 'eMBB|SAT', 'eMBB|train', 'mMTC|TN1', 'mMTC|TN2', 'mMTC|SAT', 'mMTC|train']
+######## response_starved_devices
+Light_mMtcHigh           eMBB|TN1: runs with a device under 5%:  0  runs with all >=99%: 10  p95 delay ms per run 3 1 2 3 2 2 2 1 1 1
+Light_mMtcHigh           eMBB|TN2: runs with a device under 5%:  0  runs with all >=99%: 10  p95 delay ms per run 2 3 1 3 3 1 1 2 2 3
+Light_mMtcHigh           mMTC|TN1: runs with a device under 5%: 10  runs with all >=99%:  0  p95 delay ms per run 2880 3858 8758 4673 3847 5608 4258 2631 1293 2453
+Light_mMtcHigh           mMTC|TN2: runs with a device under 5%: 10  runs with all >=99%:  0  p95 delay ms per run 3265 3368 5349 1340 2217 2361 3168 3397 6653 3451
+Light_eMbbHigh           eMBB|TN1: runs with a device under 5%:  5  runs with all >=99%:  0  p95 delay ms per run 309 1568 291 1467 1346 1419 640 294 1526 286
+Light_eMbbHigh           eMBB|TN2: runs with a device under 5%:  3  runs with all >=99%:  0  p95 delay ms per run 1771 2209 288 2175 2660 572 287 1896 1237 655
+Light_eMbbHigh           mMTC|TN1: runs with a device under 5%:  0  runs with all >=99%: 10  p95 delay ms per run 1 1 1 1 1 1 1 1 1 1
+Light_eMbbHigh           mMTC|TN2: runs with a device under 5%:  0  runs with all >=99%: 10  p95 delay ms per run 1 1 1 1 1 1 1 1 1 1
+SharedLight_mMtcHigh     eMBB|TN1: runs with a device under 5%:  5  runs with all >=99%:  4  p95 delay ms per run 2 7872 6 1 5 32583 49620 17 8 2
+SharedLight_mMtcHigh     eMBB|TN2: runs with a device under 5%:  2  runs with all >=99%:  4  p95 delay ms per run 631 1 31345 17424 19829 3 6 5 36381 253
+SharedLight_mMtcHigh     mMTC|TN1: runs with a device under 5%: 10  runs with all >=99%:  0  p95 delay ms per run 1274 1153 1145 898 1324 1284 1023 1447 1303 1441
+SharedLight_mMtcHigh     mMTC|TN2: runs with a device under 5%:  8  runs with all >=99%:  0  p95 delay ms per run 1291 1295 1221 1082 1282 2071 1670 1197 1437 1432
+SharedLight_eMbbHigh     eMBB|TN1: runs with a device under 5%:  0  runs with all >=99%:  0  p95 delay ms per run 959 502 1 1002 331 538 714 319 301 965
+SharedLight_eMbbHigh     eMBB|TN2: runs with a device under 5%:  0  runs with all >=99%:  0  p95 delay ms per run 329 705 814 568 602 332 656 550 410 186
+SharedLight_eMbbHigh     mMTC|TN1: runs with a device under 5%:  3  runs with all >=99%:  6  p95 delay ms per run 4 1576 2 1 23077 5 502 4 2627 2
+SharedLight_eMbbHigh     mMTC|TN2: runs with a device under 5%:  1  runs with all >=99%:  6  p95 delay ms per run 13619 2 8 4217 166 15141 12 11966 3 10
+SharedCarrier_BothHigh   eMBB|TN1: runs with a device under 5%:  8  runs with all >=99%:  0  p95 delay ms per run 961 2603 41 1 2038 1826 1328 3180 1977 114
+SharedCarrier_BothHigh   eMBB|TN2: runs with a device under 5%:  9  runs with all >=99%:  0  p95 delay ms per run 2297 3 1200 7290 1740 1670 230 224 2266 1162
+SharedCarrier_BothHigh   mMTC|TN1: runs with a device under 5%: 10  runs with all >=99%:  0  p95 delay ms per run 4309 2629 3241 2771 2621 1338 1610 3729 2522 6214
+SharedCarrier_BothHigh   mMTC|TN2: runs with a device under 5%:  9  runs with all >=99%:  0  p95 delay ms per run 3385 2567 4580 1417 1354 3485 4 1572 1627 968
+Stress_BothHigh          eMBB|TN1: runs with a device under 5%:  5  runs with all >=99%:  0  p95 delay ms per run 312 1673 291 1463 1351 1318 599 298 1546 287
+Stress_BothHigh          eMBB|TN2: runs with a device under 5%:  3  runs with all >=99%:  0  p95 delay ms per run 1760 2197 288 2191 2568 573 287 1923 1218 715
+Stress_BothHigh          mMTC|TN1: runs with a device under 5%: 10  runs with all >=99%:  0  p95 delay ms per run 2864 3848 8844 4689 3831 5617 4283 2695 1294 2534
+Stress_BothHigh          mMTC|TN2: runs with a device under 5%: 10  runs with all >=99%:  0  p95 delay ms per run 3323 3416 5349 1325 2237 2381 3146 3418 6641 3424

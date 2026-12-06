@@ -1,0 +1,47 @@
+BASELINE delivery % (10/10)
+  eMBB train sep  67.85 shared  48.93 | TN1 sep 100.00 shared 100.00 | TN2 sep 100.00 shared 100.00 | SAT sep  96.85 shared  88.71 |
+  mMTC train sep  56.19 shared  56.46 | TN1 sep 100.00 shared 100.00 | TN2 sep 100.00 shared 100.00 | SAT sep  86.89 shared  94.73 |
+
+CROSS-SLICE: delivery change when only the other slice's load goes light->heavy (points, 95%)
+  eMBB train mMTC light>heavy sep  +0.15+-0.19 equivalent (+-1)  shared  -28.14+-2.27 different         shared-sep  -28.29+-2.17
+  eMBB TN1   mMTC light>heavy sep  +0.00+-0.00 no change         shared  -22.98+-16.84 different         shared-sep  -22.98+-16.84
+  eMBB TN2   mMTC light>heavy sep  +0.00+-0.00 no change         shared  -17.29+-15.65 different         shared-sep  -17.29+-15.65
+  eMBB SAT   mMTC light>heavy sep  -0.06+-0.15 equivalent (+-1)  shared  -38.23+-4.31 different         shared-sep  -38.17+-4.39
+  mMTC train eMBB light>heavy sep  -0.35+-0.31 equivalent (+-1)  shared  -26.62+-2.11 different         shared-sep  -26.27+-1.96
+  mMTC TN1   eMBB light>heavy sep  +0.00+-0.00 no change         shared   -3.10+-3.87 inconclusive      shared-sep   -3.10+-3.87
+  mMTC TN2   eMBB light>heavy sep  +0.00+-0.00 no change         shared   -1.63+-2.19 inconclusive      shared-sep   -1.63+-2.19
+  mMTC SAT   eMBB light>heavy sep  -0.06+-0.18 equivalent (+-1)  shared  -13.44+-2.80 different         shared-sep  -13.38+-2.88
+
+CROSS-SLICE DELAY, ms
+  eMBB train d50 mMTC light>heavy sep     18.94->    19.01 (    +0.07+-    0.17) shared     15.81->   527.48 (  +511.68+-  132.40)
+  eMBB train d95 mMTC light>heavy sep     80.32->    80.87 (    +0.55+-    1.05) shared    273.42->  4279.95 ( +4006.54+- 1209.05)
+  eMBB train d99 mMTC light>heavy sep    183.32->   184.43 (    +1.12+-    5.39) shared    640.62->  4960.45 ( +4319.84+- 1267.46)
+  eMBB TN1   d50 mMTC light>heavy sep      1.20->     1.20 (    -0.00+-    0.00) shared      1.14->     2.28 (    +1.14+-    1.13)
+  eMBB TN1   d95 mMTC light>heavy sep      1.92->     1.90 (    -0.02+-    0.04) shared      1.83->  9011.50 ( +9009.67+-12558.19)
+  eMBB TN1   d99 mMTC light>heavy sep      2.68->     2.69 (    +0.01+-    0.02) shared      2.48-> 15331.84 (+15329.36+-16011.33)
+  eMBB TN2   d50 mMTC light>heavy sep      1.21->     1.21 (    +0.00+-    0.00) shared      1.15->     2.48 (    +1.33+-    1.45)
+  eMBB TN2   d95 mMTC light>heavy sep      1.96->     1.96 (    +0.00+-    0.02) shared      2.00-> 10587.85 (+10585.85+-10345.24)
+  eMBB TN2   d99 mMTC light>heavy sep      2.66->     2.69 (    +0.03+-    0.07) shared      2.64-> 14225.82 (+14223.18+-12531.65)
+  eMBB SAT   d50 mMTC light>heavy sep      9.66->     9.67 (    +0.01+-    0.04) shared     14.02->   257.11 (  +243.09+-  100.93)
+  eMBB SAT   d95 mMTC light>heavy sep     46.97->    47.22 (    +0.25+-    1.81) shared    674.24->  2606.94 ( +1932.70+-  229.76)
+  eMBB SAT   d99 mMTC light>heavy sep    149.87->   151.04 (    +1.18+-   17.80) shared   1305.24->  4199.38 ( +2894.15+-  536.19)
+  mMTC train d50 eMBB light>heavy sep     12.36->    11.99 (    -0.36+-    0.60) shared      9.91->   197.46 (  +187.56+-   69.20)
+  mMTC train d95 eMBB light>heavy sep    271.10->   271.09 (    -0.01+-   11.76) shared    198.59->  3887.48 ( +3688.89+- 1104.62)
+  mMTC train d99 eMBB light>heavy sep    529.50->   533.76 (    +4.26+-   21.17) shared    425.84->  4730.23 ( +4304.39+- 1141.65)
+  mMTC TN1   d50 eMBB light>heavy sep      1.13->     1.13 (    -0.00+-    0.00) shared      1.13->     1.22 (    +0.09+-    0.05)
+  mMTC TN1   d95 eMBB light>heavy sep      1.24->     1.25 (    +0.00+-    0.00) shared      1.24->  2779.97 ( +2778.73+- 5141.52)
+  mMTC TN1   d99 eMBB light>heavy sep      2.27->     2.27 (    +0.00+-    0.01) shared      2.38->  6245.67 ( +6243.29+- 8234.68)
+  mMTC TN2   d50 eMBB light>heavy sep      1.13->     1.13 (    +0.00+-    0.00) shared      1.13->     1.40 (    +0.26+-    0.36)
+  mMTC TN2   d95 eMBB light>heavy sep      1.32->     1.31 (    -0.00+-    0.00) shared      1.28->  4514.38 ( +4513.11+- 4598.71)
+  mMTC TN2   d99 eMBB light>heavy sep      2.63->     2.63 (    -0.00+-    0.01) shared      2.61-> 11450.45 (+11447.83+-10514.52)
+  mMTC SAT   d50 eMBB light>heavy sep     14.43->    13.90 (    -0.53+-    0.97) shared      8.76->    19.04 (   +10.28+-    3.37)
+  mMTC SAT   d95 eMBB light>heavy sep    845.96->   835.54 (   -10.43+-   17.40) shared    389.67->  1297.92 (  +908.25+-  124.65)
+  mMTC SAT   d99 eMBB light>heavy sep   1507.76->  1511.14 (    +3.38+-   40.02) shared    980.53->  2370.21 ( +1389.69+-  241.36)
+
+SATELLITES WITH THE TRAIN (every satellite while it carried the train): RBs used (pooled), delivery %
+  separated LowLow    RB 3900  27.1 2595  45.9 | eMBB train  59.1 eMBB bg+train  98.2 mMTC train  46.1 mMTC bg+train  85.4
+  separated mMtcHigh  RB 3900  27.0 2595  49.4 | eMBB train  59.3 eMBB bg+train  98.1 mMTC train   0.8 mMTC bg+train   3.9
+  separated eMbbHigh  RB 3900  45.1 2595  45.9 | eMBB train   1.1 eMBB bg+train   2.5 mMTC train  45.6 mMTC bg+train  85.2
+  shared    LowLow    RB 3900  89.9 2595   nan | eMBB train  35.9 eMBB bg+train  88.5 mMTC train  45.4 mMTC bg+train  92.8
+  shared    mMtcHigh  RB 3900  98.2 2595   nan | eMBB train  13.4 eMBB bg+train  46.3 mMTC train   0.8 mMTC bg+train   7.0
+  shared    eMbbHigh  RB 3900  95.8 2595   nan | eMBB train   0.9 eMBB bg+train   2.5 mMTC train  25.0 mMTC bg+train  77.0

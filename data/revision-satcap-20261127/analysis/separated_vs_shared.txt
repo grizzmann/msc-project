@@ -1,0 +1,45 @@
+MEAN DELIVERY %, other setup
+ LowLow    eMBB train  48.93 eMBB TN1 100.00 eMBB TN2 100.00 eMBB SAT  88.71 mMTC train  56.46 mMTC TN1 100.00 mMTC TN2 100.00 mMTC SAT  94.73
+           eMBB train d50     15.8 p95    273.4 eMBB TN1 d50      1.1 p95      1.8 eMBB TN2 d50      1.1 p95      2.0 eMBB SAT d50     14.0 p95    674.2 mMTC train d50      9.9 p95    198.6 mMTC TN1 d50      1.1 p95      1.2 mMTC TN2 d50      1.1 p95      1.3 mMTC SAT d50      8.8 p95    389.7
+ mMtcHigh  eMBB train  20.80 eMBB TN1  77.02 eMBB TN2  82.71 eMBB SAT  50.48 mMTC train   1.91 mMTC TN1  72.72 mMTC TN2  70.82 mMTC SAT   9.04
+           eMBB train d50    527.5 p95   4280.0 eMBB TN1 d50      2.3 p95   9011.5 eMBB TN2 d50      2.5 p95  10587.8 eMBB SAT d50    257.1 p95   2606.9 mMTC train d50   4851.1 p95   8100.3 mMTC TN1 d50    104.4 p95   1229.1 mMTC TN2 d50     43.3 p95   1397.8 mMTC SAT d50   1281.7 p95   3772.3
+ eMbbHigh  eMBB train   2.12 eMBB TN1  70.81 eMBB TN2  67.93 eMBB SAT   3.58 mMTC train  29.85 mMTC TN1  96.90 mMTC TN2  98.37 mMTC SAT  81.28
+           eMBB train d50   3805.7 p95   7759.3 eMBB TN1 d50     72.3 p95    563.2 eMBB TN2 d50     33.6 p95    515.3 eMBB SAT d50   1026.7 p95   3337.3 mMTC train d50    197.5 p95   3887.5 mMTC TN1 d50      1.2 p95   2780.0 mMTC TN2 d50      1.4 p95   4514.4 mMTC SAT d50     19.0 p95   1297.9
+ BothHigh  eMBB train   0.69 eMBB TN1  29.07 eMBB TN2  29.63 eMBB SAT   1.45 mMTC train   0.98 mMTC TN1  47.12 mMTC TN2  45.61 mMTC SAT   8.32
+           eMBB train d50   4342.2 p95   7370.4 eMBB TN1 d50    309.7 p95   1407.0 eMBB TN2 d50    336.0 p95   1808.2 eMBB SAT d50   1822.1 p95   4188.1 mMTC train d50   4274.9 p95   7197.1 mMTC TN1 d50    532.2 p95   3098.4 mMTC TN2 d50    167.7 p95   2096.1 mMTC SAT d50   1355.2 p95   3914.5
+
+CROSS-SLICE: delivery change when only the OTHER slice goes from light to heavy, separated vs other; last column: other minus separated
+  eMBB train mMTC up, eMBB light    sep  +0.15+-0.19  other  -28.14+-2.27 (p=0.0000)  diff  -28.29+-2.17
+  eMBB TN1   mMTC up, eMBB light    sep  +0.00+-0.00  other  -22.98+-16.84 (p=0.0130)  diff  -22.98+-16.84
+  eMBB TN2   mMTC up, eMBB light    sep  +0.00+-0.00  other  -17.29+-15.65 (p=0.0339)  diff  -17.29+-15.65
+  eMBB SAT   mMTC up, eMBB light    sep  -0.06+-0.15  other  -38.23+-4.31 (p=0.0000)  diff  -38.17+-4.39
+  eMBB train mMTC up, eMBB heavy    sep  -0.02+-0.03  other   -1.43+-0.51 (p=0.0001)  diff   -1.41+-0.52
+  eMBB TN1   mMTC up, eMBB heavy    sep  +0.02+-0.06  other  -41.74+-10.28 (p=0.0000)  diff  -41.76+-10.28
+  eMBB TN2   mMTC up, eMBB heavy    sep  -0.03+-0.15  other  -38.30+-9.93 (p=0.0000)  diff  -38.27+-9.93
+  eMBB SAT   mMTC up, eMBB heavy    sep  +0.04+-0.05  other   -2.13+-0.46 (p=0.0000)  diff   -2.17+-0.48
+  mMTC train eMBB up, mMTC light    sep  -0.35+-0.31  other  -26.62+-2.11 (p=0.0000)  diff  -26.27+-1.96
+  mMTC TN1   eMBB up, mMTC light    sep  +0.00+-0.00  other   -3.10+-3.87 (p=0.1028)  diff   -3.10+-3.87
+  mMTC TN2   eMBB up, mMTC light    sep  +0.00+-0.00  other   -1.63+-2.19 (p=0.1266)  diff   -1.63+-2.19
+  mMTC SAT   eMBB up, mMTC light    sep  -0.06+-0.18  other  -13.44+-2.80 (p=0.0000)  diff  -13.38+-2.88
+  mMTC train eMBB up, mMTC heavy    sep  -0.00+-0.01  other   -0.93+-0.22 (p=0.0000)  diff   -0.93+-0.22
+  mMTC TN1   eMBB up, mMTC heavy    sep  +0.01+-0.03  other  -25.60+-9.13 (p=0.0001)  diff  -25.61+-9.15
+  mMTC TN2   eMBB up, mMTC heavy    sep  +0.00+-0.02  other  -25.21+-11.15 (p=0.0006)  diff  -25.21+-11.14
+  mMTC SAT   eMBB up, mMTC heavy    sep  +0.00+-0.02  other   -0.72+-0.17 (p=0.0000)  diff   -0.72+-0.18
+
+CROSS-SLICE DELAY p95, ms
+  eMBB train d50 mMTC up, eMBB light    sep     18.94->    19.01 (   +0.07+-    0.17)  other     15.81->   527.48 (  +511.68+-  132.40)
+  eMBB train d95 mMTC up, eMBB light    sep     80.32->    80.87 (   +0.55+-    1.05)  other    273.42->  4279.95 ( +4006.54+- 1209.05)
+  eMBB TN1   d50 mMTC up, eMBB light    sep      1.20->     1.20 (   -0.00+-    0.00)  other      1.14->     2.28 (    +1.14+-    1.13)
+  eMBB TN1   d95 mMTC up, eMBB light    sep      1.92->     1.90 (   -0.02+-    0.04)  other      1.83->  9011.50 ( +9009.67+-12558.19)
+  eMBB TN2   d50 mMTC up, eMBB light    sep      1.21->     1.21 (   +0.00+-    0.00)  other      1.15->     2.48 (    +1.33+-    1.45)
+  eMBB TN2   d95 mMTC up, eMBB light    sep      1.96->     1.96 (   +0.00+-    0.02)  other      2.00-> 10587.85 (+10585.85+-10345.24)
+  eMBB SAT   d50 mMTC up, eMBB light    sep      9.66->     9.67 (   +0.01+-    0.04)  other     14.02->   257.11 (  +243.09+-  100.93)
+  eMBB SAT   d95 mMTC up, eMBB light    sep     46.97->    47.22 (   +0.25+-    1.81)  other    674.24->  2606.94 ( +1932.70+-  229.76)
+  mMTC train d50 eMBB up, mMTC light    sep     12.36->    11.99 (   -0.36+-    0.60)  other      9.91->   197.46 (  +187.56+-   69.20)
+  mMTC train d95 eMBB up, mMTC light    sep    271.10->   271.09 (   -0.01+-   11.76)  other    198.59->  3887.48 ( +3688.89+- 1104.62)
+  mMTC TN1   d50 eMBB up, mMTC light    sep      1.13->     1.13 (   -0.00+-    0.00)  other      1.13->     1.22 (    +0.09+-    0.05)
+  mMTC TN1   d95 eMBB up, mMTC light    sep      1.24->     1.25 (   +0.00+-    0.00)  other      1.24->  2779.97 ( +2778.73+- 5141.52)
+  mMTC TN2   d50 eMBB up, mMTC light    sep      1.13->     1.13 (   +0.00+-    0.00)  other      1.13->     1.40 (    +0.26+-    0.36)
+  mMTC TN2   d95 eMBB up, mMTC light    sep      1.32->     1.31 (   -0.00+-    0.00)  other      1.28->  4514.38 ( +4513.11+- 4598.71)
+  mMTC SAT   d50 eMBB up, mMTC light    sep     14.43->    13.90 (   -0.53+-    0.97)  other      8.76->    19.04 (   +10.28+-    3.37)
+  mMTC SAT   d95 eMBB up, mMTC light    sep    845.96->   835.54 (  -10.43+-   17.40)  other    389.67->  1297.92 (  +908.25+-  124.65)

@@ -1,0 +1,9 @@
+written 80
+written
+written 80
+simulations/results/revision-satcap-20261127/analysis/light_group_stats.json {'Light_LowLow': 10, 'Light_mMtcHigh': 10, 'Light_eMbbHigh': 10, 'Light_BothHigh': 10}
+simulations/results/revision-satcap-20261127/analysis/sharedlight_group_stats.json {'SharedLight_LowLow': 10, 'SharedLight_mMtcHigh': 10, 'SharedLight_eMbbHigh': 10, 'SharedLight_BothHigh': 10}
+simulations/results/revision-satcap-20261127/analysis/light_gnb.json {'Light_LowLow': 10, 'Light_mMtcHigh': 10, 'Light_eMbbHigh': 10, 'Light_BothHigh': 10}
+simulations/results/revision-satcap-20261127/analysis/sharedlight_gnb.json {'SharedLight_LowLow': 10, 'SharedLight_mMtcHigh': 10, 'SharedLight_eMbbHigh': 10, 'SharedLight_BothHigh': 10}
+simulations/results/revision-satcap-20261127/analysis/light_sinr.json {'Light_LowLow': 10, 'Light_mMtcHigh': 10, 'Light_eMbbHigh': 10, 'Light_BothHigh': 10}
+simulations/results/revision-satcap-20261127/analysis/sharedlight_sinr.json {'SharedLight_LowLow': 10, 'SharedLight_mMtcHigh': 10, 'SharedLight_eMbbHigh': 10, 'SharedLight_BothHigh': 10}
