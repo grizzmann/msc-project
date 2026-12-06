@@ -23,7 +23,7 @@ import simu5g.world.radio.LteChannelControl;
 
 //
 // Single-cell isolation network for the cross-slice experiments (isolation.ini):
-// the terrestrial cell TN2 of ItNtnSlicingNetwork (groundBSOne, cell 1) alone,
+// the terrestrial cell TN2 of ItNtnSlicingNetwork (TN2, cell 1) alone,
 // with the same data network, 5G core, servers and UE populations, and no
 // satellites, no other terrestrial cells and no X2. With every UE stationary in
 // this cell, there is no mobility, no handover and no satellite link: whatever
@@ -88,7 +88,7 @@ network SingleCellSlicingNetwork
         }
 
         //# the terrestrial gNodeB TN2 (cell 1)
-        groundBSOne: gNodeB {
+        TN2: gNodeB {
             macNodeId = 1;
             @display("p=600,300;is=l");
         }
@@ -105,5 +105,5 @@ network SingleCellSlicingNetwork
         serverOne.pppg++ <--> Eth10G <--> routerOne.pppg++;
         serverMmtc.pppg++ <--> Eth10G <--> routerOne.pppg++;
         routerOne.pppg++ <--> Eth10G <--> upf.dnPppg;
-        upf.pppg++ <--> Eth10G <--> groundBSOne.ppp;
+        upf.pppg++ <--> Eth10G <--> TN2.ppp;
 }

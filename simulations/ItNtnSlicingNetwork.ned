@@ -25,7 +25,7 @@ import simu5g.world.radio.LteChannelControl;
 //
 // Integrated terrestrial / non-terrestrial (IT-NTN) access network of the paper:
 // two terrestrial gNodeBs whose coverage overlaps, 31 LEO satellite gNodeBs
-// (satellite1..satellite9 and satelliteExtra[0..21]) passing beside them, and
+// (LEO1..LEO9 and LEO[0..21]) passing beside them, and
 // two UE populations served by a 5G core:
 //
 //   ueEmbb[0..numEmbbUes-1]  eMBB slice UEs
@@ -39,13 +39,13 @@ import simu5g.world.radio.LteChannelControl;
 // falls gradually beyond, so the satellites reach and interfere as far as
 // their beams do:
 //
-//   TN1  groundBSWest  cell 22  x = 46.6 km   28.4 km from the track (beam -4.7 dB)
-//   TN2  groundBSOne   cell 1   x = 50.6 km   24.4 km from the track (beam -3.4 dB)
+//   TN1  cell 22  x = 46.6 km   28.4 km from the track (beam -4.7 dB)
+//   TN2  cell 1   x = 50.6 km   24.4 km from the track (beam -3.4 dB)
 //
 // The data network (serverOne for eMBB traffic and serverMmtc for mMTC traffic,
 // behind routerOne) reaches the anchor UPF (upf),
 // which serves every gNodeB through an intermediate UPF of its own: iUpf1..iUpf9
-// and iUpfExtra[0..21] for satellites; iUpfWest and iUpf10 for TN1 and TN2.
+// and iUpfLEO[0..21] for satellites; iUpfTN1 and iUpfTN2 for TN1 and TN2.
 // Each gNodeB reaches every other gNodeB through the X2 router (x2Router), so
 // every pair of cells has X2: with no coverage edge, any satellite above the
 // minimum elevation can become a handover target. The handover itself is
@@ -55,8 +55,8 @@ import simu5g.world.radio.LteChannelControl;
 // queued for the UE is not forwarded: it keeps sending it during the
 // handover's execution (50 ms) and deletes the rest when it releases the UE.
 //
-// The cell IDs follow the paper's serving-cell plots: groundBSOne is cell 1,
-// satelliteK is cell K+1, satelliteExtra[i] is cell i+11 up to i = 10 and
+// The cell IDs follow the paper's serving-cell plots: TN2 is cell 1,
+// LEOK is cell K+1, LEO[i] is cell i+11 up to i = 10 and
 // cell i+12 from i = 11 (cells 23..33, added so that the 90 s runs always
 // have a satellite overhead); TN1 is cell 22.
 // UE node IDs are assigned by Simu5G from 1025 upwards and cannot collide with
@@ -76,154 +76,154 @@ network ItNtnSlicingNetwork
         // Simu5G background cells: interferers only (a scheduler and its own
         // traffic, no UE can attach); none unless a configuration sets them
         int numBgCells = default(0);
-        @display("bgb=1490,841");
+        @display("bgb=1174,763");
 
     submodules:
         channelControl: LteChannelControl {
-            @display("p=111,46;is=s");
+            @display("p=68,25;is=s");
         }
         visualizer: IntegratedCanvasVisualizer {
-            @display("p=111,108;is=s");
+            @display("p=182,25;is=s");
         }
         routingRecorder: RoutingTableRecorder {
-            @display("p=111,168;is=s");
+            @display("p=304,25;is=s");
         }
         configurator: Ipv4NetworkConfigurator {
-            @display("p=111,227;is=s");
+            @display("p=436,25;is=s");
         }
         ipv6Configurator: <default("")> like IL3NetworkConfigurator if typename != "" {
-            @display("p=111,287;is=s");
+            @display("p=579,25;is=s");
         }
         carrierAggregation: CarrierAggregation {
-            @display("p=111,349;is=s");
+            @display("p=729,25;is=s");
         }
         binder: Binder {
-            @display("p=111,407;is=s");
+            @display("p=844,25;is=s");
         }
         coreControl: CoreControl {
-            @display("p=111,468;is=s");
+            @display("p=945,25;is=s");
         }
         bearerConfigurator: BearerConfigurator {
-            @display("p=111,530;is=s");
+            @display("p=1079,25;is=s");
         }
 
         //# data network and 5G core
         // serverOne: eMBB traffic source; serverMmtc: mMTC traffic source
         serverOne: StandardHost {
-            @display("p=251,409;is=n;i=device/server");
+            @display("p=50,100;is=n;i=device/server");
         }
         serverMmtc: StandardHost {
-            @display("p=251,489;is=n;i=device/server");
+            @display("p=64,209;is=n;i=device/server");
         }
         routerOne: Router {
-            @display("p=372,409;i=device/smallrouter");
+            @display("p=150,135;i=device/smallrouter");
         }
         x2Router: Router {
-            @display("p=1075,740;i=device/smallrouter");
+            @display("p=580,450;i=device/smallrouter");
         }
         upf: Upf {
-            @display("p=491,409");
+            @display("p=250,135");
         }
         iUpf1: Upf {
-            @display("p=631,649");
+            @display("p=650,100");
         }
         iUpf2: Upf {
-            @display("p=631,588");
+            @display("p=650,155");
         }
         iUpf3: Upf {
-            @display("p=631,530");
+            @display("p=650,210");
         }
         iUpf4: Upf {
-            @display("p=631,469");
+            @display("p=650,265");
         }
         iUpf5: Upf {
-            @display("p=631,409");
+            @display("p=650,320");
         }
         iUpf6: Upf {
-            @display("p=631,349");
+            @display("p=650,375");
         }
         iUpf7: Upf {
-            @display("p=631,289");
+            @display("p=650,430");
         }
         iUpf8: Upf {
-            @display("p=631,228");
+            @display("p=650,485");
         }
         iUpf9: Upf {
-            @display("p=631,170");
+            @display("p=650,540");
         }
-        iUpf10: Upf {
-            @display("p=631,108");
+        iUpfTN2: Upf {
+            @display("p=350,370");
         }
-        iUpfExtra[22]: Upf {
-            @display("p=700,80,column,30");
+        iUpfLEO[22]: Upf {
+            @display("p=650,613,matrix,2,50,44");
         }
-        iUpfWest: Upf {
-            @display("p=631,770");
+        iUpfTN1: Upf {
+            @display("p=350,260");
         }
 
         //# terrestrial gNodeBs: TN1 (cell 22), TN2 (cell 1)
-        groundBSWest: gNodeB {
+        TN1: gNodeB {
             macNodeId = 22;
-            @display("p=820,770;is=l");
+            @display("p=450,260;is=l");
         }
-        groundBSOne: gNodeB {
+        TN2: gNodeB {
             macNodeId = 1;
-            @display("p=906,770;is=l");
+            @display("p=450,370;is=l");
         }
 
         //# LEO satellite gNodeBs (cells 2..21 and 23..33)
-        satellite1: gNodeB {
+        LEO1: gNodeB {
             macNodeId = 2;
-            @display("p=1271,689;i=device/satellite;is=l");
+            @display("p=870,100;i=device/satellite;is=l");
         }
-        satellite2: gNodeB {
+        LEO2: gNodeB {
             macNodeId = 3;
-            @display("p=1271,619;i=device/satellite;is=l");
+            @display("p=870,155;i=device/satellite;is=l");
         }
-        satellite3: gNodeB {
+        LEO3: gNodeB {
             macNodeId = 4;
-            @display("p=1271,549;i=device/satellite;is=l");
+            @display("p=870,210;i=device/satellite;is=l");
         }
-        satellite4: gNodeB {
+        LEO4: gNodeB {
             macNodeId = 5;
-            @display("p=1271,479;i=device/satellite;is=l");
+            @display("p=870,265;i=device/satellite;is=l");
         }
-        satellite5: gNodeB {
+        LEO5: gNodeB {
             macNodeId = 6;
-            @display("p=1271,409;i=device/satellite;is=l");
+            @display("p=870,320;i=device/satellite;is=l");
         }
-        satellite6: gNodeB {
+        LEO6: gNodeB {
             macNodeId = 7;
-            @display("p=1271,339;i=device/satellite;is=l");
+            @display("p=870,385;i=device/satellite;is=l");
         }
-        satellite7: gNodeB {
+        LEO7: gNodeB {
             macNodeId = 8;
-            @display("p=1271,269;i=device/satellite;is=l");
+            @display("p=870,440;i=device/satellite;is=l");
         }
-        satellite8: gNodeB {
+        LEO8: gNodeB {
             macNodeId = 9;
-            @display("p=1271,199;i=device/satellite;is=l");
+            @display("p=870,495;i=device/satellite;is=l");
         }
-        satellite9: gNodeB {
+        LEO9: gNodeB {
             macNodeId = 10;
-            @display("p=1271,129;i=device/satellite;is=l");
+            @display("p=870,550;i=device/satellite;is=l");
         }
-        satelliteExtra[22]: gNodeB {
+        LEO[22]: gNodeB {
             macNodeId = index < 11 ? 11 + index : 12 + index;   // 22 is TN1
-            @display("p=1350,80,column,30;i=device/satellite;is=l");
+            @display("p=869,617,matrix,2,55,44;i=device/satellite;is=l");
         }
 
         //# slice UE populations (sizes set by numEmbbUes and numMmtcUes)
         ueEmbb[numEmbbUes]: NrUe {
-            @display("p=820,80,matrix,8,40,40");
+            @display("p=300,470,matrix,8,30,25");
         }
         ueMmtc[numMmtcUes]: NrUe {
-            @display("p=820,200,matrix,8,40,40");
+            @display("p=300,560,matrix,12,25,20");
         }
 
         //# interfering background cells (numBgCells, default none)
         bgCell[numBgCells]: BackgroundCell {
-            @display("p=820,320,row,40;is=s");
+            @display("p=300,650,row,30;is=s");
         }
 
     connections:
@@ -242,37 +242,37 @@ network ItNtnSlicingNetwork
         upf.pppg++ <--> Eth10G <--> iUpf7.pppg++;
         upf.pppg++ <--> Eth10G <--> iUpf8.pppg++;
         upf.pppg++ <--> Eth10G <--> iUpf9.pppg++;
-        upf.pppg++ <--> Eth10G <--> iUpf10.pppg++;
-        iUpf1.pppg++ <--> Eth10G <--> satellite1.ppp;
-        iUpf2.pppg++ <--> Eth10G <--> satellite2.ppp;
-        iUpf3.pppg++ <--> Eth10G <--> satellite3.ppp;
-        iUpf4.pppg++ <--> Eth10G <--> satellite4.ppp;
-        iUpf5.pppg++ <--> Eth10G <--> satellite5.ppp;
-        iUpf6.pppg++ <--> Eth10G <--> satellite6.ppp;
-        iUpf7.pppg++ <--> Eth10G <--> satellite7.ppp;
-        iUpf8.pppg++ <--> Eth10G <--> satellite8.ppp;
-        iUpf9.pppg++ <--> Eth10G <--> satellite9.ppp;
-        iUpf10.pppg++ <--> Eth10G <--> groundBSOne.ppp;
-        upf.pppg++ <--> Eth10G <--> iUpfWest.pppg++;
-        iUpfWest.pppg++ <--> Eth10G <--> groundBSWest.ppp;
+        upf.pppg++ <--> Eth10G <--> iUpfTN2.pppg++;
+        iUpf1.pppg++ <--> Eth10G <--> LEO1.ppp;
+        iUpf2.pppg++ <--> Eth10G <--> LEO2.ppp;
+        iUpf3.pppg++ <--> Eth10G <--> LEO3.ppp;
+        iUpf4.pppg++ <--> Eth10G <--> LEO4.ppp;
+        iUpf5.pppg++ <--> Eth10G <--> LEO5.ppp;
+        iUpf6.pppg++ <--> Eth10G <--> LEO6.ppp;
+        iUpf7.pppg++ <--> Eth10G <--> LEO7.ppp;
+        iUpf8.pppg++ <--> Eth10G <--> LEO8.ppp;
+        iUpf9.pppg++ <--> Eth10G <--> LEO9.ppp;
+        iUpfTN2.pppg++ <--> Eth10G <--> TN2.ppp;
+        upf.pppg++ <--> Eth10G <--> iUpfTN1.pppg++;
+        iUpfTN1.pppg++ <--> Eth10G <--> TN1.ppp;
         for i=0..21 {
-            upf.pppg++ <--> Eth10G <--> iUpfExtra[i].pppg++;
-            iUpfExtra[i].pppg++ <--> Eth10G <--> satelliteExtra[i].ppp;
+            upf.pppg++ <--> Eth10G <--> iUpfLEO[i].pppg++;
+            iUpfLEO[i].pppg++ <--> Eth10G <--> LEO[i].ppp;
         }
 
         // Route handover traffic between any pair of gNodeBs over X2.
-        groundBSWest.x2++ <--> Eth10G <--> x2Router.pppg++;
-        groundBSOne.x2++ <--> Eth10G <--> x2Router.pppg++;
-        satellite1.x2++ <--> Eth10G <--> x2Router.pppg++;
-        satellite2.x2++ <--> Eth10G <--> x2Router.pppg++;
-        satellite3.x2++ <--> Eth10G <--> x2Router.pppg++;
-        satellite4.x2++ <--> Eth10G <--> x2Router.pppg++;
-        satellite5.x2++ <--> Eth10G <--> x2Router.pppg++;
-        satellite6.x2++ <--> Eth10G <--> x2Router.pppg++;
-        satellite7.x2++ <--> Eth10G <--> x2Router.pppg++;
-        satellite8.x2++ <--> Eth10G <--> x2Router.pppg++;
-        satellite9.x2++ <--> Eth10G <--> x2Router.pppg++;
+        TN1.x2++ <--> Eth10G <--> x2Router.pppg++;
+        TN2.x2++ <--> Eth10G <--> x2Router.pppg++;
+        LEO1.x2++ <--> Eth10G <--> x2Router.pppg++;
+        LEO2.x2++ <--> Eth10G <--> x2Router.pppg++;
+        LEO3.x2++ <--> Eth10G <--> x2Router.pppg++;
+        LEO4.x2++ <--> Eth10G <--> x2Router.pppg++;
+        LEO5.x2++ <--> Eth10G <--> x2Router.pppg++;
+        LEO6.x2++ <--> Eth10G <--> x2Router.pppg++;
+        LEO7.x2++ <--> Eth10G <--> x2Router.pppg++;
+        LEO8.x2++ <--> Eth10G <--> x2Router.pppg++;
+        LEO9.x2++ <--> Eth10G <--> x2Router.pppg++;
         for i=0..21 {
-            satelliteExtra[i].x2++ <--> Eth10G <--> x2Router.pppg++;
+            LEO[i].x2++ <--> Eth10G <--> x2Router.pppg++;
         }
 }
